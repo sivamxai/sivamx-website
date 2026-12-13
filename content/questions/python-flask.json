@@ -1,0 +1,402 @@
+[
+ {
+  "q": "What is Flask, and why is it called a micro-framework?",
+  "a": "Flask is a lightweight web framework in Python used to build web applications and APIs. It’s called a micro-frameworkbecause it doesn’t come with built-in components like authentication, ORM, or form handling. Instead, it provides the essentials — routing, request/response handling, and templating — and lets developers add extensions as needed. This makes Flask highly flexible and minimalistic."
+ },
+ {
+  "q": "How does Flask differ from Django?",
+  "a": "Django is a full-stack framework with built-in ORM, authentication, and admin panels — making it opinionated and “batteries included.” Flask, on the other hand, is unopinionated and lightweight. You add components as you need them. Django is great for large applications with strict structure, while Flask is ideal for smaller, modular, or API-focused projects where flexibility matters."
+ },
+ {
+  "q": "What are Werkzeug and Jinja2 in Flask?",
+  "a": "Werkzeug is the WSGI utility library that powers Flask’s request/response handling and routing. Jinja2 is the templating engine used by Flask for rendering HTML dynamically with Python variables, loops, and conditions. Together, they form the foundation of Flask — Werkzeug for backend logic, Jinja2 for frontend rendering."
+ },
+ {
+  "q": "What are the main features of Flask?",
+  "a": "Key features include:\n- Simple and lightweight core.\n- Built-in development server and debugger.\n- RESTful request handling.\n- Jinja2 templating.\n- Large ecosystem of extensions (e.g., Flask-Login, Flask-SQLAlchemy).\nIts simplicity and flexibility make Flask one of the most popular Python frameworks."
+ },
+ {
+  "q": "What is WSGI, and how does Flask use it?",
+  "a": "WSGI stands for Web Server Gateway Interface — a standard for communication between Python web apps and web servers. Flask applications are WSGI-compliant, meaning they can run on any server that supports WSGI, like Gunicorn or uWSGI. Flask uses Werkzeug internally to implement WSGI, ensuring compatibility and scalability."
+ },
+ {
+  "q": "How do you create a simple “Hello World” app in Flask?",
+  "a": "It’s just a few lines of code:\nfrom flask import Flask\napp = Flask(__name__)\n\n@app.route(\"/\")\ndef hello():\n    return \"Hello, World!\"\nRunning app.run() starts the development server. This simplicity is what makes Flask attractive for quick prototyping."
+ },
+ {
+  "q": "What are Flask Blueprints?",
+  "a": "Blueprints allow you to organize a Flask application into smaller, modular components. For example, you might have separate blueprints for authentication, APIs, and admin dashboards. They make large applications easier to maintain and promote reusable, modular code structure."
+ },
+ {
+  "q": "How do you handle configurations in Flask?",
+  "a": "Configurations like database URLs, secret keys, or debug mode can be stored in a config.py file, environment variables, or passed directly into app.config. Flask supports different config environments, such as development, testing, and production, making it easy to switch settings based on deployment context."
+ },
+ {
+  "q": "How does Flask handle requests and responses?",
+  "a": "When a client sends a request, Flask routes it to the correct function (view) based on the URL. That function processes the request and returns a response, usually as HTML, JSON, or plain text. Flask abstracts away WSGI details, letting developers focus on business logic instead of low-level server handling."
+ },
+ {
+  "q": "Why is Flask popular for APIs and ML model deployment?",
+  "a": "Flask’s simplicity and lightweight nature make it ideal for building REST APIs and wrapping machine learning models into web services. Developers can quickly expose a trained model via an HTTP endpoint and deploy it with minimal overhead. Its flexibility also makes it easy to integrate with libraries like TensorFlow, PyTorch, or scikit-learn."
+ },
+ {
+  "q": "How does Flask handle routing?",
+  "a": "Flask uses the @app.route() decorator to map URLs to Python functions. For example, @app.route('/about') will trigger the associated function whenever a user visits /about. Routing in Flask is flexible — you can define dynamic routes with variables, HTTP method constraints, and even regex patterns using converters."
+ },
+ {
+  "q": "What are dynamic routes in Flask?",
+  "a": "Dynamic routes allow you to pass parameters in the URL. For example:\n@app.route('/user/<username>')\ndef profile(username):\n    return f\"Hello, {username}\"\nHere, <username> is captured from the URL and passed to the function. Converters like <int:id> enforce type restrictions, making routes more versatile."
+ },
+ {
+  "q": "What is the purpose of the url_for() function in Flask?",
+  "a": "url_for() dynamically generates URLs for a given function name. Instead of hardcoding paths, you use url_for('profile', username='john'), which generates /user/john. This makes your app more maintainable — if routes change, url_for() ensures links remain consistent."
+ },
+ {
+  "q": "How do you restrict routes to specific HTTP methods?",
+  "a": "You can specify allowed methods in the @app.route() decorator, like:\n@app.route('/submit', methods=['POST'])\nThis ensures the function only handles POST requests. If a different method is used, Flask returns a “405 Method Not Allowed” error. This separation enforces RESTful design principles."
+ },
+ {
+  "q": "How do you access query parameters in Flask?",
+  "a": "Query parameters in the URL, like /search?name=John, are accessed using request.args. For example:\nname = request.args.get('name')\nrequest.args returns a dictionary-like object containing all query parameters, which is useful for search, filters, or pagination."
+ },
+ {
+  "q": "What is the difference between request.args and request.form?",
+  "a": "- request.args retrieves data from the URL query string (GET requests).\n- request.form retrieves data submitted through forms (POST requests).\nFor example, /search?query=AI would use args, while a login form submission would use form."
+ },
+ {
+  "q": "How do you handle JSON requests in Flask?",
+  "a": "Flask provides request.get_json() to parse incoming JSON data. For example:\ndata = request.get_json()\nusername = data['username']\nThis is common in REST APIs where clients send JSON payloads instead of form data."
+ },
+ {
+  "q": "How do you handle file uploads in Flask?",
+  "a": "File uploads are handled through request.files. You must use the enctype=\"multipart/form-data\" attribute in your form. Example:\nfile = request.files['myfile']\nfile.save('uploads/' + file.filename)\nFlask allows validating file types and securing filenames before saving."
+ },
+ {
+  "q": "How can you implement URL redirection in Flask?",
+  "a": "You use the redirect() function along with url_for(). For example:\nreturn redirect(url_for('login'))\nThis sends an HTTP 302 redirect to the client, guiding them to another endpoint. Redirection is often used after login or form submissions."
+ },
+ {
+  "q": "What is the purpose of abort() in Flask?",
+  "a": "abort() is used to return an HTTP error code when conditions aren’t met. For example:\nfrom flask import abort\nif not user:\n    abort(404)\nThis immediately stops execution and returns a 404 error. It’s useful for access control, input validation, or handling unavailable resources."
+ },
+ {
+  "q": "What is Jinja2, and how does Flask use it?",
+  "a": "Jinja2 is a powerful templating engine that Flask uses to render HTML pages dynamically. It allows embedding Python-like expressions inside templates using {{ }} for variables and {% %} for logic, such as loops or conditionals. Jinja2 makes it easy to separate presentation from logic, improving code organization in Flask apps."
+ },
+ {
+  "q": "How do you render a template in Flask?",
+  "a": "You use the render_template() function. For example:\nfrom flask import render_template\n@app.route('/')\ndef home():\n    return render_template('index.html', title=\"Home Page\")\nThis passes variables like title into the Jinja2 template for dynamic rendering."
+ },
+ {
+  "q": "How do you pass variables to templates in Flask?",
+  "a": "Variables are passed as keyword arguments to render_template(). Inside the template, they can be accessed with {{ variable_name }}. For instance:\nreturn render_template('profile.html', username=\"John\")\nand in the template:\n<p>Hello, {{ username }}</p>"
+ },
+ {
+  "q": "What is template inheritance in Jinja2?",
+  "a": "Template inheritance allows you to define a base template with reusable sections, like headers and footers, and extend it in child templates. Example:\n<!-- base.html -->\n<html>\n  <body>\n    {% block content %}{% endblock %}\n  </body>\n</html>\nChild templates can override the content block, ensuring consistent layouts across pages."
+ },
+ {
+  "q": "How do control structures work in Jinja2?",
+  "a": "Jinja2 supports control structures like loops and conditionals. Example:\n{% for user in users %}\n  <p>{{ user.name }}</p>\n{% endfor %}\n{% if is_admin %}\n  <p>Welcome, Admin!</p>\n{% endif %}\nThis adds logic directly into HTML, making templates dynamic."
+ },
+ {
+  "q": "How does Jinja2 handle filters?",
+  "a": "Filters modify variables in templates. For example:\n<p>{{ username|upper }}</p>\nwould render the username in uppercase. Common filters include upper, lower, safe, and length. You can also define custom filters in Flask."
+ },
+ {
+  "q": "How do you include one template inside another?",
+  "a": "You use the {% include 'filename.html' %} directive. For example, a navigation bar defined in navbar.html can be included across multiple pages, promoting reusability and reducing duplication."
+ },
+ {
+  "q": "How do you prevent Cross-Site Scripting (XSS) in Flask templates?",
+  "a": "By default, Jinja2 auto-escapes variables, converting HTML characters like < into safe representations. For example, if a user enters <script>, it won’t execute. If you trust content and don’t want escaping, you can use the |safe filter, but it should be used cautiously."
+ },
+ {
+  "q": "What is the difference between {{ }} and {% %} in Jinja2?",
+  "a": "- {{ }} is used for expressions and variables — it outputs content directly into the HTML.\n- {% %} is for statements and logic, such as loops, if-else conditions, and template inheritance.\nTogether, they separate logic from output clearly."
+ },
+ {
+  "q": "Can you use macros in Jinja2 templates?",
+  "a": "Yes, macros are reusable pieces of template code, similar to functions. For example:\n{% macro render_input(name) %}\n  <input type=\"text\" name=\"{{ name }}\">\n{% endmacro %}\nThis can be reused across templates, reducing redundancy and improving maintainability."
+ },
+ {
+  "q": "How do you handle forms in Flask?",
+  "a": "Flask handles form data through the request object. When a form is submitted with the POST method, fields can be accessed using request.form. For example:\nfrom flask import request\nusername = request.form['username']\nFor more complex forms with validation, developers often use Flask-WTF, which integrates WTForms with Flask."
+ },
+ {
+  "q": "What is the difference between request.form and request.args?",
+  "a": "- request.form retrieves form data submitted via POST requests.\n- request.args retrieves query parameters from the URL (GET requests).\nFor example: /search?name=John uses args, while a login form submitted via POST uses form."
+ },
+ {
+  "q": "How do you validate form input in Flask?",
+  "a": "Basic validation can be done manually by checking if fields exist or meet criteria. For more structured validation, developers use Flask-WTF, which provides field definitions, validators, and CSRF protection. Example: ensuring an email field contains a valid email address with a built-in validator."
+ },
+ {
+  "q": "What is Flask-WTF, and why is it used?",
+  "a": "Flask-WTF is an extension that integrates Flask with WTForms. It simplifies form handling by providing classes for form fields, built-in validators, and automatic CSRF protection. It reduces boilerplate and ensures forms are both secure and maintainable."
+ },
+ {
+  "q": "How do you handle file uploads in forms?",
+  "a": "File uploads are accessed through request.files. You must use enctype=\"multipart/form-data\" in the form. Example:\nfile = request.files['myfile']\nfile.save('uploads/' + file.filename)\nSecurity measures include validating file types and sanitizing filenames using werkzeug.utils.secure_filename."
+ },
+ {
+  "q": "What is CSRF, and how does Flask handle it in forms?",
+  "a": "CSRF (Cross-Site Request Forgery) is an attack where unauthorized commands are submitted from a trusted user’s session. Flask handles CSRF by using tokens. Extensions like Flask-WTF automatically generate and validate CSRF tokens in forms, preventing malicious submissions."
+ },
+ {
+  "q": "How do you create dynamic forms in Flask?",
+  "a": "Dynamic forms can be built by rendering templates with variable fields or by using Flask-WTF with field lists. For example, passing a list of items to a template and looping through them to render multiple input fields dynamically."
+ },
+ {
+  "q": "How can you pre-fill forms in Flask?",
+  "a": "You can pre-fill form fields by passing data into the template or by initializing WTForms fields with default values. Example:\nform = ProfileForm(obj=user)\nThis automatically fills the form with values from the user object, useful for edit/update forms."
+ },
+ {
+  "q": "How do you handle form errors and display them to users?",
+  "a": "When validation fails, errors are stored in form.errors. These can be displayed in templates with Jinja2:\n{% for field, errors in form.errors.items() %}\n  {% for error in errors %}\n    <p>{{ field }}: {{ error }}</p>\n  {% endfor %}\n{% endfor %}\nThis provides users with clear feedback on invalid inputs."
+ },
+ {
+  "q": "How do you differentiate between GET and POST requests in a Flask route?",
+  "a": "You specify methods in the route decorator:\n@app.route('/login', methods=['GET', 'POST'])\ndef login():\n    if request.method == 'POST':\n        # handle form submission\n    else:\n        # render login page\nThis allows the same endpoint to handle both showing a form (GET) and processing it (POST)."
+ },
+ {
+  "q": "How do you connect a database to a Flask application?",
+  "a": "Flask doesn’t come with a database layer by default, but you can connect to databases using extensions like Flask-SQLAlchemy for relational databases or PyMongo for MongoDB. Typically, you configure the database URI in app.config['SQLALCHEMY_DATABASE_URI'] and initialize the extension with the Flask app. This setup allows smooth integration with the ORM."
+ },
+ {
+  "q": "What is SQLAlchemy, and why is it commonly used with Flask?",
+  "a": "SQLAlchemy is a powerful Python ORM that lets you interact with databases using Python objects instead of raw SQL queries. With Flask-SQLAlchemy, you can define models as classes and perform operations like insert, update, or query using Python syntax. It improves readability, reduces boilerplate, and adds portability across different databases."
+ },
+ {
+  "q": "How do you define a model in Flask-SQLAlchemy?",
+  "a": "A model is defined as a Python class that inherits from db.Model. For example:\nclass User(db.Model):\n    id = db.Column(db.Integer, primary_key=True)\n    name = db.Column(db.String(50))\nThis maps directly to a database table. SQLAlchemy then provides methods like User.query.all() to retrieve records."
+ },
+ {
+  "q": "How do you perform CRUD operations in Flask-SQLAlchemy?",
+  "a": "- Create: db.session.add(user) and db.session.commit()\n- Read: User.query.filter_by(name=\"John\").first()\n- Update: modify the object and call db.session.commit()\n- Delete: db.session.delete(user) then commit.\nThese abstractions make it easy to manage database records without writing raw SQL."
+ },
+ {
+  "q": "What is Flask-Migrate, and why is it useful?",
+  "a": "Flask-Migrate is an extension that handles database schema migrations using Alembic. Instead of manually altering tables, you run commands like flask db migrate and flask db upgrade, which generate migration scripts and apply changes safely. This is critical in production systems where schema evolves over time."
+ },
+ {
+  "q": "How do you configure multiple databases in Flask?",
+  "a": "You can set up multiple binds in SQLALCHEMY_BINDS config. Each bind maps to a different database URI, and models can specify which bind they use. Example:\n__bind_key__ = 'users_db'\nThis allows a single Flask app to interact with multiple databases simultaneously."
+ },
+ {
+  "q": "How does Flask handle database sessions?",
+  "a": "Flask-SQLAlchemy manages a scoped session tied to the Flask application context. Each request gets its own session, which is automatically removed after the request completes. This ensures thread safety and prevents session leaks in multi-threaded environments."
+ },
+ {
+  "q": "What are the advantages and disadvantages of using ORM with Flask?",
+  "a": "Advantages: ORMs simplify database operations, improve code readability, and provide portability across different SQL backends.\nDisadvantages: They add overhead, may generate inefficient queries, and sometimes limit advanced SQL optimizations. In performance-critical apps, raw SQL may be preferred."
+ },
+ {
+  "q": "How can you execute raw SQL queries in Flask-SQLAlchemy?",
+  "a": "You can use db.session.execute(\"SELECT * FROM users\") for raw SQL queries. This is useful when ORM abstractions fall short or when performance tuning requires custom SQL. However, you should still sanitize inputs to prevent SQL injection."
+ },
+ {
+  "q": "How do you handle database transactions in Flask?",
+  "a": "Flask-SQLAlchemy provides transaction management automatically. Each db.session.commit() persists changes, and if an error occurs, you can roll back with db.session.rollback(). For complex operations, you can explicitly use with db.session.begin():to group queries into a transaction."
+ },
+ {
+  "q": "How do you implement user authentication in Flask?",
+  "a": "For classic session-based auth, you typically use Flask-Login. It manages user sessions, “remember me” cookies, and @login_required protection. You implement a User model with get_id(), load users via a user_loader, and log in with login_user(user). For password storage, use Werkzeug’s generate_password_hash() and check_password_hash(). Session-based auth fits server-rendered apps; for APIs, prefer token/JWT."
+ },
+ {
+  "q": "What is Flask-Login and how does it work?",
+  "a": "Flask-Login simplifies session auth. After configuring a LoginManager, you define a user_loader that fetches a user by ID. On login, call login_user(user), which sets a secure session cookie. Use @login_required to guard routes; current_user provides the logged-in user. It doesn’t do password hashing or user storage—pair it with your user model and hashing utilities."
+ },
+ {
+  "q": "How do you securely store and verify passwords?",
+  "a": "Never store plaintext. Use one-way salted hashes. In Flask, the common approach is werkzeug.security.generate_password_hash(password, method='pbkdf2:sha256', salt_length=16) and check_password_hash(). For higher security, consider Argon2 or bcrypt via extensions. Enforce password policies and add rate limiting to mitigate brute-force attempts."
+ },
+ {
+  "q": "How do you implement JWT-based authentication in Flask?",
+  "a": "For stateless APIs, use JWT (e.g., flask-jwt-extended). On login, issue an access token (short-lived) and optionally a refresh token (longer-lived). Protect routes with decorators like @jwt_required(). Store secrets in environment variables, rotate keys, set reasonable expirations, and avoid storing access tokens in localStorage for browser apps—use httpOnly, secure cookies or an OAuth flow."
+ },
+ {
+  "q": "What’s the difference between session cookies and JWTs?",
+  "a": "Sessions store server-side state; the browser holds a session ID cookie. Easy to revoke and integrate with Flask-Login. JWTs are self-contained and stateless; the server validates signature without DB lookups, great for microservices. But revocation and rotation are trickier. Choose sessions for web apps, JWTs for distributed APIs with multiple services."
+ },
+ {
+  "q": "How do you protect against CSRF in Flask?",
+  "a": "Enable CSRF tokens for state-changing requests. With forms, Flask-WTF adds a hidden token and validates it on submit. For APIs, use SameSite=strict/lax cookies and double-submit tokens or header-based CSRF tokens for cookie-authenticated requests. Also ensure you restrict methods (GET idempotent, POST/PUT/PATCH/DELETE protected)."
+ },
+ {
+  "q": "How do you enable HTTPS and secure cookies?",
+  "a": "Terminate TLS at a reverse proxy (e.g., Nginx) and set SESSION_COOKIE_SECURE = True, SESSION_COOKIE_HTTPONLY = True, and appropriate SESSION_COOKIE_SAMESITE. Add HSTS at the proxy, and configure proxy headers (ProxyFix) so Flask knows the request is secure. Never transmit credentials over HTTP."
+ },
+ {
+  "q": "How do you handle CORS securely for APIs?",
+  "a": "Use Flask-CORS or manual headers. Limit Access-Control-Allow-Origin to trusted origins (avoid * for credentialed requests). Whitelist methods and headers, enable Allow-Credentials only when needed, and keep cookies/JWT usage aligned with your CORS policy. Treat CORS as an allowlist, not a blanket setting."
+ },
+ {
+  "q": "How do you implement authorization (roles/permissions) in Flask?",
+  "a": "Add role/permission fields to your user model and enforce checks in decorators or at the service layer. For example, a custom @requires_roles('admin') decorator checks current_user. For larger apps, implement RBAC/ABAC with a policy layer (e.g., Oso, Casbin), and enforce authorization in both the route and domain logic."
+ },
+ {
+  "q": "What measures mitigate brute force and session attacks?",
+  "a": "Apply rate limiting (e.g., Flask-Limiter) on auth endpoints, add exponential backoff, and lockouts with safe UX. Use device/session binding, IP heuristics, and re-auth for sensitive actions. Regenerate session IDs on login (prevents fixation), set short session lifetimes with refresh flows, and monitor suspicious patterns with audit logs."
+ },
+ {
+  "q": "How do you build a REST API in Flask?",
+  "a": "You define routes that return JSON responses instead of HTML. For example:\n@app.route('/api/user/<int:id>', methods=['GET'])\ndef get_user(id):\n    user = {\"id\": id, \"name\": \"John\"}\n    return jsonify(user)\nYou use jsonify() for responses, request for parsing inputs, and status codes to signal results. For larger APIs, extensions like Flask-RESTful or Flask-RESTX add structure."
+ },
+ {
+  "q": "What is Flask-RESTful, and why is it useful?",
+  "a": "Flask-RESTful is an extension that simplifies API development by providing a Resource class where you define HTTP methods like get(), post(), etc. It also adds request parsing, error handling, and automatic routing. This keeps APIs more structured and maintainable compared to raw Flask routes."
+ },
+ {
+  "q": "How do you return JSON responses in Flask?",
+  "a": "You use Flask’s jsonify() function, which converts Python dictionaries into JSON and sets the correct Content-Type header. Example:\nreturn jsonify({\"message\": \"success\"}), 200\nFor custom responses, you can also return a tuple (data, status_code)."
+ },
+ {
+  "q": "How do you handle request data in a REST API?",
+  "a": "- Query params: request.args\n- Form data: request.form\n- JSON payloads: request.get_json()\nThis allows flexible handling of different request types. For APIs, JSON is most common."
+ },
+ {
+  "q": "How do you implement error handling in Flask APIs?",
+  "a": "You can use Flask’s abort() for simple errors or define custom error handlers. For example:\n@app.errorhandler(404)\ndef not_found(e):\n    return jsonify(error=\"Resource not found\"), 404\nThis ensures consistent JSON error responses across the API."
+ },
+ {
+  "q": "How do you version REST APIs in Flask?",
+  "a": "You can version APIs using URL prefixes like /api/v1/ and /api/v2/, or through request headers. Flask’s Blueprints make this easy by grouping routes under different namespaces, allowing multiple versions to coexist while you migrate clients."
+ },
+ {
+  "q": "How do you implement pagination in Flask APIs?",
+  "a": "You capture query parameters like ?page=2&limit=10, then apply offset and limit in your database query. The API should return both the data and metadata such as total count and next/previous page URLs. This keeps responses efficient for large datasets."
+ },
+ {
+  "q": "How do you add authentication to a Flask API?",
+  "a": "For stateful APIs, use session-based auth with Flask-Login. For stateless APIs, use token-based auth such as JWT. Extensions like Flask-JWT-Extended help issue, refresh, and validate tokens. Always secure endpoints with decorators and check authentication before returning data."
+ },
+ {
+  "q": "How do you document a Flask API?",
+  "a": "You can use tools like Flask-RESTX (built-in Swagger docs), Flask-APISpec, or Flasgger. They generate OpenAPI/Swagger documentation directly from your code or annotations, providing developers with interactive docs to test and understand your API."
+ },
+ {
+  "q": "How do you test a Flask API?",
+  "a": "You can use Flask’s built-in test client:\nwith app.test_client() as client:\n    response = client.get('/api/user/1')\n    assert response.status_code == 200\nFor more complex cases, frameworks like pytest with pytest-flask are commonly used to write unit and integration tests for APIs."
+ },
+ {
+  "q": "What are Flask extensions, and why are they important?",
+  "a": "Flask is minimal by design. Extensions add functionality like authentication, database support, caching, or API tools. Examples include Flask-Login for authentication, Flask-SQLAlchemy for ORM, and Flask-Mail for sending emails. This modularity lets developers pick only what they need, keeping applications lightweight and flexible."
+ },
+ {
+  "q": "What is middleware in Flask?",
+  "a": "Middleware is code that executes before or after requests reach your routes. In Flask, middleware can be implemented using before_request and after_request hooks, or by wrapping the WSGI app. Common use cases include logging, authentication, request validation, and response modification."
+ },
+ {
+  "q": "How do you create custom middleware in Flask?",
+  "a": "You can create middleware by subclassing werkzeug.wsgi.MiddlewareMixin or writing a simple wrapper. Example:\n@app.before_request\ndef log_request():\n    print(\"Incoming request:\", request.path)\nThis executes before every request. Similarly, @app.after_request modifies responses globally."
+ },
+ {
+  "q": "What are Flask Blueprints, and how do they relate to middleware?",
+  "a": "Blueprints organize an application into reusable modules. Middleware can be applied globally or to specific blueprints. For example, you might apply logging middleware only to API routes while leaving static pages untouched. This modular design helps scale large apps."
+ },
+ {
+  "q": "What are some commonly used Flask extensions?",
+  "a": "Popular ones include:\n- Flask-SQLAlchemy for databases\n- Flask-Migrate for schema migrations\n- Flask-Login for authentication\n- Flask-WTF for forms and CSRF protection\n- Flask-RESTful for APIs\n- Flask-Caching for performance\n- Flask-Mail for emails\nThey extend Flask into a full-featured web framework."
+ },
+ {
+  "q": "How do you implement caching in Flask?",
+  "a": "You can use Flask-Caching to store frequently accessed data in memory, Redis, or Memcached. Example:\nfrom flask_caching import Cache\ncache = Cache(app, config={'CACHE_TYPE': 'simple'})\nCaching reduces database load and speeds up responses. It’s critical for scaling large apps."
+ },
+ {
+  "q": "How do you handle sessions in Flask?",
+  "a": "Flask provides client-side sessions stored in cookies, signed with a SECRET_KEY. For server-side session management, you can use extensions like Flask-Session, which store session data in Redis, Memcached, or a database. This is more secure and scalable for production apps."
+ },
+ {
+  "q": "How do you implement rate limiting in Flask?",
+  "a": "Use the Flask-Limiter extension. It lets you define rules like “100 requests per minute per user.” Example:\nfrom flask_limiter import Limiter\nlimiter = Limiter(app, key_func=get_remote_address)\n@limiter.limit(\"5/minute\")\ndef api():\n    return \"limited\"\nRate limiting protects against abuse, brute-force attacks, and API overuse."
+ },
+ {
+  "q": "How does Flask support WebSockets?",
+  "a": "Flask itself doesn’t natively support WebSockets, but extensions like Flask-SocketIO add real-time communication. This enables chat apps, live notifications, and collaborative tools. Under the hood, it uses WebSockets or falls back to long polling when needed."
+ },
+ {
+  "q": "How can you integrate background tasks with Flask?",
+  "a": "Flask doesn’t handle background jobs directly, but you can integrate Celery or RQ with Redis as a task queue. Flask routes trigger tasks asynchronously, and workers process them in the background. This is useful for sending emails, generating reports, or processing large datasets without blocking requests."
+ },
+ {
+  "q": "How do you run a Flask app in production?",
+  "a": "The built-in app.run() server is only for development. In production, you use a WSGI server like Gunicorn or uWSGI to serve the app, often behind Nginx or Apache as a reverse proxy. This setup ensures concurrency, scalability, and security with features like TLS termination and load balancing."
+ },
+ {
+  "q": "What is Gunicorn, and how does it work with Flask?",
+  "a": "Gunicorn (Green Unicorn) is a Python WSGI HTTP server. It manages multiple worker processes to handle concurrent requests. You simply point it to your Flask app:\ngunicorn app:app --workers 4\nGunicorn then runs Flask in production mode, while a reverse proxy like Nginx handles client connections and static files."
+ },
+ {
+  "q": "How does uWSGI differ from Gunicorn for Flask deployment?",
+  "a": "Both are WSGI servers, but uWSGI offers more features like advanced process management, emperor mode, and plugin support. Gunicorn is simpler and easier to configure, making it popular for smaller apps. For enterprise-scale apps needing fine-grained control, uWSGI can be more powerful."
+ },
+ {
+  "q": "How do you serve static files in Flask?",
+  "a": "For development, Flask automatically serves files from the static/ folder. In production, serving static files through Flask is inefficient. Instead, you configure a web server like Nginx or a CDN to serve them directly, while Flask handles only dynamic content."
+ },
+ {
+  "q": "How do you deploy a Flask app with Docker?",
+  "a": "You create a Dockerfile that installs dependencies, sets environment variables, and runs the app with Gunicorn. Example:\nFROM python:3.10\nWORKDIR /app\nCOPY . .\nRUN pip install -r requirements.txt\nCMD [\"gunicorn\", \"app:app\", \"--bind\", \"0.0.0.0:8000\"]\nThis container can then be deployed on Kubernetes, AWS ECS, or any container platform."
+ },
+ {
+  "q": "How do you scale Flask applications horizontally?",
+  "a": "You run multiple instances of the Flask app behind a load balancer, such as Nginx, HAProxy, or AWS ELB. Each instance handles a subset of requests. Container orchestration tools like Kubernetes or Docker Swarm make it easy to scale services dynamically."
+ },
+ {
+  "q": "How do you scale Flask applications vertically?",
+  "a": "Vertical scaling means giving more resources — CPU, RAM, or threads — to a single instance. For example, increasing Gunicorn workers or threads. While simpler than horizontal scaling, it has limits and may not fully utilize distributed infrastructure."
+ },
+ {
+  "q": "How do you manage environment-specific configurations in Flask?",
+  "a": "You can use separate configuration files (config_dev.py, config_prod.py) or environment variables. Flask supports loading settings dynamically with app.config.from_object() or from_envvar(). Tools like python-dotenv or container secrets simplify secure environment management."
+ },
+ {
+  "q": "How do you handle logging in Flask for production?",
+  "a": "Use Python’s logging module or extensions like Flask-Logging. Configure log levels, formatters, and handlers to write logs to files or external systems like ELK, Graylog, or CloudWatch. Structured JSON logs are common in containerized deployments for better observability."
+ },
+ {
+  "q": "What monitoring tools can you integrate with Flask?",
+  "a": "Common choices include Prometheus + Grafana for metrics, ELK stack for centralized logging, and Sentry for error tracking. You can also integrate APM tools like New Relic or Datadog to trace requests and monitor performance bottlenecks in production."
+ },
+ {
+  "q": "How do you structure a large Flask application?",
+  "a": "For large apps, follow the application factory pattern with Blueprints. Break functionality into modules (e.g., auth, API, admin), each with routes, models, and templates. Use a create_app() function to initialize extensions and register blueprints. This improves scalability, reusability, and testability."
+ },
+ {
+  "q": "What is the application factory pattern in Flask?",
+  "a": "Instead of creating the Flask app globally, you define a create_app(config) function that builds the app dynamically. This makes it easy to configure the app differently for development, testing, or production. It also avoids circular imports and supports cleaner testing setups."
+ },
+ {
+  "q": "How do you test Flask applications effectively?",
+  "a": "Use Flask’s built-in test_client() for simulating requests. For example:\nwith app.test_client() as client:\n    response = client.get('/ping')\n    assert response.status_code == 200\nCombine this with pytest or unittest for structured unit and integration tests. Mock dependencies and use fixtures to isolate tests."
+ },
+ {
+  "q": "How do you implement background tasks in Flask?",
+  "a": "Flask itself is synchronous, so for background jobs you integrate Celery with Redis or RabbitMQ. Flask routes trigger tasks, and Celery workers process them asynchronously. Example: sending emails, generating reports, or ML inference tasks that shouldn’t block user requests."
+ },
+ {
+  "q": "How do you secure sensitive configurations in Flask?",
+  "a": "Never hardcode secrets. Use environment variables, .env files, or secret managers (like AWS Secrets Manager or Vault). In Flask, load them into app.config. Also set SECRET_KEY properly for session signing, and avoid committing it to source control."
+ },
+ {
+  "q": "How do you prevent SQL injection in Flask apps?",
+  "a": "Use parameterized queries or ORM methods via SQLAlchemy instead of string concatenation. For example:\nUser.query.filter_by(username=username).first()\nThis ensures inputs are escaped safely. Combine with input validation and least-privilege DB accounts for defense in depth."
+ },
+ {
+  "q": "How do you handle performance optimization in Flask?",
+  "a": "Optimize by enabling caching (Flask-Caching + Redis), using connection pooling in SQLAlchemy, and minimizing blocking operations. For CPU-intensive tasks, offload to Celery workers. Profiling tools like Flask-DebugToolbar or APM tools can help find bottlenecks. Also use Gunicorn with proper worker tuning."
+ },
+ {
+  "q": "How do you integrate Flask with front-end frameworks like React or Angular?",
+  "a": "Use Flask to serve APIs (JSON endpoints) while React or Angular handles the UI. For development, run them separately and connect via CORS. In production, Flask can serve the built frontend build folder or run behind a proxy where Nginx serves both API and frontend routes."
+ },
+ {
+  "q": "How do you compare Flask with FastAPI?",
+  "a": "Flask is lightweight, flexible, and battle-tested, with a huge ecosystem. FastAPI is newer, async-first, and built on Pydantic + Starlette, giving it automatic validation and OpenAPI docs. Flask is ideal for quick prototypes and legacy apps, while FastAPI is often preferred for modern, high-performance APIs."
+ },
+ {
+  "q": "What are some best practices when building Flask applications?",
+  "a": "- Use Blueprints and factory pattern for modular design.\n- Store configs in environment variables.\n- Use secure session and cookie settings.\n- Always hash passwords.\n- Add CSRF protection for forms.\n- Write tests and enforce CI/CD.\n- Use caching and background workers for scalability.\nFollowing these ensures maintainability, security, and production readiness."
+ }
+]

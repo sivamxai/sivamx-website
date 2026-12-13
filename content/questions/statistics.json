@@ -1,0 +1,402 @@
+[
+ {
+  "q": "What is statistics, and why is it important in AI?",
+  "a": "Statistics is the science of collecting, analyzing, and interpreting data. In AI, it forms the foundation for building models, validating results, and making data-driven decisions. Statistical methods help in understanding data distributions, estimating model parameters, and testing whether results are significant or due to chance. Without statistics, AI systems cannot measure reliability or uncertainty."
+ },
+ {
+  "q": "What is the difference between descriptive and inferential statistics?",
+  "a": "Descriptive statistics summarize and present data using measures like mean, median, standard deviation, or visualizations. Inferential statistics use samples to make conclusions or predictions about a population through hypothesis testing, confidence intervals, or regression. In AI, descriptive stats help explore datasets, while inferential stats validate model performance."
+ },
+ {
+  "q": "What are mean, median, and mode? When would you prefer median over mean?",
+  "a": " Mean: The arithmetic average of values.\n Median: The middle value when data is sorted.\n Mode: The most frequent value.\nMedian is preferred when data is skewed or has outliers, as it is more robust. For example, in analyzing household incomes, the median better represents the central tendency than the mean."
+ },
+ {
+  "q": "What is variance and standard deviation? Why do they matter?",
+  "a": "Variance measures the average squared deviation from the mean, while standard deviation is its square root, expressed in the same units as the data. They indicate how spread out data points are. In AI, they are critical in loss functions, feature scaling, and probabilistic modeling."
+ },
+ {
+  "q": "What is the difference between population and sample?",
+  "a": "A population includes all elements of interest, while a sample is a subset used for analysis. Since analyzing entire populations is impractical, samples are taken to make inferences. In AI, training data is a sample of all possible data the model may encounter."
+ },
+ {
+  "q": "What is the difference between a parameter and a statistic?",
+  "a": "A parameter is a numerical value describing a population (like true mean), while a statistic is calculated from a sample (like sample mean). In AI, model weights are parameters, while metrics like accuracy on a dataset are statistics."
+ },
+ {
+  "q": "What are range, quartiles, and interquartile range (IQR)?",
+  "a": " Range: Difference between maximum and minimum values.  Quartiles: Values that divide data into four equal parts.\n IQR: Difference between the 75th (Q3) and 25th (Q1) percentiles, showing spread of the middle 50%.\nIn AI, IQR is used to detect outliers in data preprocessing."
+ },
+ {
+  "q": "What is skewness, and why does it matter?",
+  "a": "Skewness measures asymmetry of a distribution.\n Right-skew: Long right tail (e.g., income).\n Left-skew: Long left tail.\nIt matters because skewed data may bias model assumptions. Transformations (e.g., log) can correct skewness for better model performance."
+ },
+ {
+  "q": "What is kurtosis?",
+  "a": "Kurtosis measures the “tailedness” of a distribution. High kurtosis means heavy tails and more extreme outliers; low kurtosis means lighter tails. In AI, knowing kurtosis helps choose robust algorithms when outliers are present."
+ },
+ {
+  "q": "What is the Central Limit Theorem (CLT)?",
+  "a": "The CLT states that the sampling distribution of the mean approaches a normal distribution as sample size increases, regardless of population distribution. This is crucial in AI for confidence intervals, hypothesis testing, and A/B experiments."
+ },
+ {
+  "q": "What is the Law of Large Numbers (LLN)?",
+  "a": "LLN states that as the sample size grows, the sample mean converges to the true population mean. In AI, this ensures that with enough data, model performance metrics stabilize and reflect true behavior."
+ },
+ {
+  "q": "What is the difference between correlation and causation?",
+  "a": "Correlation shows association between two variables, while causation indicates one variable directly influences another. AI models often capture correlations, but decisions like policy-making require causal understanding to avoid misleading conclusions."
+ },
+ {
+  "q": "What is the difference between covariance and correlation?",
+  "a": " Covariance: Measures joint variability of two variables; scale-dependent.  Correlation: Standardized measure (–1 to 1) that shows strength and direction of a relationship. Correlation is preferred when comparing across datasets with different scales."
+ },
+ {
+  "q": "What is sampling, and why is it necessary in AI?",
+  "a": "Sampling selects a subset of data from a population for analysis. It is necessary to reduce computational cost, speed up training, and enable valid inference without analyzing all data. In AI, stratified sampling ensures balanced class representation."
+ },
+ {
+  "q": "What are the types of sampling methods?",
+  "a": " Simple random sampling: Each element has equal chance.  Stratified sampling: Data divided into strata, and samples taken proportionally.  Cluster sampling: Groups (clusters) are randomly selected.  Systematic sampling: Every k-th element is chosen.\nIn AI, stratified sampling is commonly used for imbalanced datasets."
+ },
+ {
+  "q": "What are degrees of freedom in statistics?",
+  "a": "Degrees of freedom (DoF) represent the number of independent values that can vary in an analysis after fixing certain constraints. They are important in tests like t-test, chi-square, and ANOVA to correctly interpret significance."
+ },
+ {
+  "q": "What is an outlier? How do you detect it?",
+  "a": "An outlier is a data point that deviates significantly from others. Detection methods include:\n IQR rule (Q1 – 1.5IQR, Q3 + 1.5IQR)\n Z-score (>3 or <–3)\n Visualization (boxplots, scatterplots)\nIn AI, outliers can distort model training and must be handled carefully."
+ },
+ {
+  "q": "What is missing data, and how do you handle it?",
+  "a": "Missing data occurs when values are absent in a dataset.\nHandling methods:\n Deletion (if small % missing)\n Simple imputation (mean, median, mode)\n Advanced imputation (KNN, MICE)\n Using algorithms that handle missing values (e.g., XGBoost)."
+ },
+ {
+  "q": "What is the difference between normalization and standardization?",
+  "a": " Normalization: Rescales values to a fixed range (usually 0–1).  Standardization: Transforms data to mean 0 and standard deviation 1. In AI, normalization is useful for neural nets, while standardization benefits models like SVM and logistic regression."
+ },
+ {
+  "q": "What is bias in statistical estimation?",
+  "a": "Bias is the difference between the expected value of an estimator and the true parameter. A biased estimator systematically over- or under-estimates values. In AI, bias-variance tradeoff balances low bias with manageable variance for better model generalization."
+ },
+ {
+  "q": "What is probability, and how is it applied in AI?",
+  "a": "Probability is the measure of the likelihood of an event occurring, ranging from 0 to 1. In AI, probability underlies predictive models, uncertainty quantification, and decision-making. For example, Naive Bayes uses probability to classify emails as spam or not."
+ },
+ {
+  "q": "What is conditional probability? Give an example.",
+  "a": "Conditional probability is the probability of an event A given that event B has occurred, written as P(A|B). In AI, it’s used in Bayesian networks. Example: The probability of a user clicking an ad (A) given they are in a specific age group (B)."
+ },
+ {
+  "q": "What is Bayes’ Theorem, and why is it important?",
+  "a": "Bayes’ Theorem relates prior knowledge with new evidence:\nP(A∣B)=P(B∣A)P(A) by P(B)\nIt’s important in AI for updating beliefs, probabilistic reasoning, and models like Naive Bayes, Bayesian networks, and uncertainty estimation in deep learning."
+ },
+ {
+  "q": "What are prior, likelihood, and posterior in Bayesian statistics?",
+  "a": " Prior: Initial belief about a parameter before data (P(A)).  Likelihood: Probability of data given parameter (P(B|A)).  Posterior: Updated belief after seeing data (P(A|B)).\nIn AI, this framework enables adaptive learning in Bayesian inference."
+ },
+ {
+  "q": "What is independence vs. dependence in probability?",
+  "a": "Two events are independent if the occurrence of one does not affect the probability of the other, i.e., P(A∩B) = P(A)·P(B). If not, they’re dependent. In AI, independence assumptions (like in Naive Bayes) simplify computations but may be unrealistic."
+ },
+ {
+  "q": "What is the difference between discrete and continuous random variables?",
+  "a": " Discrete: Takes finite/countable values (e.g., number of clicks).  Continuous: Takes infinite values within a range (e.g., height, time). In AI, classification often involves discrete variables, while regression deals with continuous ones."
+ },
+ {
+  "q": "What is a probability distribution?",
+  "a": "A probability distribution describes how probabilities are assigned to possible outcomes of a random variable. In AI, distributions like Gaussian or Bernoulli model uncertainty and data variability in algorithms."
+ },
+ {
+  "q": "What is the difference between PMF and PDF?",
+  "a": " PMF (Probability Mass Function): Used for discrete variables; gives the probability of exact values.\n PDF (Probability Density Function): Used for continuous variables; gives relative likelihood of values, where total area under curve = 1.\nExample: Bernoulli uses PMF, Normal uses PDF."
+ },
+ {
+  "q": "What is Bernoulli distribution? Give an example.",
+  "a": "Bernoulli distribution models a binary outcome with probability p of success and 1–p of failure. In AI, it’s used in binary classification tasks like predicting whether a transaction is fraudulent (1) or not (0)."
+ },
+ {
+  "q": "What is Binomial distribution?",
+  "a": "Binomial distribution models the number of successes in n independent Bernoulli trials with probability p. In AI, it’s used to model repeated experiments, such as number of clicks in 10 ad impressions."
+ },
+ {
+  "q": "What is Poisson distribution, and where is it used?",
+  "a": "Poisson distribution models the count of events occurring in a fixed interval of time/space, given an average rate λ. In AI, it’s used for modeling rare events, such as server failures or customer support requests per hour."
+ },
+ {
+  "q": "What is Uniform distribution?",
+  "a": "Uniform distribution assigns equal probability to all outcomes in a given range. In AI, it is used in random initialization of model parameters or random sampling in simulations."
+ },
+ {
+  "q": "What is Normal distribution, and why is it important in ML?",
+  "a": "Normal distribution is a bell-shaped, symmetric distribution defined by mean (μ) and variance (σ²). It is important in ML because many models (e.g., linear regression, Gaussian Naive Bayes) assume normally distributed errors, and CLT ensures many statistics approximate normality."
+ },
+ {
+  "q": "What is the difference between Normal and Standard Normal distribution?",
+  "a": " Normal distribution: Defined by any mean (μ) and variance (σ²).  Standard Normal distribution: Special case with μ = 0 and σ = 1. Z-scores transform normal data into standard normal for easier probability calculations."
+ },
+ {
+  "q": "What is Exponential distribution?",
+  "a": "Exponential distribution models the time between events in a Poisson process. In AI, it is used for survival analysis, queueing models, and reinforcement learning (time until next reward)."
+ },
+ {
+  "q": "What are heavy-tailed distributions, and why do they matter?",
+  "a": "Heavy-tailed distributions (like Cauchy, Pareto) assign higher probabilities to extreme values. They matter in AI because real-world data (e.g., wealth, internet traffic) often has heavy tails, leading to outliers that standard Gaussian models fail to handle."
+ },
+ {
+  "q": "What is Multinomial distribution?",
+  "a": "Multinomial distribution generalizes the binomial to outcomes with more than two categories. In AI, it models word counts in NLP tasks like topic modeling or document classification."
+ },
+ {
+  "q": "What is Student’s t-distribution?",
+  "a": "Student’s t-distribution is similar to normal but with heavier tails, controlled by degrees of freedom. It is used for small-sample inference, such as estimating means when variance is unknown."
+ },
+ {
+  "q": "What is Chi-Square distribution?",
+  "a": "Chi-Square distribution is the sum of squared standard normal variables. It’s used in hypothesis testing (e.g., independence tests, goodness of fit) and in building confidence intervals for variance."
+ },
+ {
+  "q": "What is F-distribution, and where is it used?",
+  "a": "F-distribution is the ratio of two scaled chi-square variables. It is used in ANOVA to compare variances across groups and in regression analysis for testing model significance."
+ },
+ {
+  "q": "What is hypothesis testing?",
+  "a": "Hypothesis testing is a statistical method to decide whether there is enough evidence in a sample to infer that a condition holds in the population. In AI, it validates model improvements (e.g., comparing a new algorithm’s accuracy with a baseline)."
+ },
+ {
+  "q": "What is the difference between null and alternative hypothesis?",
+  "a": " Null hypothesis (H₀): Assumes no effect or difference (status quo).  Alternative hypothesis (H₁): Assumes there is an effect or difference. In AI, H₀ may state that a new model performs the same as the old one, while H₁ states that the new model improves performance."
+ },
+ {
+  "q": "What is a p-value?",
+  "a": "A p-value is the probability of obtaining results as extreme as those observed, assuming the null hypothesis is true. A small p-value (<0.05) indicates evidence against H₀. In AI, it’s used to judge if performance improvements are statistically significant."
+ },
+ {
+  "q": "What are confidence intervals?",
+  "a": "A confidence interval is a range of values within which the true population parameter likely lies, with a given confidence level (e.g., 95%). In AI, confidence intervals around metrics like accuracy or AUC show the reliability of results."
+ },
+ {
+  "q": "What is statistical power?",
+  "a": "Statistical power is the probability of correctly rejecting the null hypothesis when the alternative is true. High power reduces the risk of missing real effects. In AI, it ensures A/B tests detect true performance improvements."
+ },
+ {
+  "q": "What are Type I and Type II errors?",
+  "a": " Type I error (false positive): Rejecting H₀ when it’s true.  Type II error (false negative): Failing to reject H₀ when it’s false. In AI, a Type I error might wrongly claim a new model is better, while a Type II error might overlook a truly better model."
+ },
+ {
+  "q": "What is significance level (α)?",
+  "a": "The significance level is the probability threshold (commonly 0.05) for rejecting H₀. It represents the risk of making a Type I error. Lower α makes tests stricter but reduces false positives."
+ },
+ {
+  "q": "What is a one-tailed vs. two-tailed test?",
+  "a": " One-tailed test: Tests for effect in one direction only.\n Two-tailed test: Tests for effect in both directions.\nIn AI, use a one-tailed test if you only care whether a new model is better, and two-tailed if you care whether it is either better or worse."
+ },
+ {
+  "q": "What is a Z-test? When is it used?",
+  "a": "A Z-test checks whether sample means differ significantly from a population mean or another sample mean, using standard normal distribution. It’s used when population variance is known and sample size is large (>30)."
+ },
+ {
+  "q": "What is a T-test? When is it used?",
+  "a": "A T-test compares means using the t-distribution, suitable for small samples or when variance is unknown. In AI, a T-test can compare model performance across two different datasets."
+ },
+ {
+  "q": "What is a Chi-Square test?",
+  "a": "The Chi-Square test measures how observed categorical data compares with expected frequencies. It’s widely used in feature independence tests, such as checking if a categorical feature is independent of the target in AI."
+ },
+ {
+  "q": "What is ANOVA (Analysis of Variance)?",
+  "a": "ANOVA tests whether means of multiple groups are equal by comparing within-group and between-group variance. In AI, it helps compare the performance of several models or hyperparameter settings at once."
+ },
+ {
+  "q": "What is the difference between one-way and two-way ANOVA?",
+  "a": " One-way ANOVA: Compares means across groups based on one factor.  Two-way ANOVA: Considers two factors and their interaction. In AI, two-way ANOVA may evaluate both algorithm type and dataset size effects on performance."
+ },
+ {
+  "q": "What is MANOVA (Multivariate ANOVA)?",
+  "a": "MANOVA extends ANOVA to multiple dependent variables. Instead of testing one outcome (e.g., accuracy), it can simultaneously test multiple metrics (e.g., accuracy and F1-score)."
+ },
+ {
+  "q": "What is the Kruskal-Wallis test?",
+  "a": "The Kruskal-Wallis test is a non-parametric alternative to ANOVA that compares medians across groups without assuming normal distribution. It’s useful in AI when data is skewed or ordinal."
+ },
+ {
+  "q": "What is the Wilcoxon signed-rank test?",
+  "a": "The Wilcoxon signed-rank test is a non-parametric test for comparing paired samples. In AI, it can compare two algorithms’ performance across the same datasets without assuming normality."
+ },
+ {
+  "q": "What is the Kolmogorov-Smirnov test?",
+  "a": "The KS test checks whether a sample comes from a specific distribution or compares two distributions. In AI, it can test if predicted probabilities follow the expected distribution."
+ },
+ {
+  "q": "What is A/B testing, and why is it important?",
+  "a": "A/B testing compares two versions (A and B) of a system to see which performs better. In AI, it’s critical for validating model improvements in production—such as testing if a new recommender increases user engagement."
+ },
+ {
+  "q": "What is bootstrapping in statistics?",
+  "a": "Bootstrapping is a resampling technique that draws repeated samples with replacement from the dataset to estimate variability. In AI, it’s used for model validation, confidence intervals, and ensemble methods like bagging."
+ },
+ {
+  "q": "What is permutation testing?",
+  "a": "Permutation testing evaluates the significance of a result by randomly shuffling labels and recalculating test statistics. In AI, it helps assess if model accuracy is better than chance without distributional assumptions."
+ },
+ {
+  "q": "What is regression analysis?",
+  "a": "Regression analysis is a statistical technique for modeling the relationship between a dependent variable and one or more independent variables. In AI, regression is used for prediction tasks such as sales forecasting, price estimation, or demand prediction."
+ },
+ {
+  "q": "What is linear regression?",
+  "a": "Linear regression models the relationship between variables as a straight line:\ny=β0+β1x+ϵ It assumes a linear relationship between input features and output. In AI, it’s a baseline model for prediction tasks and is also used to interpret feature importance."
+ },
+ {
+  "q": "What assumptions does linear regression make?",
+  "a": " Linearity between features and target\n Independence of errors\n Homoscedasticity (constant error variance)\n No multicollinearity among predictors\n Errors normally distributed\nThese assumptions ensure valid inference and reliable predictions."
+ },
+ {
+  "q": "What is logistic regression?",
+  "a": "Logistic regression models binary outcomes using the logistic (sigmoid) function. Instead of predicting values, it predicts probabilities of belonging to a class. It’s widely used in AI for classification tasks like spam detection or fraud prediction."
+ },
+ {
+  "q": "What is the odds ratio in logistic regression?",
+  "a": "The odds ratio quantifies how a one-unit change in a feature affects the odds of the outcome. An odds ratio >1 increases the likelihood of the event, while <1 decreases it. It’s useful for interpreting feature impact in classification."
+ },
+ {
+  "q": "What are residuals in regression?",
+  "a": "Residuals are the differences between observed values and predicted values. Analyzing residuals helps check model assumptions, detect outliers, and evaluate model fit."
+ },
+ {
+  "q": "What is R² (coefficient of determination)?",
+  "a": "R² measures the proportion of variance in the dependent variable explained by the model. Ranging from 0 to 1, higher values indicate better fit. In AI, it’s used as a performance metric for regression models."
+ },
+ {
+  "q": "What is adjusted R²?",
+  "a": "Adjusted R² modifies R² by accounting for the number of predictors. It penalizes adding irrelevant variables, making it a better measure for comparing models with different numbers of features."
+ },
+ {
+  "q": "What is multicollinearity?",
+  "a": "Multicollinearity occurs when independent variables are highly correlated, making it difficult to estimate their individual effects. This inflates variance of coefficients and reduces model interpretability."
+ },
+ {
+  "q": "How do you detect multicollinearity?",
+  "a": "Methods include:\n Variance Inflation Factor (VIF) > 10\n High pairwise correlation among predictors\n Instability in regression coefficients\nDetecting and resolving it improves model reliability."
+ },
+ {
+  "q": "What is heteroscedasticity?",
+  "a": "Heteroscedasticity occurs when the variance of errors is not constant across values of predictors. It violates regression assumptions and leads to inefficient estimates. Plotting residuals vs. fitted values helps detect it."
+ },
+ {
+  "q": "What is homoscedasticity?",
+  "a": "Homoscedasticity means errors have constant variance across all predictor values. It’s an important assumption in regression, ensuring valid standard errors and significance tests."
+ },
+ {
+  "q": "What is correlation coefficient (Pearson’s r)?",
+  "a": "Pearson’s correlation coefficient measures the linear relationship between two variables, ranging from –1 (perfect negative) to +1 (perfect positive). In AI, it’s used for feature selection and exploratory data analysis."
+ },
+ {
+  "q": "What is Spearman’s rank correlation?",
+  "a": "Spearman’s correlation measures monotonic relationships using rank-order data. Unlike Pearson’s, it does not assume linearity or normality, making it useful for ordinal or skewed data."
+ },
+ {
+  "q": "What is Kendall’s Tau correlation?",
+  "a": "Kendall’s Tau measures ordinal association by comparing concordant and discordant pairs of observations. It’s more robust to outliers than Pearson’s and useful in non-parametric statistics."
+ },
+ {
+  "q": "What is autocorrelation?",
+  "a": "Autocorrelation measures the correlation of a variable with itself over successive time intervals. In AI, it’s critical in time series analysis for detecting seasonality and lag effects."
+ },
+ {
+  "q": "What is partial correlation?",
+  "a": "Partial correlation measures the relationship between two variables while controlling for the effect of others. In AI, it helps identify true relationships after removing confounding variables."
+ },
+ {
+  "q": "What is stepwise regression?",
+  "a": "Stepwise regression is an automated feature selection method that adds or removes predictors based on statistical significance (p-values, AIC, BIC). It helps build simpler models but risks overfitting."
+ },
+ {
+  "q": "What is regularization in regression (L1, L2)?",
+  "a": "Regularization adds penalty terms to the regression cost function to prevent overfitting:\n L1 (Lasso): Encourages sparsity by shrinking some coefficients to zero.  L2 (Ridge): Shrinks coefficients but keeps all predictors. Both improve generalization in AI models."
+ },
+ {
+  "q": "What is the difference between Ridge and Lasso regression?",
+  "a": " Ridge regression (L2): Shrinks coefficients but never eliminates variables. Best for multicollinearity.\n Lasso regression (L1): Can reduce some coefficients to zero, performing variable selection. Best for sparse models."
+ },
+ {
+  "q": "What is Maximum Likelihood Estimation (MLE)?",
+  "a": "MLE is a method of estimating parameters by finding values that maximize the likelihood of observing the given data. In AI, it’s widely used in logistic regression, HMMs, and neural network training."
+ },
+ {
+  "q": "What is Bayesian Inference?",
+  "a": "Bayesian inference updates prior beliefs with new data using Bayes’ Theorem. It provides posterior probabilities instead of single estimates, making it useful for uncertainty quantification in AI models."
+ },
+ {
+  "q": "What is Maximum A Posteriori (MAP) estimation?",
+  "a": "MAP estimation is similar to MLE but incorporates a prior distribution. It finds the parameter value that maximizes the posterior probability. In AI, MAP is used in Bayesian networks and NLP models."
+ },
+ {
+  "q": "What is Markov Chain Monte Carlo (MCMC)?",
+  "a": "MCMC is a class of algorithms for sampling from complex probability distributions using Markov chains. In AI, it’s applied in Bayesian deep learning, probabilistic graphical models, and reinforcement learning."
+ },
+ {
+  "q": "What is Gibbs Sampling?",
+  "a": "Gibbs Sampling is an MCMC method where variables are sampled iteratively from their conditional distributions. It’s commonly used in topic modeling (e.g., Latent Dirichlet Allocation)."
+ },
+ {
+  "q": "What is the Expectation-Maximization (EM) algorithm?",
+  "a": "EM is an iterative algorithm for estimating parameters in models with latent variables. It alternates between estimating missing data (E-step) and maximizing likelihood (M-step). In AI, it’s used in Gaussian Mixture Models and clustering."
+ },
+ {
+  "q": "What are Latent Variable Models?",
+  "a": "Latent variable models include hidden (unobserved) variables that explain observed data. Examples include factor analysis, topic models, and hidden Markov models. In AI, they capture hidden structure in data."
+ },
+ {
+  "q": "What is Principal Component Analysis (PCA)?",
+  "a": "PCA is a dimensionality reduction technique that transforms correlated features into uncorrelated principal components. In AI, PCA reduces feature space, speeds up training, and removes noise."
+ },
+ {
+  "q": "What is Factor Analysis?",
+  "a": "Factor analysis models observed variables as influenced by a few latent factors plus error terms. It’s used for uncovering hidden structures in data, such as personality traits in psychology or user behavior in AI."
+ },
+ {
+  "q": "What is Singular Value Decomposition (SVD)?",
+  "a": "SVD decomposes a matrix into three matrices:\nA=UΣVT\nIt’s used in dimensionality reduction, noise reduction, and recommendation systems (e.g., collaborative filtering in Netflix)."
+ },
+ {
+  "q": "What is multivariate analysis?",
+  "a": "Multivariate analysis involves analyzing multiple variables simultaneously to understand their relationships. In AI, techniques like MANOVA, canonical correlation, and clustering are used for high-dimensional data analysis."
+ },
+ {
+  "q": "What is time series analysis in statistics?",
+  "a": "Time series analysis studies sequential data over time to identify trends, seasonality, and cycles. In AI, it’s used in stock price prediction, weather forecasting, and anomaly detection."
+ },
+ {
+  "q": "What is stationarity in time series?",
+  "a": "Stationarity means statistical properties (mean, variance, autocorrelation) remain constant over time. Many AI time series models (e.g., ARIMA) require stationarity for accurate predictions."
+ },
+ {
+  "q": "What is the ARIMA model in statistics?",
+  "a": "ARIMA (AutoRegressive Integrated Moving Average) combines autoregression, differencing, and moving averages to model time series data. It’s used in AI for forecasting sales, demand, and resource usage."
+ },
+ {
+  "q": "What is cross-validation from a statistical perspective?",
+  "a": "Cross-validation partitions data into training and validation sets to assess model performance. Statistically, it reduces bias and variance in error estimates. In AI, k-fold cross-validation is standard for model evaluation."
+ },
+ {
+  "q": "What is statistical significance in AI models?",
+  "a": "Statistical significance tests whether an observed effect (e.g., accuracy improvement) is likely due to chance. In AI, it ensures that performance gains are genuine and not random fluctuations."
+ },
+ {
+  "q": "What is False Discovery Rate (FDR)?",
+  "a": "FDR is the expected proportion of false positives among rejected hypotheses. It’s crucial when testing multiple features or models, helping avoid overestimating effects."
+ },
+ {
+  "q": "What is the difference between confidence bands and prediction intervals?",
+  "a": " Confidence bands: Range for the mean prediction across samples.  Prediction intervals: Range for individual future observations. In AI, prediction intervals are more useful for uncertainty in forecasts."
+ },
+ {
+  "q": "How does statistics help in feature selection?",
+  "a": "Statistics identifies relevant features using correlation tests, Chi-Square, ANOVA, and mutual information. This reduces dimensionality, improves efficiency, and avoids overfitting in AI models."
+ },
+ {
+  "q": "How does statistics support AI model evaluation and fairness?",
+  "a": "Statistics ensures reliable evaluation by measuring accuracy, precision, recall, confidence intervals, and hypothesis testing. It also supports fairness by detecting bias through statistical parity, disparate impact, or hypothesis-driven subgroup analysis."
+ }
+]

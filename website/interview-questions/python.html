@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Python interview questions | SivamX</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="214 Python interview questions with full answers, free to read and practise.">
+<link rel="canonical" href="https://sivamx.com/interview-questions/python.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="../index.html">SivamX</a>
+  <nav aria-label="Main"><a href="index.html">Interview questions</a><a href="../index.html#problems">AI solutions</a></nav>
+  <a class="btn" href="../index.html#ask">Work with us</a>
+</div></header>
+<main>
+<section class="top"><div class="in">
+  <p class="crumb"><a href="index.html">All topics</a></p>
+  <h1>Python interview questions</h1>
+  <p>214 questions with full answers. Read them through, or test yourself.</p>
+  <div class="acts"><button class="btn" id="start" type="button">Test yourself</button></div>
+</div></section>
+<section class="band" id="practice" data-topic="python" hidden><div class="in card">
+  <p id="pcount"></p><h2 id="pq"></h2><div class="a" id="pa" hidden></div>
+  <div class="acts"><button class="btn dark" id="reveal" type="button">Show answer</button><button class="btn" id="knew" type="button" hidden>I knew it</button><button class="btn dark" id="again" type="button" hidden>Practise again later</button><button class="plain" id="stop" type="button">Back to the list</button></div>
+</div></section>
+<section class="band" id="list"><div class="in">
+  <div class="tools"><label for="filter">Find in this topic<input id="filter" type="search" autocomplete="off"></label><button class="plain" id="all" type="button">Open all answers</button></div>
+  <p id="found" class="note" aria-live="polite"></p>
+  <details class="q" id="q-2616b0b2"><summary>What is Python, and why is it popular for enterprise development?</summary><div class="a"><p>Python is a high-level, interpreted programming language known for its simplicity, readability, and versatility. In enterprise environments like Microsoft, Python is popular because it speeds up prototyping, integrates well with cloud platforms (Azure SDKs), supports data-heavy workflows, and has a huge ecosystem of libraries for AI, web, and automation.</p></div></details>
+<details class="q" id="q-a2719a5d"><summary>Is Python compiled or interpreted?</summary><div class="a"><p>Python is an interpreted language, meaning code is executed line by line at runtime by the Python interpreter. However, internally, Python first compiles code into bytecode (.pyc files) before executing it. This makes Python flexible but often slower than compiled languages like C++.</p></div></details>
+<details class="q" id="q-4c87c63c"><summary>What are Python’s key features?</summary><div class="a"><ul><li>Interpreted and dynamically typed</li><li>High readability with indentation-based syntax</li><li>Cross-platform support</li><li>Large standard library</li><li>Supports OOP, functional, and procedural paradigms</li><li>Rich ecosystem (Django, Flask, Pandas, NumPy, Azure SDKs)</li></ul></div></details>
+<details class="q" id="q-b8e88ca1"><summary>What are Python’s data types?</summary><div class="a"><ul><li>Primitive: int, float, complex, bool, str</li><li>Collections: list, tuple, set, dict</li><li>Special: NoneType, range, frozenset, bytes, bytearray</li></ul><p>Python’s dynamic typing means types are inferred at runtime.</p></div></details>
+<details class="q" id="q-f0253cc3"><summary>How is Python’s memory managed?</summary><div class="a"><p>Python uses automatic memory management with:</p><ul><li>A private heap where objects are stored</li><li>A garbage collector for reclaiming unused memory</li><li>Reference counting and cyclic garbage collection</li></ul></div></details>
+<details class="q" id="q-c905b666"><summary>What are Python’s mutable and immutable data types?</summary><div class="a"><ul><li>Mutable: list, dict, set, bytearray</li><li>Immutable: int, float, str, tuple, frozenset, bytes</li></ul><p>Mutability impacts performance and hashability (e.g., only immutable types can be dictionary keys).</p></div></details>
+<details class="q" id="q-ba05e8b6"><summary>What are Python’s conditional statements?</summary><div class="a"><p>if, elif, and else statements are used to execute code blocks conditionally:</p><pre><code>x = 10
+if x &gt; 5:
+    print(&quot;Greater&quot;)
+else:
+    print(&quot;Smaller&quot;)</code></pre></div></details>
+<details class="q" id="q-5cd0f590"><summary>How are loops handled in Python?</summary><div class="a"><ul><li>for loops iterate over sequences/iterables</li><li>while loops run until a condition is false</li><li>Supports break, continue, and else with loops</li></ul></div></details>
+<details class="q" id="q-a19fb28e"><summary>What is the difference between is and == in Python?</summary><div class="a"><ul><li>== checks value equality</li><li>is checks object identity (whether two variables point to the same memory object).</li></ul></div></details>
+<details class="q" id="q-1a7e7c3f"><summary>What are Python functions, and how are they defined?</summary><div class="a"><p>Functions in Python are defined with def keyword:</p><pre><code>def add(a, b=0):
+    return a + b</code></pre><p>They support default arguments, variable-length arguments (*args, **kwargs), and first-class behavior (can be passed as objects).</p></div></details>
+<details class="q" id="q-8f14c314"><summary>What are Python’s variable scopes (LEGB rule)?</summary><div class="a"><ul><li>Local</li><li>Enclosing</li><li>Global</li><li>Built-in</li></ul><p>Python resolves variable names following this hierarchy.</p></div></details>
+<details class="q" id="q-74af1549"><summary>What is the difference between global and local variables?</summary><div class="a"><ul><li>Local variables: defined inside functions, accessible only within</li><li>Global variables: defined outside, accessible everywhere unless shadowed by local scope</li></ul><p>Use global keyword to modify global variables inside functions.</p></div></details>
+<details class="q" id="q-fb355b58"><summary>What are Python’s built-in data structures?</summary><div class="a"><p>Python provides four core built-in collections:</p><ul><li>List → ordered, mutable, duplicates allowed</li><li>Tuple → ordered, immutable</li><li>Set → unordered, unique elements</li><li>Dict → key–value mapping with fast lookups</li></ul></div></details>
+<details class="q" id="q-7eafcb7d"><summary>What are list comprehensions?</summary><div class="a"><p>A concise way to create lists:</p><pre><code>squares = [x**2 for x in range(5)]</code></pre><p>They are faster and more readable than regular loops.</p></div></details>
+<details class="q" id="q-eb28370a"><summary>What are Python’s string formatting methods?</summary><div class="a"><ul><li>f-strings: f&quot;Name: {name}&quot;</li><li>format(): &quot;Name: {}&quot;.format(name)</li><li>% operator: &quot;Name: %s&quot; % name</li></ul></div></details>
+<details class="q" id="q-9fd05e95"><summary>How does Python handle exceptions?</summary><div class="a"><p>Using try-except-finally blocks:</p><pre><code>try:
+    result = 10 / 0
+except ZeroDivisionError:
+    print(&quot;Cannot divide by zero&quot;)
+finally:
+    print(&quot;Cleanup&quot;)</code></pre></div></details>
+<details class="q" id="q-993506e8"><summary>What are Python’s common exception types?</summary><div class="a"><ul><li>ValueError, TypeError, IndexError, KeyError, ZeroDivisionError, FileNotFoundError, AssertionError</li></ul></div></details>
+<details class="q" id="q-e62f0d73"><summary>What are Python modules and packages?</summary><div class="a"><ul><li>Module: A single .py file containing code</li><li>Package: A collection of modules inside a folder with an __init__.py file</li></ul><p>Packages enable modular, reusable code.</p></div></details>
+<details class="q" id="q-8eb8300b"><summary>What is __name__ == &quot;__main__&quot; in Python?</summary><div class="a"><p>It ensures code runs only when executed directly, not when imported:</p><pre><code>if __name__ == &quot;__main__&quot;:
+    main()</code></pre></div></details>
+<details class="q" id="q-32131e0c"><summary>How do you import modules in Python?</summary><div class="a"><ul><li>import module</li><li>from module import func</li><li>import module as alias</li><li>from package import *</li></ul></div></details>
+<details class="q" id="q-7fe63d84"><summary>What are Python decorators?</summary><div class="a"><p>Decorators are functions that modify the behavior of another function or class without changing its source code. They are commonly used for logging, access control, caching, and performance monitoring.</p><pre><code>def log(func):
+    def wrapper(*args, **kwargs):
+        print(&quot;Calling&quot;, func.__name__)
+        return func(*args, **kwargs)
+    return wrapper
+@log
+def greet(): print(&quot;Hello&quot;)</code></pre></div></details>
+<details class="q" id="q-4d6c07de"><summary>What are Python generators?</summary><div class="a"><p>Generators are functions that use yield to return values one at a time, pausing between calls. They are memory-efficient because they don’t store the entire sequence in memory.</p><pre><code>def counter(n):
+    for i in range(n):
+        yield i</code></pre></div></details>
+<details class="q" id="q-d6919e52"><summary>What is the difference between yield and return?</summary><div class="a"><ul><li>return ends function execution and sends a single value back.</li><li>yield pauses execution, saving state, and allows resumption for the next call.</li></ul></div></details>
+<details class="q" id="q-7aafaf2d"><summary>What are Python iterators and iterables?</summary><div class="a"><ul><li>Iterable: An object implementing __iter__() (e.g., list, tuple, string).</li><li>Iterator: An object with __next__() that returns elements one by one until StopIteration.</li></ul></div></details>
+<details class="q" id="q-a73ce88d"><summary>What are Python’s context managers?</summary><div class="a"><p>Context managers handle setup and cleanup automatically using with.</p><pre><code>with open(&quot;file.txt&quot;) as f:
+    data = f.read()</code></pre><p>Here, the file is automatically closed after use.</p></div></details>
+<details class="q" id="q-bf48d606"><summary>What is the difference between shallow copy and deep copy?</summary><div class="a"><ul><li>Shallow copy (copy.copy) creates a new object but references inner objects.</li><li>Deep copy (copy.deepcopy) creates a new object with completely new copies of all nested objects.</li></ul></div></details>
+<details class="q" id="q-4c87d3eb"><summary>What are closures in Python?</summary><div class="a"><p>Closures are functions that capture and remember variables from their enclosing scope even after the scope has ended.</p><pre><code>def outer(x):
+    def inner(y):
+        return x + y
+    return inner
+add5 = outer(5)
+print(add5(10))  # 15</code></pre></div></details>
+<details class="q" id="q-f35012f9"><summary>What are Python comprehensions?</summary><div class="a"><ul><li>List comprehension: [x*x for x in range(5)]</li><li>Set comprehension: {x for x in range(5)}</li><li>Dict comprehension: {x: x*x for x in range(5)}</li></ul><p>They provide concise syntax and improve readability.</p></div></details>
+<details class="q" id="q-26a94c43"><summary>What is duck typing in Python?</summary><div class="a"><p>Duck typing is a concept where the type of an object is determined by its behavior, not its class.</p><p>“If it walks like a duck and quacks like a duck, it’s a duck.”</p><pre><code>def add(x, y): return x + y  # Works for int, float, str, list</code></pre></div></details>
+<details class="q" id="q-50bf8950"><summary>What are Python metaclasses?</summary><div class="a"><p>A metaclass is a “class of a class.” It defines how classes are created, allowing customization of class creation. By default, type is Python’s metaclass.</p></div></details>
+<details class="q" id="q-167b7976"><summary>What are first-class functions in Python?</summary><div class="a"><p>Functions in Python are first-class citizens, meaning they can be:</p><ul><li>Assigned to variables</li><li>Passed as arguments</li><li>Returned from other functions</li></ul></div></details>
+<details class="q" id="q-34310fd0"><summary>What are higher-order functions?</summary><div class="a"><p>Higher-order functions either:</p><ul><li>Take other functions as arguments, or</li><li>Return a function as output</li></ul><p>Examples: map(), filter(), sorted()</p></div></details>
+<details class="q" id="q-b85ec877"><summary>What are Python’s built-in higher-order functions?</summary><div class="a"><ul><li>map(func, iterable)</li><li>filter(func, iterable)</li><li>reduce(func, iterable) (from functools)</li><li>sorted(iterable, key=func)</li></ul></div></details>
+<details class="q" id="q-2518b17b"><summary>What is the difference between @staticmethod and @classmethod?</summary><div class="a"><ul><li>@staticmethod: Doesn’t take self or cls; behaves like a regular function inside a class.</li><li>@classmethod: Takes cls as the first parameter, can modify class-level state.</li></ul></div></details>
+<details class="q" id="q-3f1b2c1b"><summary>What is Python’s property decorator used for?</summary><div class="a"><p>It turns class methods into attributes while maintaining encapsulation.</p><pre><code>class Person:
+    def __init__(self, age): self._age = age
+    @property
+    def age(self): return self._age</code></pre></div></details>
+<details class="q" id="q-1602ada1"><summary>What are Python’s *args and **kwargs?</summary><div class="a"><ul><li>*args: Variable-length positional arguments (tuple).</li><li>**kwargs: Variable-length keyword arguments (dict).</li></ul><pre><code>def func(*args, **kwargs): pass</code></pre></div></details>
+<details class="q" id="q-c8efa70a"><summary>What are Python’s __slots__?</summary><div class="a"><p>__slots__ restricts the attributes a class can have, reducing memory usage by avoiding __dict__. Useful in memory-sensitive applications.</p></div></details>
+<details class="q" id="q-1c4a58d0"><summary>What is monkey patching in Python?</summary><div class="a"><p>Monkey patching is dynamically modifying a class or module at runtime.</p><pre><code>import math
+math.sqrt = lambda x: &quot;patched!&quot;</code></pre></div></details>
+<details class="q" id="q-f17237c9"><summary>What are Python’s type hints (PEP 484)?</summary><div class="a"><p>Type hints allow developers to specify expected argument and return types for readability and tooling support:</p><pre><code>def add(x: int, y: int) -&gt; int:
+    return x + y</code></pre></div></details>
+<details class="q" id="q-9c2fa75e"><summary>What is the difference between static typing and dynamic typing in Python?</summary><div class="a"><ul><li>Dynamic typing: Types are checked at runtime (default Python behavior).</li><li>Static typing: With type hints + tools like mypy, types are checked before runtime, improving reliability in large projects.</li></ul></div></details>
+<details class="q" id="q-c5cd0123"><summary>What is Object-Oriented Programming (OOP) in Python?</summary><div class="a"><p>OOP is a paradigm where code is organized into objects—bundles of data (attributes) and behavior (methods). Python fully supports OOP with classes, inheritance, polymorphism, and encapsulation, making code modular, reusable, and maintainable.</p></div></details>
+<details class="q" id="q-2ba6495d"><summary>How do you define a class in Python?</summary><div class="a"><pre><code>class Person:
+    def __init__(self, name):
+        self.name = name
+    def greet(self):
+        return f&quot;Hello, I’m {self.name}&quot;</code></pre><p>Here, __init__ is the constructor, and self refers to the instance.</p></div></details>
+<details class="q" id="q-529018e0"><summary>What is the difference between a class and an object?</summary><div class="a"><ul><li>Class: A blueprint that defines structure and behavior.</li><li>Object: An instance of a class with actual values.</li></ul></div></details>
+<details class="q" id="q-4cd317f4"><summary>What are instance, class, and static variables in Python?</summary><div class="a"><ul><li>Instance variable: Defined inside __init__, unique per object.</li><li>Class variable: Shared across all instances.</li><li>Static variable: Same as class variable but usually used with @staticmethod.</li></ul></div></details>
+<details class="q" id="q-81a1399d"><summary>What is the difference between instance methods, class methods, and static methods?</summary><div class="a"><ul><li>Instance method: Takes self, works on object data.</li><li>Class method: Takes cls, works on class data.</li><li>Static method: No self/cls, independent utility function inside class.</li></ul></div></details>
+<details class="q" id="q-3cb51258"><summary>What is inheritance in Python?</summary><div class="a"><p>Inheritance allows a class to acquire properties of another.</p><p>class Animal: pass</p><p>class Dog(Animal): pass</p><p>Dog inherits Animal’s methods and attributes.</p></div></details>
+<details class="q" id="q-47b39c51"><summary>What is multiple inheritance in Python?</summary><div class="a"><p>A class can inherit from multiple classes:</p><p>class A: pass</p><p>class B: pass</p><p>class C(A, B): pass</p><p>Python resolves conflicts using Method Resolution Order (MRO).</p></div></details>
+<details class="q" id="q-a5682996"><summary>What is polymorphism in Python?</summary><div class="a"><p>Polymorphism allows different classes to implement methods with the same name but different behavior.</p><pre><code>class Dog:
+    def sound(self): return &quot;Bark&quot;
+class Cat:
+    def sound(self): return &quot;Meow&quot;</code></pre></div></details>
+<details class="q" id="q-49ea0b79"><summary>What is encapsulation in Python?</summary><div class="a"><p>Encapsulation restricts direct access to data. Python uses naming conventions:</p><ul><li>_protected (convention)</li><li>__private (name mangling)</li></ul></div></details>
+<details class="q" id="q-624fcc3a"><summary>What is abstraction in Python?</summary><div class="a"><p>Abstraction hides implementation details and exposes only essential features. Python supports it via abstract base classes (ABC) in abc module.</p></div></details>
+<details class="q" id="q-247a6b66"><summary>What is Method Resolution Order (MRO) in Python?</summary><div class="a"><p>MRO determines the order in which base classes are searched. Python uses C3 linearization, available via ClassName.__mro__ or mro() method.</p></div></details>
+<details class="q" id="q-31de92d8"><summary>What is the difference between __init__ and __new__?</summary><div class="a"><ul><li>__new__: Creates the instance (called first).</li><li>__init__: Initializes attributes of the instance (called after creation).</li></ul></div></details>
+<details class="q" id="q-34728884"><summary>What are dunder (magic) methods in Python?</summary><div class="a"><p>Special methods with __ prefix/suffix, enabling operator overloading.</p><p>Examples:</p><ul><li>__str__, __repr__ → string representation</li><li>__len__ → length</li><li>__add__ → + operator</li></ul></div></details>
+<details class="q" id="q-3ab9e90e"><summary>What is operator overloading in Python?</summary><div class="a"><p>Defining custom behavior for operators using dunder methods.</p><pre><code>class Vector:
+    def __init__(self, x): self.x = x
+    def __add__(self, other): return Vector(self.x + other.x)</code></pre></div></details>
+<details class="q" id="q-a59b0cd3"><summary>What are abstract base classes in Python?</summary><div class="a"><p>They define a contract for subclasses.</p><pre><code>from abc import ABC, abstractmethod
+class Animal(ABC):
+    @abstractmethod
+    def sound(self): pass</code></pre><p>Subclasses must implement sound().</p></div></details>
+<details class="q" id="q-1ca0389d"><summary>What is the difference between isinstance() and issubclass()?</summary><div class="a"><ul><li>isinstance(obj, Class) → checks if object is an instance of Class</li><li>issubclass(ClassA, ClassB) → checks if ClassA inherits from ClassB</li></ul></div></details>
+<details class="q" id="q-98ac1842"><summary>How do private variables work in Python?</summary><div class="a"><p>Python has no true private variables. Using __var triggers name mangling → _ClassName__var. It discourages, but doesn’t prevent, access.</p></div></details>
+<details class="q" id="q-d8d57708"><summary>What is composition in OOP, and how is it different from inheritance?</summary><div class="a"><ul><li>Composition: One class contains objects of another (HAS-A relationship).</li><li>Inheritance: One class extends another (IS-A relationship).</li></ul><p>Composition is often preferred for flexibility.</p></div></details>
+<details class="q" id="q-4205baa4"><summary>What is method overriding in Python?</summary><div class="a"><p>When a subclass provides a new implementation of a parent method with the same name and signature.</p></div></details>
+<details class="q" id="q-34cc67e3"><summary>What is the difference between __str__ and __repr__?</summary><div class="a"><ul><li>__str__: Returns human-readable string, used by print().</li><li>__repr__: Returns unambiguous developer-oriented string, used in debugging.</li></ul></div></details>
+<details class="q" id="q-8527d37f"><summary>What is the difference between a list and a tuple?</summary><div class="a"><ul><li>List: Mutable, slower, uses more memory</li><li>Tuple: Immutable, faster, hashable (usable as dict keys)</li></ul></div></details>
+<details class="q" id="q-b5d0de24"><summary>What is the difference between a set and a frozenset?</summary><div class="a"><ul><li>set → Mutable, can add/remove elements</li><li>frozenset → Immutable, hashable, can be used as dict keys</li></ul></div></details>
+<details class="q" id="q-c7c03205"><summary>What is the difference between shallow copy and deep copy in data structures?</summary><div class="a"><ul><li>Shallow copy → Copies object but references inner objects</li><li>Deep copy → Copies both object and all nested objects</li></ul><pre><code>import copy
+copy.copy(obj)      # shallow
+copy.deepcopy(obj)  # deep</code></pre></div></details>
+<details class="q" id="q-b9c10422"><summary>What is a stack in Python, and how is it implemented?</summary><div class="a"><p>A stack is a LIFO (Last-In, First-Out) structure. Implemented using list (append() and pop()) or collections.deque for efficiency.</p></div></details>
+<details class="q" id="q-f547fe33"><summary>What is a queue in Python, and how is it implemented?</summary><div class="a"><p>A queue is a FIFO (First-In, First-Out) structure. Implemented using collections.deque or queue.Queue.</p></div></details>
+<details class="q" id="q-f475dc35"><summary>What is the difference between deque and list for queue operations?</summary><div class="a"><ul><li>list.pop(0) is O(n) → inefficient</li><li>deque.popleft() is O(1) → efficient for queue-like operations</li></ul></div></details>
+<details class="q" id="q-c910e425"><summary>How is a priority queue implemented in Python?</summary><div class="a"><p>Using heapq module (min-heap by default):</p><pre><code>import heapq
+pq = []
+heapq.heappush(pq, (2, &quot;task2&quot;))
+heapq.heappush(pq, (1, &quot;task1&quot;))
+heapq.heappop(pq)  # (1, &quot;task1&quot;)</code></pre></div></details>
+<details class="q" id="q-0a66be32"><summary>What is the time complexity of list operations in Python?</summary><div class="a"><ul><li>Indexing → O(1)</li><li>Append → O(1) amortized</li><li>Insert/Delete at arbitrary position → O(n)</li><li>Search → O(n)</li></ul></div></details>
+<details class="q" id="q-f27e3dad"><summary>How is a dictionary implemented internally in Python?</summary><div class="a"><p>Python dictionaries use hash tables. Keys are hashed into indices, enabling O(1) average time complexity for lookup, insert, and delete.</p></div></details>
+<details class="q" id="q-7b4c7954"><summary>What are dictionary views in Python?</summary><div class="a"><ul><li>dict.keys() → view of keys</li><li>dict.values() → view of values</li><li>dict.items() → view of key-value pairs</li></ul><p>They are dynamic and update with dictionary changes.</p></div></details>
+<details class="q" id="q-68b61624"><summary>What is hashing in Python?</summary><div class="a"><p>Hashing converts an object into an integer hash value using __hash__. Immutable types (int, str, tuple) are hashable; mutable ones (list, dict) are not.</p></div></details>
+<details class="q" id="q-c352d564"><summary>What is the difference between a shallow dictionary copy and dict.copy()?</summary><div class="a"><ul><li>copy.copy(dict) and dict.copy() → Shallow copy (nested objects referenced)</li><li>copy.deepcopy(dict) → Deep copy</li></ul></div></details>
+<details class="q" id="q-a605642f"><summary>How do you merge two dictionaries in Python?</summary><div class="a"><ul><li>Python 3.9+: merged = dict1 | dict2</li><li>Pre-3.9: {**dict1, **dict2} or dict1.update(dict2)</li></ul></div></details>
+<details class="q" id="q-27eecf40"><summary>What are namedtuples in Python?</summary><div class="a"><p>Namedtuples (collections.namedtuple) are lightweight immutable objects with named fields, useful for replacing small classes.</p><pre><code>from collections import namedtuple
+Point = namedtuple(&quot;Point&quot;, &quot;x y&quot;)
+p = Point(1, 2)</code></pre></div></details>
+<details class="q" id="q-d15648e7"><summary>What are Counters in Python?</summary><div class="a"><p>collections.Counter counts occurrences of elements in an iterable.</p><pre><code>from collections import Counter
+Counter(&quot;banana&quot;)  # {&#x27;a&#x27;: 3, &#x27;b&#x27;: 1, &#x27;n&#x27;: 2}</code></pre></div></details>
+<details class="q" id="q-fc4ce583"><summary>What are OrderedDicts in Python?</summary><div class="a"><p>collections.OrderedDict remembers the order of insertion (before Python 3.7 dicts were unordered; now dicts preserve order by default).</p></div></details>
+<details class="q" id="q-38b319ca"><summary>What are default dictionaries in Python?</summary><div class="a"><p>collections.defaultdict assigns a default value when a missing key is accessed.</p><pre><code>from collections import defaultdict
+d = defaultdict(int)
+d[&quot;a&quot;] += 1</code></pre></div></details>
+<details class="q" id="q-c6f00e7d"><summary>How do you implement a graph in Python?</summary><div class="a"><p>Using dictionaries/lists:</p><pre><code>graph = {
+    &quot;A&quot;: [&quot;B&quot;, &quot;C&quot;],
+    &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;],
+    &quot;C&quot;: [&quot;A&quot;, &quot;D&quot;],
+    &quot;D&quot;: [&quot;B&quot;, &quot;C&quot;]
+}</code></pre></div></details>
+<details class="q" id="q-942b3191"><summary>What are common sorting algorithms in Python, and which does sorted() use?</summary><div class="a"><ul><li>Bubble sort, quicksort, mergesort, heapsort</li><li>Python’s built-in sorted() and .sort() use Timsort, a hybrid of mergesort and insertion sort with O(n log n) complexity.</li></ul></div></details>
+<details class="q" id="q-64a820b8"><summary>What is the difference between set and frozenset?</summary><div class="a"><ul><li>set: Mutable, elements can be added/removed</li><li>frozenset: Immutable, hashable, can be used as a key in dictionaries</li></ul></div></details>
+<details class="q" id="q-50ec3ce8"><summary>How do you implement a stack in Python?</summary><div class="a"><ul><li>Using list (append(), pop())</li><li>Or collections.deque for O(1) operations</li></ul></div></details>
+<details class="q" id="q-051fc8fe"><summary>How do you implement a queue in Python?</summary><div class="a"><ul><li>Using collections.deque (efficient)</li><li>Or queue.Queue for thread-safe operations</li></ul></div></details>
+<details class="q" id="q-6dcf7ea7"><summary>Why use deque instead of list for queues?</summary><div class="a"><ul><li>list.pop(0) is O(n)</li><li>deque.popleft() is O(1) → better performance</li></ul></div></details>
+<details class="q" id="q-e3ab7dc3"><summary>How do you implement a priority queue in Python?</summary><div class="a"><p>Using heapq (min-heap):</p><pre><code>import heapq
+pq = []
+heapq.heappush(pq, (1, &quot;task1&quot;))
+heapq.heappush(pq, (2, &quot;task2&quot;))
+print(heapq.heappop(pq))  # (1, &quot;task1&quot;)</code></pre></div></details>
+<details class="q" id="q-e24f7a16"><summary>What is the time complexity of common list operations?</summary><div class="a"><ul><li>Indexing: O(1)</li><li>Append: O(1) amortized</li><li>Insert/Delete: O(n)</li><li>Search: O(n)</li></ul></div></details>
+<details class="q" id="q-4115162a"><summary>How are Python dictionaries implemented?</summary><div class="a"><p>They use hash tables, giving O(1) average-time lookup, insert, and delete.</p></div></details>
+<details class="q" id="q-80d26932"><summary>What are dictionary views?</summary><div class="a"><ul><li>dict.keys() → dynamic view of keys</li><li>dict.values() → dynamic view of values</li><li>dict.items() → dynamic view of key-value pairs</li></ul></div></details>
+<details class="q" id="q-57bd3fd7"><summary>How do you copy a dictionary in Python?</summary><div class="a"><ul><li>dict.copy() → shallow copy</li><li>copy.deepcopy(dict) → deep copy</li></ul></div></details>
+<details class="q" id="q-a88023c1"><summary>What is a namedtuple?</summary><div class="a"><p>Lightweight, immutable objects with named fields.</p><pre><code>from collections import namedtuple
+Point = namedtuple(&quot;Point&quot;, &quot;x y&quot;)
+p = Point(1, 2)</code></pre></div></details>
+<details class="q" id="q-9fd80f4a"><summary>What is a Counter?</summary><div class="a"><p>collections.Counter counts element frequencies.</p><pre><code>from collections import Counter
+Counter(&quot;banana&quot;)  # {&#x27;a&#x27;: 3, &#x27;n&#x27;: 2, &#x27;b&#x27;: 1}</code></pre></div></details>
+<details class="q" id="q-4604be7b"><summary>What is an OrderedDict?</summary><div class="a"><p>Before Python 3.7, dicts were unordered. OrderedDict preserved insertion order. Now, regular dicts also preserve order.</p></div></details>
+<details class="q" id="q-0faa919e"><summary>What is a defaultdict?</summary><div class="a"><p>A dict with default values for missing keys.</p><pre><code>from collections import defaultdict
+d = defaultdict(int)
+d[&quot;a&quot;] += 1</code></pre></div></details>
+<details class="q" id="q-b2dff8d7"><summary>How do you represent a graph in Python?</summary><div class="a"><p>Using dictionaries/lists:</p><pre><code>graph = {&quot;A&quot;: [&quot;B&quot;, &quot;C&quot;], &quot;B&quot;: [&quot;A&quot;, &quot;D&quot;], &quot;C&quot;: [&quot;A&quot;], &quot;D&quot;: [&quot;B&quot;]}</code></pre></div></details>
+<details class="q" id="q-2a7509e8"><summary>What sorting algorithm does Python use?</summary><div class="a"><p>Python’s sorted() and .sort() use Timsort — a hybrid of mergesort and insertion sort with O(n log n) complexity.</p></div></details>
+<details class="q" id="q-b82d2311"><summary>What is the Python Standard Library?</summary><div class="a"><p>It’s a collection of built-in modules and packages that come pre-installed with Python, offering ready-to-use tools for file handling, data manipulation, math, OS interaction, networking, testing, and more — reducing the need for third-party libraries.</p></div></details>
+<details class="q" id="q-a428df67"><summary>How do you work with the os module?</summary><div class="a"><p>The os module provides functions for interacting with the operating system:</p><pre><code>import os
+print(os.getcwd())   # current working directory
+os.mkdir(&quot;test&quot;)     # create directory</code></pre></div></details>
+<details class="q" id="q-94093dc8"><summary>What is the difference between os and sys modules?</summary><div class="a"><ul><li>os → Interacts with the operating system (files, directories, environment variables)</li><li>sys → Provides access to Python runtime environment (interpreter, modules, paths, argv)</li></ul></div></details>
+<details class="q" id="q-78314153"><summary>What does the sys.argv list contain?</summary><div class="a"><p>It holds command-line arguments passed to a Python script.</p><ul><li>sys.argv[0] → script name</li><li>sys.argv[1:] → arguments</li></ul></div></details>
+<details class="q" id="q-6ff3c359"><summary>How do you use the math module?</summary><div class="a"><p>The math module provides mathematical functions like sqrt, factorial, log, pi.</p><pre><code>import math
+print(math.sqrt(16))  # 4.0</code></pre></div></details>
+<details class="q" id="q-687734ba"><summary>How is the random module used?</summary><div class="a"><p>It generates pseudo-random numbers.</p><pre><code>import random
+print(random.randint(1, 10))  # random int between 1–10
+print(random.choice([&quot;A&quot;, &quot;B&quot;, &quot;C&quot;]))</code></pre></div></details>
+<details class="q" id="q-f21b11b1"><summary>What does the datetime module provide?</summary><div class="a"><p>It handles dates and times:</p><pre><code>from datetime import datetime
+now = datetime.now()
+print(now.strftime(&quot;%Y-%m-%d %H:%M&quot;))</code></pre></div></details>
+<details class="q" id="q-98ed9831"><summary>What is the difference between time and datetime modules?</summary><div class="a"><ul><li>time → Works with timestamps and delays (time.sleep())</li><li>datetime → Provides higher-level date and time manipulation</li></ul></div></details>
+<details class="q" id="q-7ee6b738"><summary>How do you parse JSON in Python?</summary><div class="a"><p>Using the json module:</p><pre><code>import json
+data = &#x27;{&quot;name&quot;: &quot;Alice&quot;}&#x27;
+parsed = json.loads(data)</code></pre></div></details>
+<details class="q" id="q-3b283820"><summary>What are Python’s regular expressions used for?</summary><div class="a"><p>Handled by the re module for pattern matching:</p><pre><code>import re
+print(re.findall(r&quot;\d+&quot;, &quot;ID 123&quot;))  # [&#x27;123&#x27;]</code></pre></div></details>
+<details class="q" id="q-01cb2d0d"><summary>What is the collections module?</summary><div class="a"><p>It provides specialized container datatypes:</p><ul><li>namedtuple</li><li>deque</li><li>Counter</li><li>OrderedDict</li><li>defaultdict</li></ul></div></details>
+<details class="q" id="q-8acda2b1"><summary>What is the itertools module used for?</summary><div class="a"><p>It provides efficient iterators for looping and combinatorial constructs:</p><pre><code>import itertools
+print(list(itertools.permutations([1, 2, 3], 2)))</code></pre></div></details>
+<details class="q" id="q-fe218378"><summary>What is the functools module used for?</summary><div class="a"><p>It provides higher-order functions like:</p><ul><li>reduce</li><li>partial (fix arguments of a function)</li><li>lru_cache (memoization decorator)</li></ul></div></details>
+<details class="q" id="q-aa03c634"><summary>How is the logging module used?</summary><div class="a"><p>It provides a standard way to log messages:</p><pre><code>import logging
+logging.basicConfig(level=logging.INFO)
+logging.info(&quot;This is a log&quot;)</code></pre></div></details>
+<details class="q" id="q-6e0cca5b"><summary>What is the difference between logging and print?</summary><div class="a"><ul><li>print → For debugging only</li><li>logging → Supports levels (DEBUG, INFO, ERROR), formatting, file output, useful in production</li></ul></div></details>
+<details class="q" id="q-1bf90a9e"><summary>What is the subprocess module used for?</summary><div class="a"><p>It allows execution of system commands from Python.</p><pre><code>import subprocess
+subprocess.run([&quot;echo&quot;, &quot;Hello&quot;])</code></pre></div></details>
+<details class="q" id="q-e7b27542"><summary>What is the threading module used for?</summary><div class="a"><p>It enables concurrent execution using threads:</p><pre><code>import threading
+def worker(): print(&quot;Working&quot;)
+t = threading.Thread(target=worker)
+t.start()</code></pre></div></details>
+<details class="q" id="q-97694766"><summary>What is the multiprocessing module used for?</summary><div class="a"><p>It enables parallel execution across CPU cores, overcoming GIL limitations.</p><pre><code>from multiprocessing import Process
+def worker(): print(&quot;Task&quot;)
+p = Process(target=worker)
+p.start()</code></pre></div></details>
+<details class="q" id="q-109dc60d"><summary>What is the argparse module used for?</summary><div class="a"><p>It parses command-line arguments for scripts:</p><pre><code>import argparse
+parser = argparse.ArgumentParser()
+parser.add_argument(&quot;--name&quot;)
+args = parser.parse_args()</code></pre></div></details>
+<details class="q" id="q-4d5def3f"><summary>What is the pickle module used for?</summary><div class="a"><p>It serializes and deserializes Python objects into binary format.</p><pre><code>import pickle
+data = {&quot;a&quot;: 1}
+with open(&quot;file.pkl&quot;, &quot;wb&quot;) as f:
+    pickle.dump(data, f)</code></pre></div></details>
+<details class="q" id="q-c577d929"><summary>Why is Python widely used for data analysis?</summary><div class="a"><p>Python offers a huge ecosystem of libraries like NumPy, Pandas, Matplotlib, SciPy, and scikit-learn. Its simplicity, readability, and integration with databases, cloud, and machine learning frameworks make it the go-to choice for data analytics.</p></div></details>
+<details class="q" id="q-a73eb2d3"><summary>What is NumPy, and why is it important?</summary><div class="a"><p>NumPy is the foundation of scientific computing in Python. It provides:</p><ul><li>Efficient multidimensional arrays (ndarray)</li><li>Fast mathematical operations (C-optimized)</li><li>Tools for linear algebra, statistics, and FFTs</li></ul></div></details>
+<details class="q" id="q-bbc0f83f"><summary>How do you create a NumPy array?</summary><div class="a"><pre><code>import numpy as np
+arr = np.array([1, 2, 3])
+zeros = np.zeros((2,2))
+ones = np.ones((3,))</code></pre></div></details>
+<details class="q" id="q-21219b5e"><summary>Difference between Python lists and NumPy arrays?</summary><div class="a"><ul><li>List: General-purpose, stores mixed data types, slower</li><li>NumPy array: Fixed type, optimized for numerical operations, much faster</li></ul></div></details>
+<details class="q" id="q-d69fc774"><summary>What is Pandas, and what are its main data structures?</summary><div class="a"><p>Pandas is a data manipulation library.</p><ul><li>Series → 1D labeled array</li><li>DataFrame → 2D labeled table (rows &amp; columns)</li></ul></div></details>
+<details class="q" id="q-7e657368"><summary>How do you create a Pandas DataFrame?</summary><div class="a"><pre><code>import pandas as pd
+data = {&quot;name&quot;: [&quot;A&quot;, &quot;B&quot;], &quot;age&quot;: [25, 30]}
+df = pd.DataFrame(data)</code></pre></div></details>
+<details class="q" id="q-2b440192"><summary>How do you handle missing data in Pandas?</summary><div class="a"><ul><li>df.dropna() → remove missing rows</li><li>df.fillna(value) → replace with value</li><li>df.interpolate() → estimate missing values</li></ul></div></details>
+<details class="q" id="q-412637ca"><summary>How do you select rows and columns in Pandas?</summary><div class="a"><ul><li>df[&quot;col&quot;] → column</li><li>df.loc[row, col] → label-based</li><li>df.iloc[row, col] → index-based</li></ul></div></details>
+<details class="q" id="q-cc949436"><summary>How do you merge/join DataFrames in Pandas?</summary><div class="a"><ul><li>pd.concat([df1, df2]) → concatenate</li><li>pd.merge(df1, df2, on=&quot;key&quot;) → SQL-style joins</li></ul></div></details>
+<details class="q" id="q-bf3e5ce5"><summary>How do you group and aggregate data in Pandas?</summary><div class="a"><pre><code>df.groupby(&quot;department&quot;)[&quot;salary&quot;].mean()</code></pre><p>Groups by department and calculates average salary.</p></div></details>
+<details class="q" id="q-5ae6350d"><summary>What is vectorization in NumPy/Pandas?</summary><div class="a"><p>Vectorization applies operations to entire arrays/columns at once instead of looping. This is much faster due to underlying C optimizations.</p></div></details>
+<details class="q" id="q-904bf1cd"><summary>What is broadcasting in NumPy?</summary><div class="a"><p>Broadcasting allows operations on arrays of different shapes by automatically expanding dimensions.</p><p>np.array([1,2,3]) + 5  # [6,7,8]</p></div></details>
+<details class="q" id="q-c2562754"><summary>What is the difference between .loc[] and .iloc[] in Pandas?</summary><div class="a"><ul><li>.loc[]: Label-based indexing</li><li>.iloc[]: Integer-based indexing</li></ul></div></details>
+<details class="q" id="q-77cd5296"><summary>How do you read and write CSV files with Pandas?</summary><div class="a"><pre><code>df = pd.read_csv(&quot;data.csv&quot;)
+df.to_csv(&quot;out.csv&quot;, index=False)</code></pre></div></details>
+<details class="q" id="q-45ec1d64"><summary>How do you visualize data with Matplotlib?</summary><div class="a"><pre><code>import matplotlib.pyplot as plt
+plt.plot([1,2,3], [4,5,6])
+plt.show()</code></pre><p>It creates 2D plots like line, bar, scatter, and histogram.</p></div></details>
+<details class="q" id="q-239455fa"><summary>What is Seaborn, and how is it different from Matplotlib?</summary><div class="a"><p>Seaborn is built on Matplotlib, providing high-level statistical visualizations with better aesthetics. Example: heatmaps, pairplots, violin plots.</p></div></details>
+<details class="q" id="q-eb32b982"><summary>What is SciPy used for?</summary><div class="a"><p>SciPy extends NumPy with advanced functionality:</p><ul><li>Linear algebra</li><li>Optimization</li><li>Statistics</li><li>Signal processing</li></ul></div></details>
+<details class="q" id="q-10d91dea"><summary>How do you handle large datasets in Pandas efficiently?</summary><div class="a"><ul><li>Use chunksize while reading large files</li><li>Convert object columns to categorical</li><li>Drop unused columns early</li><li>Use Dask or PySpark for distributed data</li></ul></div></details>
+<details class="q" id="q-585edcd9"><summary>What is scikit-learn used for?</summary><div class="a"><p>It’s a machine learning library built on NumPy, SciPy, and Pandas. Provides:</p><ul><li>Regression, classification, clustering</li><li>Preprocessing and feature engineering</li><li>Model evaluation and pipelines</li></ul></div></details>
+<details class="q" id="q-cc7f15fa"><summary>What is the difference between NumPy arrays and Pandas DataFrames?</summary><div class="a"><ul><li>NumPy array: Homogeneous, numerical, efficient for math operations</li><li>Pandas DataFrame: Heterogeneous, tabular, better for real-world datasets with labels</li></ul></div></details>
+<details class="q" id="q-ee83fc68"><summary>How is Python used for web development?</summary><div class="a"><p>Python powers web applications using frameworks like Flask, Django, and FastAPI. These frameworks handle routing, request/response cycles, database integration, authentication, and REST/GraphQL APIs.</p></div></details>
+<details class="q" id="q-f7b0ffb7"><summary>What is Flask, and why is it popular?</summary><div class="a"><p>Flask is a lightweight, micro web framework. It provides the essentials (routing, request handling) but leaves database, authentication, and extensions optional — making it highly flexible.</p></div></details>
+<details class="q" id="q-761d75d9"><summary>How do you define a simple Flask route?</summary><div class="a"><pre><code>from flask import Flask
+app = Flask(__name__)
+@app.route(&quot;/&quot;)
+def home():
+    return &quot;Hello Flask!&quot;</code></pre></div></details>
+<details class="q" id="q-23175370"><summary>What is Django, and why is it different from Flask?</summary><div class="a"><p>Django is a full-stack web framework with built-in ORM, authentication, admin panel, and security features. Unlike Flask, which is minimal, Django follows the “batteries-included” philosophy.</p></div></details>
+<details class="q" id="q-f637dc53"><summary>What is FastAPI, and how does it differ from Flask/Django?</summary><div class="a"><p>FastAPI is a modern, high-performance framework for building APIs.</p><ul><li>Built on ASGI + Starlette</li><li>Automatic Swagger/OpenAPI docs</li><li>Uses type hints for validation</li><li>Faster than Flask and Django for async APIs</li></ul></div></details>
+<details class="q" id="q-2efc38f3"><summary>How do you handle HTTP requests in Flask?</summary><div class="a"><p>Using request objects:</p><pre><code>from flask import request
+@app.route(&quot;/user&quot;, methods=[&quot;POST&quot;])
+def create_user():
+    data = request.json</code></pre></div></details>
+<details class="q" id="q-47c3bb43"><summary>How do you handle HTTP requests in FastAPI?</summary><div class="a"><pre><code>from fastapi import FastAPI
+app = FastAPI()
+@app.post(&quot;/user&quot;)
+def create_user(user: dict):
+    return user</code></pre><p>FastAPI automatically validates input.</p></div></details>
+<details class="q" id="q-0e0acef0"><summary>What is WSGI, and why is it important?</summary><div class="a"><p>WSGI (Web Server Gateway Interface) is a specification that allows web servers (Gunicorn, uWSGI) to communicate with Python web apps (Flask, Django).</p></div></details>
+<details class="q" id="q-6d5021bb"><summary>What is ASGI, and how is it different from WSGI?</summary><div class="a"><ul><li>WSGI: Handles synchronous apps (Flask, Django).</li><li>ASGI: Handles async apps (FastAPI, Django Channels) and supports WebSockets, background tasks.</li></ul></div></details>
+<details class="q" id="q-82254c81"><summary>How do you implement middleware in Flask or FastAPI?</summary><div class="a"><p>Middleware intercepts requests/responses for tasks like logging or auth.</p><pre><code>@app.before_request
+def log_request(): print(&quot;Incoming request&quot;)</code></pre></div></details>
+<details class="q" id="q-62da00df"><summary>How does Django ORM work?</summary><div class="a"><p>Django ORM maps Python classes to database tables.</p><pre><code>class Employee(models.Model):
+    name = models.CharField(max_length=100)</code></pre><p>You can query using Employee.objects.all().</p></div></details>
+<details class="q" id="q-e1a4bf30"><summary>How do you connect Python to databases without ORM?</summary><div class="a"><p>Using sqlite3, psycopg2 (PostgreSQL), mysql-connector, or SQLAlchemy (ORM + raw SQL).</p></div></details>
+<details class="q" id="q-45bfc20b"><summary>What is REST API in Python?</summary><div class="a"><p>REST (Representational State Transfer) is an architectural style using HTTP methods (GET, POST, PUT, DELETE) for CRUD operations. Python frameworks (Flask, FastAPI, Django REST Framework) are commonly used to build them.</p></div></details>
+<details class="q" id="q-94259ac3"><summary>What is the difference between REST and GraphQL APIs?</summary><div class="a"><ul><li>REST: Fixed endpoints, multiple calls for related data</li><li>GraphQL: Single endpoint, client defines required fields, fewer requests</li></ul></div></details>
+<details class="q" id="q-2dd3e9b4"><summary>How do you return JSON responses in Flask?</summary><div class="a"><pre><code>from flask import jsonify
+@app.route(&quot;/data&quot;)
+def data():
+    return jsonify({&quot;name&quot;: &quot;Alice&quot;})</code></pre></div></details>
+<details class="q" id="q-89628bec"><summary>How do you document APIs in FastAPI?</summary><div class="a"><p>FastAPI auto-generates Swagger UI and Redoc documentation at /docs and /redoc using type hints.</p></div></details>
+<details class="q" id="q-25d1e1d1"><summary>How do you implement authentication in Python web apps?</summary><div class="a"><ul><li>Flask → Flask-Login, JWT (PyJWT)</li><li>Django → Built-in auth system</li><li>FastAPI → OAuth2PasswordBearer, JWT tokens</li></ul></div></details>
+<details class="q" id="q-c0c28cd5"><summary>What is CORS, and how do you enable it in Flask/FastAPI?</summary><div class="a"><p>CORS (Cross-Origin Resource Sharing) allows web apps from other domains to access APIs.</p><ul><li>Flask: flask-cors package</li><li>FastAPI: from fastapi.middleware.cors import CORSMiddleware</li></ul></div></details>
+<details class="q" id="q-9c112c7f"><summary>How do you handle background tasks in FastAPI?</summary><div class="a"><pre><code>from fastapi import BackgroundTasks
+@app.post(&quot;/send-email/&quot;)
+def send_email(background_tasks: BackgroundTasks):
+    background_tasks.add_task(process_email)</code></pre></div></details>
+<details class="q" id="q-bce972fa"><summary>What are common deployment options for Python web apps?</summary><div class="a"><ul><li>Flask/Django → Gunicorn + Nginx, Docker containers</li><li>FastAPI → Uvicorn, Hypercorn</li><li>Cloud → Microsoft Azure App Services, AWS Lambda, Google Cloud Run</li></ul></div></details>
+<details class="q" id="q-25246330"><summary>What is concurrency in Python?</summary><div class="a"><p>Concurrency is the ability to handle multiple tasks seemingly at the same time. In Python, it’s achieved using multithreading, multiprocessing, and asyncio.</p></div></details>
+<details class="q" id="q-79518688"><summary>What is the Global Interpreter Lock (GIL)?</summary><div class="a"><p>The GIL ensures only one thread executes Python bytecode at a time. This limits true parallelism in CPU-bound tasks but not in I/O-bound tasks.</p></div></details>
+<details class="q" id="q-2d1ea4a1"><summary>When should you use multithreading in Python?</summary><div class="a"><p>Use multithreading for I/O-bound tasks (e.g., web scraping, file I/O, API calls) where threads spend time waiting for external resources.</p></div></details>
+<details class="q" id="q-01504301"><summary>When should you use multiprocessing in Python?</summary><div class="a"><p>Use multiprocessing for CPU-bound tasks (e.g., image processing, ML training) since each process runs in its own Python interpreter, bypassing the GIL.</p></div></details>
+<details class="q" id="q-f318c86e"><summary>What is the difference between threads and processes?</summary><div class="a"><ul><li>Thread → Lightweight, share memory, limited by GIL</li><li>Process → Independent, own memory space, true parallelism</li></ul></div></details>
+<details class="q" id="q-3ce98920"><summary>How do you create a thread in Python?</summary><div class="a"><pre><code>import threading
+def worker(): print(&quot;Working&quot;)
+t = threading.Thread(target=worker)
+t.start()</code></pre></div></details>
+<details class="q" id="q-9e3ce3ad"><summary>How do you create a process in Python?</summary><div class="a"><pre><code>from multiprocessing import Process
+def task(): print(&quot;Task running&quot;)
+p = Process(target=task)
+p.start()</code></pre></div></details>
+<details class="q" id="q-9f90d579"><summary>What is the concurrent.futures module?</summary><div class="a"><p>It provides a high-level API (ThreadPoolExecutor, ProcessPoolExecutor) for parallel tasks.</p><pre><code>from concurrent.futures import ThreadPoolExecutor
+with ThreadPoolExecutor() as executor:
+    results = executor.map(lambda x: x*x, [1,2,3])</code></pre></div></details>
+<details class="q" id="q-093be11b"><summary>What is asyncio in Python?</summary><div class="a"><p>asyncio provides asynchronous programming with coroutines, enabling concurrent execution of I/O-bound tasks without threads or processes.</p></div></details>
+<details class="q" id="q-f1ea9fca"><summary>How do you define an async function in Python?</summary><div class="a"><pre><code>import asyncio
+async def greet():
+    print(&quot;Hello&quot;)
+    await asyncio.sleep(1)
+    print(&quot;World&quot;)</code></pre></div></details>
+<details class="q" id="q-18a82455"><summary>What is the difference between synchronous and asynchronous execution?</summary><div class="a"><ul><li>Synchronous → Tasks run one after another</li><li>Asynchronous → Tasks can pause (await) and let others run, improving efficiency for I/O-heavy workloads</li></ul></div></details>
+<details class="q" id="q-cc3b6002"><summary>What are coroutines in Python?</summary><div class="a"><p>Coroutines are functions defined with async def that can pause execution using await, allowing other coroutines to run concurrently.</p></div></details>
+<details class="q" id="q-32301e94"><summary>How do you run multiple coroutines in Python?</summary><div class="a"><p>Using asyncio.gather:</p><pre><code>asyncio.run(asyncio.gather(task1(), task2()))</code></pre></div></details>
+<details class="q" id="q-7e818700"><summary>How do you handle race conditions in Python?</summary><div class="a"><p>By using synchronization primitives:</p><ul><li>threading.Lock()</li><li>multiprocessing.Lock()</li></ul><p>These ensure only one thread/process accesses shared data at a time.</p></div></details>
+<details class="q" id="q-4e261e07"><summary>What is the difference between parallelism and concurrency?</summary><div class="a"><ul><li>Concurrency → Structuring tasks to make progress together (may not be simultaneous)</li><li>Parallelism → Executing multiple tasks simultaneously on multiple cores</li></ul></div></details>
+<details class="q" id="q-3d5e4a69"><summary>What are Python’s profiling tools?</summary><div class="a"><ul><li>cProfile → Built-in profiler</li><li>timeit → Benchmark small code snippets</li><li>line_profiler → Third-party library for line-by-line profiling</li></ul></div></details>
+<details class="q" id="q-88f8d999"><summary>How do you optimize Python code performance?</summary><div class="a"><ul><li>Use built-in functions and libraries (NumPy, Pandas)</li><li>Avoid unnecessary loops (vectorization)</li><li>Use generators for memory efficiency</li><li>Profile code before optimization</li></ul></div></details>
+<details class="q" id="q-f3ceec29"><summary>What is memoization in Python?</summary><div class="a"><p>Caching results of function calls to avoid recomputation.</p><pre><code>from functools import lru_cache
+@lru_cache(maxsize=None)
+def fib(n): return n if n &lt; 2 else fib(n-1)+fib(n-2)</code></pre></div></details>
+<details class="q" id="q-727ba751"><summary>How do you manage memory in Python?</summary><div class="a"><ul><li>Use del to remove unused objects</li><li>Use generators instead of lists for streaming data</li><li>Use __slots__ in classes to reduce memory overhead</li><li>Monitor memory via tracemalloc</li></ul></div></details>
+<details class="q" id="q-8b86ecc8"><summary>What libraries help with high-performance computing in Python?</summary><div class="a"><ul><li>NumPy/SciPy → Optimized numerical operations</li><li>Cython → Compile Python to C for speed</li><li>PyPy → Alternative interpreter with JIT compilation</li><li>Dask/Ray → Distributed parallel computing</li></ul></div></details>
+<details class="q" id="q-7e3f3e04"><summary>Why is testing important in Python development?</summary><div class="a"><p>Testing ensures code reliability, catches bugs early, supports refactoring, and improves maintainability. At enterprise scale (like Microsoft), automated testing is crucial for continuous integration and deployment.</p></div></details>
+<details class="q" id="q-7fd2400d"><summary>What are the main types of software testing?</summary><div class="a"><ul><li>Unit Testing → Test individual components</li><li>Integration Testing → Test combined modules</li><li>System Testing → Test full system</li><li>Acceptance Testing → Validate business requirements</li></ul></div></details>
+<details class="q" id="q-27121431"><summary>What is the built-in testing framework in Python?</summary><div class="a"><p>unittest is Python’s built-in framework for unit testing.</p></div></details>
+<details class="q" id="q-89c3f4d9"><summary>How do you write a simple unittest in Python?</summary><div class="a"><pre><code>import unittest
+class TestMath(unittest.TestCase):
+    def test_add(self):
+        self.assertEqual(2+3, 5)
+if __name__ == &quot;__main__&quot;:
+    unittest.main()</code></pre></div></details>
+<details class="q" id="q-49148f84"><summary>What is PyTest, and why is it preferred over unittest?</summary><div class="a"><p>PyTest is a third-party testing framework offering:</p><ul><li>Simpler syntax</li><li>Rich fixtures</li><li>Better assertions</li><li>Plugins (coverage, mocking)</li></ul></div></details>
+<details class="q" id="q-91f14eb1"><summary>How do you run tests in PyTest?</summary><div class="a"><p>pytest test_file.py</p><p>It auto-discovers functions starting with test_.</p></div></details>
+<details class="q" id="q-ce645d7a"><summary>What is mocking in testing?</summary><div class="a"><p>Mocking replaces real objects with dummy ones to isolate components under test.</p><pre><code>from unittest.mock import Mock
+db = Mock()
+db.fetch.return_value = &quot;mocked&quot;</code></pre></div></details>
+<details class="q" id="q-0c7f3151"><summary>How do you measure code coverage in Python?</summary><div class="a"><p>Using coverage.py:</p><p>coverage run -m pytest</p><p>coverage report</p></div></details>
+<details class="q" id="q-3d2a2bb4"><summary>What is Test-Driven Development (TDD)?</summary><div class="a"><p>TDD is writing tests before writing code. Steps:</p><ul><li>Write a failing test</li><li>Write code to pass the test</li><li>Refactor code and repeat</li></ul></div></details>
+<details class="q" id="q-b39dcb1c"><summary>What is Continuous Integration (CI) in Python projects?</summary><div class="a"><p>CI is the practice of automatically testing and building code when changes are pushed (via GitHub Actions, Azure DevOps, Jenkins).</p></div></details>
+<details class="q" id="q-8b003e66"><summary>How do you debug Python code?</summary><div class="a"><ul><li>Using print() statements (basic)</li><li>Using pdb (Python Debugger)</li><li>IDE debuggers (PyCharm, VSCode)</li></ul></div></details>
+<details class="q" id="q-e340551f"><summary>How do you use Python’s built-in debugger (pdb)?</summary><div class="a"><pre><code>import pdb
+pdb.set_trace()</code></pre><p>Execution pauses, allowing step-by-step inspection.</p></div></details>
+<details class="q" id="q-5fb088b8"><summary>What is logging, and why is it better than print debugging?</summary><div class="a"><p>Logging provides levels (DEBUG, INFO, WARNING, ERROR), formatting, and file output. Unlike print, logs are structured and production-ready.</p></div></details>
+<details class="q" id="q-2a668fff"><summary>What are Python’s logging levels?</summary><div class="a"><ul><li>DEBUG</li><li>INFO</li><li>WARNING</li><li>ERROR</li><li>CRITICAL</li></ul></div></details>
+<details class="q" id="q-d415c261"><summary>What is exception handling best practice in Python?</summary><div class="a"><ul><li>Catch only specific exceptions</li><li>Avoid bare except:</li><li>Use finally for cleanup</li><li>Log errors instead of ignoring</li></ul></div></details>
+<details class="q" id="q-9062c910"><summary>How do you handle errors gracefully in Python applications?</summary><div class="a"><ul><li>Use try-except blocks</li><li>Validate inputs</li><li>Raise meaningful custom exceptions</li><li>Provide user-friendly messages</li></ul></div></details>
+<details class="q" id="q-e6743215"><summary>What is PEP8, and why is it important?</summary><div class="a"><p>PEP8 is Python’s official style guide. Following it ensures consistency, readability, and maintainability across large teams.</p></div></details>
+<details class="q" id="q-785d8099"><summary>What are Python docstrings?</summary><div class="a"><p>Docstrings provide inline documentation for functions, classes, and modules.</p><pre><code>def add(a, b):
+    &quot;&quot;&quot;Return the sum of two numbers.&quot;&quot;&quot;
+    return a + b</code></pre></div></details>
+<details class="q" id="q-fd6e8f2b"><summary>How do you use type hints in Python for better code quality?</summary><div class="a"><p>Type hints improve readability and allow static type checkers like mypy to catch errors.</p><pre><code>def greet(name: str) -&gt; str:
+    return f&quot;Hello {name}&quot;</code></pre></div></details>
+<details class="q" id="q-9fe76cc0"><summary>What are Python best practices for writing clean code?</summary><div class="a"><ul><li>Follow PEP8 style guide</li><li>Use meaningful variable/function names</li><li>Keep functions small and modular</li><li>Write unit tests</li><li>Use version control (Git)</li><li>Document with docstrings and comments</li></ul></div></details>
+<details class="q" id="q-4e79badc"><summary>How is Python used in Microsoft Azure?</summary><div class="a"><p>Python integrates with Azure for serverless functions, ML pipelines, data engineering, and DevOps automation. SDKs like azure-storage-blob, azure-identity, and azure-ai-ml allow developers to build and deploy cloud-native applications.</p></div></details>
+<details class="q" id="q-30d2d2bb"><summary>What are Azure Functions in Python?</summary><div class="a"><p>Azure Functions let you run event-driven serverless code. In Python, they are defined as small functions triggered by HTTP requests, timers, or storage events. They scale automatically and reduce infrastructure management.</p></div></details>
+<details class="q" id="q-078c5e4c"><summary>How do you connect Python with Azure Blob Storage?</summary><div class="a"><pre><code>from azure.storage.blob import BlobServiceClient
+client = BlobServiceClient.from_connection_string(&quot;conn_string&quot;)
+container = client.get_container_client(&quot;data&quot;)
+for blob in container.list_blobs():
+    print(blob.name)</code></pre></div></details>
+<details class="q" id="q-ef7ab4f0"><summary>What is the role of Python in Azure Machine Learning (Azure ML)?</summary><div class="a"><p>Python is used for:</p><ul><li>Building ML experiments</li><li>Model training/deployment with Azure ML SDK</li><li>Data preprocessing and feature engineering</li><li>Monitoring and retraining pipelines</li></ul></div></details>
+<details class="q" id="q-73319527"><summary>How do you automate tasks in Azure using Python?</summary><div class="a"><p>By writing scripts with azure-mgmt SDKs to provision resources (VMs, storage, networking) or using Python CLI wrappers to integrate with Azure DevOps pipelines.</p></div></details>
+<details class="q" id="q-dcf17c85"><summary>How does Python integrate with Microsoft Power BI?</summary><div class="a"><p>Python scripts can:</p><ul><li>Import and transform data in Power BI</li><li>Create custom visualizations with Matplotlib/Seaborn</li><li>Extend analytics with ML models inside Power BI dashboards</li></ul></div></details>
+<details class="q" id="q-19f41c19"><summary>How is Python used in Microsoft Teams integrations?</summary><div class="a"><p>Python bots can interact with Teams via Microsoft Graph API or Bot Framework SDK. They automate workflows like approvals, reminders, and reporting inside Teams.</p></div></details>
+<details class="q" id="q-92c22a84"><summary>What is Microsoft Graph API, and how do you use it with Python?</summary><div class="a"><p>Graph API provides a unified endpoint for accessing Microsoft 365 services. Python scripts (with msal library) can authenticate users and interact with Outlook, Teams, SharePoint, and OneDrive.</p></div></details>
+<details class="q" id="q-b1a52107"><summary>How does Python support enterprise DevOps pipelines at Microsoft?</summary><div class="a"><p>Python is used for:</p><ul><li>Writing custom Azure DevOps tasks</li><li>Test automation with PyTest</li><li>Infrastructure automation (Terraform + Python scripts)</li><li>CI/CD monitoring and reporting</li></ul></div></details>
+<details class="q" id="q-6f498ace"><summary>How do you secure Python applications in enterprise environments?</summary><div class="a"><ul><li>Use environment variables for secrets (never hardcode)</li><li>Integrate with Azure Key Vault</li><li>Apply role-based access control (RBAC)</li><li>Enforce secure coding practices with linters and code scans</li></ul></div></details>
+<details class="q" id="q-c214a4a1"><summary>How do you monitor Python applications in production?</summary><div class="a"><ul><li>Use Azure Monitor + Application Insights</li><li>Log structured events (logging module + Azure Log Analytics)</li><li>Add health-check endpoints in APIs</li><li>Track performance metrics with Prometheus/Grafana</li></ul></div></details>
+<details class="q" id="q-3b833ffa"><summary>How does Python handle enterprise authentication in Microsoft ecosystems?</summary><div class="a"><p>Using msal (Microsoft Authentication Library) for OAuth2 and OpenID Connect, Python apps authenticate with Azure Active Directory for secure enterprise SSO.</p></div></details>
+<details class="q" id="q-b51dea45"><summary>How do you containerize Python applications for Azure?</summary><div class="a"><ul><li>Write a Dockerfile with dependencies</li><li>Build and push image to Azure Container Registry</li><li>Deploy to Azure Kubernetes Service (AKS) or Azure App Service</li></ul></div></details>
+<details class="q" id="q-017c3925"><summary>How do you connect Python with SQL databases in Microsoft environments?</summary><div class="a"><ul><li>Use pyodbc for SQL Server</li><li>Use sqlalchemy ORM for abstractions</li><li>Leverage Azure SQL Database connectors for cloud integration</li></ul></div></details>
+<details class="q" id="q-ced85894"><summary>How is Python used in enterprise-scale ETL pipelines?</summary><div class="a"><p>Python orchestrates ETL with tools like Apache Airflow, Azure Data Factory, or custom Pandas/Dask scripts to ingest, transform, and load large-scale enterprise data.</p></div></details>
+<details class="q" id="q-7d109417"><summary>How do you ensure compliance in enterprise Python apps?</summary><div class="a"><ul><li>Follow Microsoft’s Secure Development Lifecycle (SDL)</li><li>Use linters (flake8, bandit) for static code analysis</li><li>Perform code reviews and audits</li><li>Use logging for traceability</li></ul></div></details>
+<details class="q" id="q-9a1e3c90"><summary>What are common challenges when scaling Python in enterprise?</summary><div class="a"><ul><li>GIL limiting CPU-bound performance</li><li>Memory overhead with large data</li><li>Dependency management across teams</li><li>Integration with legacy systems</li></ul><p>Solutions include multiprocessing, distributed computing (Dask, Ray), and containerization.</p></div></details>
+<details class="q" id="q-d0dd7f26"><summary>How do you deploy Python microservices in Microsoft Azure?</summary><div class="a"><ul><li>Build REST APIs with FastAPI/Django</li><li>Containerize with Docker</li><li>Deploy on Azure Kubernetes Service (AKS)</li><li>Use Azure API Management for versioning and throttling</li></ul></div></details>
+<details class="q" id="q-c3b5bdcb"><summary>How do you handle logging and monitoring across multiple Python microservices?</summary><div class="a"><ul><li>Centralize logs using Azure Monitor / ELK stack</li><li>Use structured JSON logging</li><li>Correlate logs with request IDs and tracing (OpenTelemetry)</li></ul></div></details>
+<details class="q" id="q-cac6ac95"><summary>Why is Python strategic for Microsoft and enterprises?</summary><div class="a"><p>Python powers enterprise productivity by bridging AI, cloud, and automation. It integrates seamlessly with Azure, Power BI, Teams, Graph API, and DevOps pipelines. Its versatility across web, data, ML, and automation makes it a core enterprise language.</p></div></details>
+
+  <h3 class="more">Related topics</h3><div class="pick links"><a href="python-ai.html">Python with AI</a><a href="python-fullstack.html">Python full stack</a><a href="python-fastapi.html">FastAPI</a><a href="python-flask.html">Flask</a><a href="programming.html">Coding problems</a></div>
+</div></section></main>
+<footer><div class="in">
+  <span class="logo">SivamX</span>
+  <a href="index.html">Interview questions</a><a href="../index.html#problems">AI solutions</a><a href="../index.html#ask">Describe your problem</a>
+  <small>© 2026 SivamX. All rights reserved.</small>
+</div></footer>
+<script src="../assets/questions.js"></script>
+</body>
+</html>

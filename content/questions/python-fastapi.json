@@ -1,0 +1,798 @@
+[
+ {
+  "q": "What are Python’s key features that make it suitable for backend development?",
+  "a": "Python is simple, readable, and has a massive ecosystem of libraries. It supports multiple paradigms—OOP, functional, scripting—and has strong async support, which powers frameworks like FastAPI. Its community ensures rich packages for databases, networking, and APIs. Combined with type hints and modern async syntax, Python is developer-friendly and production-ready for backend systems."
+ },
+ {
+  "q": "What is the difference between mutable and immutable types in Python?",
+  "a": "Mutable objects like lists and dictionaries can be changed after creation, while immutable objects like tuples and strings cannot. Mutability affects performance and thread-safety. For example, strings create new objects on modification, while lists update in place. Knowing this distinction helps prevent bugs in shared state and makes code more predictable."
+ },
+ {
+  "q": "Explain Python’s __init__ and __new__ methods.",
+  "a": "__init__ initializes an already created object, while __new__ actually creates the object instance. Normally you only override __init__, but __new__ is useful when subclassing immutable types like tuples or strings. In most backend code, you’ll rarely touch __new__, but it’s important for advanced class customization."
+ },
+ {
+  "q": "How does Python handle memory management?",
+  "a": "Python uses reference counting and a garbage collector for cyclic references. When an object’s reference count drops to zero, it’s deallocated. Cycles are handled by the gc module. Developers rarely manage memory directly, but understanding this helps avoid leaks, especially with large data structures or long-lived FastAPI services."
+ },
+ {
+  "q": "What are Python decorators, and how are they used?",
+  "a": "Decorators are functions that wrap other functions to extend behavior. They’re used for logging, caching, authorization, and input validation. For example, in FastAPI, decorators like @app.get(\"/path\") register routes. They enable clean, reusable, and declarative code without modifying the original function logic."
+ },
+ {
+  "q": "What’s the difference between shallow and deep copy in Python?",
+  "a": "A shallow copy creates a new object but references the same nested objects, while a deep copy recursively copies everything. For example, copying a list of lists with shallow copy means inner lists are shared. In backend code, shallow copies are faster but risky if data mutates unexpectedly. Use copy.deepcopy() when isolation is needed."
+ },
+ {
+  "q": "How do Python’s lists, tuples, and sets differ?",
+  "a": "Lists are ordered and mutable, tuples are ordered and immutable, and sets are unordered collections of unique elements. Lists are flexible, tuples are good for fixed data structures, and sets excel at membership checks and eliminating duplicates. Picking the right one impacts performance and clarity in backend logic."
+ },
+ {
+  "q": "Explain Python’s Global Interpreter Lock (GIL).",
+  "a": "The GIL allows only one thread to execute Python bytecode at a time, limiting true parallelism for CPU-bound tasks. However, I/O-bound tasks like web requests still benefit from threading. For CPU-heavy work, multiprocessing or async programming is better. FastAPI leverages async I/O to sidestep GIL issues for high concurrency."
+ },
+ {
+  "q": "How do you handle exceptions in Python effectively?",
+  "a": "I use try-except blocks for predictable errors, always catching specific exceptions. I include logging for debugging and re-raise if necessary. In FastAPI, I use custom exception handlers to return structured error responses. Avoid swallowing errors silently—error handling should guide recovery, not hide problems."
+ },
+ {
+  "q": "Explain Python’s context managers and the with statement.",
+  "a": "Context managers manage resources like files or DB connections with predictable setup and teardown. The with statement ensures cleanup happens even if exceptions occur. For example, with open(\"file.txt\") automatically closes the file. In FastAPI, context managers can manage DB sessions or external connections cleanly."
+ },
+ {
+  "q": "What are Python’s generators and why are they useful?",
+  "a": "Generators yield values lazily, one at a time, instead of building full lists. They save memory and improve performance for streaming data or large computations. In FastAPI, generators can be used for streaming responses or efficient iteration over query results without loading everything into memory."
+ },
+ {
+  "q": "How does Python’s *args and **kwargs work?",
+  "a": "*args collects positional arguments into a tuple, while **kwargs collects keyword arguments into a dictionary. They make functions flexible. In FastAPI, this is useful for building decorators or passing dynamic parameters to route handlers. Clear naming and defaults prevent misuse and keep APIs predictable."
+ },
+ {
+  "q": "How do Python modules and packages work?",
+  "a": "A module is a single .py file, and a package is a directory with an __init__.py. They allow code organization and reusability. FastAPI apps often split routes, models, and services into packages for maintainability. Proper imports and __all__declarations help keep modules clean."
+ },
+ {
+  "q": "What are Python’s data classes and why are they useful?",
+  "a": "@dataclass automatically generates boilerplate like __init__, __repr__, and equality methods. They’re great for lightweight data containers, similar to DTOs. In FastAPI, they’re often used for request/response schemas, though Pydantic models are more common due to validation. Data classes improve readability and reduce code repetition."
+ },
+ {
+  "q": "How does Python’s __str__ differ from __repr__?",
+  "a": "__str__ is for human-readable string output, while __repr__ is for unambiguous debugging output. If __repr__ is well-defined, it can recreate the object in some cases. For logging in backend systems, a good __repr__ helps developers debug issues faster."
+ },
+ {
+  "q": "What are Python’s abstract base classes (ABC)?",
+  "a": "ABCs define interfaces with @abstractmethod that subclasses must implement. They enforce design contracts. For example, defining a Repository ABC ensures all implementations—SQL or NoSQL—follow the same methods. This abstraction is valuable in scalable FastAPI backends for swapping implementations without breaking contracts."
+ },
+ {
+  "q": "How do you work with virtual environments in Python?",
+  "a": "Virtual environments isolate dependencies per project. I use venv or poetry to create them and ensure requirements are frozen in requirements.txt or pyproject.toml. This prevents dependency conflicts across projects. In deployment, using a venv ensures reproducibility and avoids contaminating system Python."
+ },
+ {
+  "q": "Explain Python’s typing module.",
+  "a": "The typing module adds type hints like List[str], Dict[str, int], or Optional. They don’t enforce types at runtime but help with IDEs, static checkers, and readability. FastAPI leverages type hints heavily—parsing requests, validating inputs, and generating docs automatically. Strong typing improves both developer productivity and API clarity."
+ },
+ {
+  "q": "What’s the difference between deepcopy and serialization?",
+  "a": "deepcopy clones objects in memory, while serialization converts objects to formats like JSON for storage or transfer. Serialization is essential in APIs—data must cross network boundaries. In FastAPI, Pydantic handles serialization to JSON automatically, ensuring models are validated and converted predictably."
+ },
+ {
+  "q": "How does Python handle concurrency with asyncio?",
+  "a": "asyncio provides an event loop for cooperative multitasking. Functions declared with async can await tasks, releasing control while waiting for I/O. This lets thousands of connections run efficiently without threads. FastAPI is built on top of asyncio, which is why it can handle high concurrency with minimal overhead."
+ },
+ {
+  "q": "Explain Python’s __slots__ and when to use it.",
+  "a": "__slots__ restricts attributes a class can have and prevents the creation of __dict__. This reduces memory footprint and speeds up attribute access. It’s useful in performance-critical code with many small objects. However, it removes flexibility—so I use it only in hotspots, not everyday backend models."
+ },
+ {
+  "q": "What is duck typing in Python?",
+  "a": "Duck typing means Python checks behavior, not type. “If it quacks like a duck, it’s a duck.” For example, any object with __len__ works with len(). In backend code, duck typing gives flexibility, but it can cause runtime errors if assumptions are wrong. Type hints help balance flexibility with safety."
+ },
+ {
+  "q": "How does Python’s with statement support resource safety?",
+  "a": "It ensures resources like files, DB sessions, or locks are released no matter what. Without with, forgetting to release resources leads to leaks or deadlocks. In FastAPI, dependency injection can leverage context managers to guarantee proper cleanup—especially for DB sessions and external API clients."
+ },
+ {
+  "q": "What are Python’s built-in data structures optimized for?",
+  "a": "- Lists → dynamic arrays, good for general storage.\n- Tuples → immutable, good for fixed collections.\n- Sets → fast membership tests, eliminating duplicates.\n- Dicts → hash maps, optimized for lookups.\nChoosing the right one impacts performance. For example, sets make permission checks faster, dicts make routing efficient."
+ },
+ {
+  "q": "What’s the role of Python’s __main__ idiom?",
+  "a": "The if __name__ == \"__main__\": block ensures code runs only when a script is executed directly, not when imported. This separation makes modules reusable and testable. In FastAPI, you often run uvicorn main:app—which imports the app—so __main__ blocks are used only for local testing or scripts."
+ },
+ {
+  "q": "What is asynchronous programming in Python and why is it important?",
+  "a": "Asynchronous programming allows a program to handle multiple tasks concurrently without blocking. In Python, this is powered by async and await. Instead of waiting for I/O like network calls or database queries, the event loop switches to other tasks. This is critical for FastAPI — it enables handling thousands of requests efficiently using fewer resources, making APIs highly scalable compared to blocking, synchronous frameworks."
+ },
+ {
+  "q": "How does the asyncio event loop work?",
+  "a": "The event loop schedules and runs async tasks. When a task hits an await on an I/O call, control is yielded back to the loop, which picks another ready task. This cooperative multitasking keeps one thread busy with many tasks. In FastAPI, Uvicorn provides the event loop, and your route handlers are simply async coroutines managed by it."
+ },
+ {
+  "q": "What is the difference between concurrency and parallelism?",
+  "a": "Concurrency is about managing multiple tasks at once, often interleaved, while parallelism means executing tasks literally at the same time on multiple cores. Asyncio provides concurrency but not true parallelism. For CPU-bound tasks like image processing, I’d use multiprocessing or external workers. For I/O-bound APIs, concurrency via async is usually enough."
+ },
+ {
+  "q": "Explain the difference between async def and regular def in Python.",
+  "a": "def defines a regular function, while async def defines a coroutine function. Calling a coroutine doesn’t run it — it returns a coroutine object that must be awaited or scheduled in the event loop. Regular functions run immediately. In FastAPI, marking routes as async def ensures they’re handled efficiently in the async event loop."
+ },
+ {
+  "q": "What are coroutines in Python?",
+  "a": "Coroutines are special functions created with async def that can be paused with await. They represent tasks that yield control during I/O, letting other tasks run. Unlike generators, coroutines await awaitables like async DB queries. In FastAPI, every async def route is a coroutine, enabling high concurrency without blocking threads."
+ },
+ {
+  "q": "How do await and yield differ?",
+  "a": "yield is used in generators to produce values lazily, while await is used in coroutines to pause until an async operation completes. yield hands control back to the caller, while await hands control back to the event loop. Both enable cooperative multitasking, but await is built specifically for async I/O."
+ },
+ {
+  "q": "How do you run tasks concurrently in asyncio?",
+  "a": "I use asyncio.gather() to run multiple coroutines concurrently and wait for all results. For example, fetching multiple APIs in parallel saves time. asyncio.create_task() starts a task that runs independently, useful for background work. In FastAPI, background tasks or dependent coroutines often rely on this pattern."
+ },
+ {
+  "q": "What’s the difference between asyncio.gather() and asyncio.wait()?",
+  "a": "gather() runs coroutines concurrently and returns results in order. wait() lets you monitor tasks, returning when they’re done, canceled, or timed out. I use gather() when I need all results; I use wait() when I care about which tasks finish first, like handling racing conditions or implementing timeouts."
+ },
+ {
+  "q": "How do you handle blocking code inside async FastAPI routes?",
+  "a": "Blocking code like heavy CPU loops or non-async DB drivers will freeze the event loop. I run them in threads using asyncio.to_thread() or in processes with ProcessPoolExecutor. This keeps the loop responsive. For critical workloads, I move heavy tasks entirely to Celery or background workers."
+ },
+ {
+  "q": "Explain the role of asyncio.create_task().",
+  "a": "create_task() schedules a coroutine to run in the background on the event loop. It returns immediately with a Task object. This is useful for fire-and-forget jobs, like sending an email after responding to a user. But I always handle exceptions — tasks can fail silently if not awaited or monitored."
+ },
+ {
+  "q": "What is cooperative multitasking in Python async?",
+  "a": "Cooperative multitasking means tasks voluntarily yield control back to the event loop when they await. Unlike preemptive multitasking, the system doesn’t forcibly interrupt tasks. This makes async predictable, but if a coroutine forgets to await a slow operation, it can block the loop and harm performance."
+ },
+ {
+  "q": "How does async error handling work in Python?",
+  "a": "Errors in coroutines propagate like in normal functions. You wrap awaits in try-except. For concurrent tasks, errors from gather() bubble up, but others still complete. I handle errors explicitly, log them, and use timeouts with asyncio.wait_for(). In FastAPI, I define custom exception handlers for structured error responses."
+ },
+ {
+  "q": "How do you debug async code effectively?",
+  "a": "I use logging with correlation IDs to trace requests across tasks. Async stack traces can be tricky, so I often enable PYTHONASYNCIODEBUG=1 for more detail. Tools like asyncio.all_tasks() help inspect running coroutines. In FastAPI, using middlewares with structured logs helps trace async flows across the app."
+ },
+ {
+  "q": "How do threads and asyncio differ?",
+  "a": "Threads run in parallel (subject to the GIL) and are managed by the OS. Asyncio coroutines run in a single thread, yielding control to each other. Threads are better for blocking I/O with non-async libraries, while asyncio shines with async-ready libraries like HTTPX or async SQL drivers. FastAPI prefers asyncio for scalability."
+ },
+ {
+  "q": "When would you choose multiprocessing over asyncio?",
+  "a": "Multiprocessing is ideal for CPU-bound tasks like ML inference, image processing, or encryption. Asyncio is best for I/O-bound tasks like serving web APIs. In a FastAPI system, I often combine them: async for handling requests, Celery or multiprocessing workers for CPU-heavy jobs. Choosing depends on workload type."
+ },
+ {
+  "q": "How do async context managers work in Python?",
+  "a": "Async context managers use async with and define __aenter__ and __aexit__. They’re useful for managing async resources like DB sessions or WebSocket connections. In FastAPI, dependencies often use async context managers to ensure clean setup and teardown across async workflows."
+ },
+ {
+  "q": "How do async iterators and generators work?",
+  "a": "Async iterators define __aiter__ and __anext__, producing items asynchronously. Async generators use async def with yield. They’re handy for streaming data, like logs or live updates, one chunk at a time. FastAPI leverages this in streaming responses, keeping memory usage low even for large datasets."
+ },
+ {
+  "q": "How do you implement timeouts in asyncio?",
+  "a": "I use asyncio.wait_for() to wrap a coroutine with a timeout. If it doesn’t complete, it raises TimeoutError. For multiple tasks, I use asyncio.wait() with a timeout. Timeouts are essential in APIs—if a downstream service hangs, the system must fail fast and recover gracefully."
+ },
+ {
+  "q": "How do you cancel tasks in asyncio?",
+  "a": "Tasks can be canceled with task.cancel(). The coroutine receives a CancelledError, which must be handled cleanly to release resources. I ensure my coroutines are cancellation-safe by catching this error and cleaning up. In FastAPI, cancellations happen when clients disconnect, so I design tasks to exit gracefully."
+ },
+ {
+  "q": "What’s the difference between sync and async DB drivers in Python?",
+  "a": "Sync drivers block the event loop, so they’re fine in WSGI apps like Django but problematic in async FastAPI. Async drivers (like async SQLAlchemy or asyncpg) integrate with the event loop, letting other tasks run during queries. For large-scale apps, async drivers prevent bottlenecks and maximize concurrency."
+ },
+ {
+  "q": "How does FastAPI use dependency injection with async functions?",
+  "a": "FastAPI lets dependencies be def or async def. Async dependencies can call other async functions, like DB queries. They’re resolved by the event loop and injected automatically into routes. This makes code modular, testable, and async-friendly. It’s a clean way to share resources across handlers without tight coupling."
+ },
+ {
+  "q": "How do you combine synchronous and asynchronous code in FastAPI?",
+  "a": "If a library isn’t async, I wrap calls in asyncio.to_thread() or run_in_executor() so they don’t block the loop. FastAPI allows both def and async def endpoints — sync endpoints run in threadpools automatically. This flexibility makes it easy to integrate legacy code without breaking async flow."
+ },
+ {
+  "q": "How do you handle background tasks in FastAPI?",
+  "a": "FastAPI provides BackgroundTasks — you can add tasks that run after sending the response. These tasks run in the same process but don’t block the request. For heavier jobs, I use Celery or RQ with Redis, triggered from the route. Background tasks are great for non-critical work like sending emails."
+ },
+ {
+  "q": "What’s the role of uvicorn in FastAPI apps?",
+  "a": "Uvicorn is an ASGI server that runs FastAPI apps. It handles the event loop, manages concurrency, and serves requests efficiently. It supports HTTP, WebSockets, and HTTP/2. Gunicorn can run Uvicorn workers for multi-process scaling. Tuning Uvicorn workers, loop policy, and timeouts is key for production performance."
+ },
+ {
+  "q": "How do you test async code in Python and FastAPI?",
+  "a": "I use pytest with pytest-asyncio to test coroutines directly. FastAPI’s TestClient supports async endpoints by running them in a loop. For async DBs, I use in-memory test DBs and fixtures. Mocking async functions requires AsyncMock. The key is ensuring tests don’t block and cover both success and failure paths."
+ },
+ {
+  "q": "What makes FastAPI different from other Python frameworks like Flask or Django?",
+  "a": "FastAPI is built on ASGI and designed for async I/O, giving it much higher concurrency out of the box compared to Flask or Django. It uses type hints to validate input and auto-generate OpenAPI documentation. Performance is close to Node.js or Go. Unlike Django, it’s minimalistic — you build APIs fast but handle things like ORM, auth, and admin with external libraries. Its async-first design and automatic docs are its biggest differentiators."
+ },
+ {
+  "q": "How does FastAPI handle routing?",
+  "a": "Routing in FastAPI is decorator-based. You declare routes using @app.get, @app.post, etc., and define path and query parameters as function arguments. FastAPI uses type hints to parse, validate, and document them automatically. You can also group routes into APIRouter modules for better organization and mount them on prefixes. This keeps projects modular and easy to scale."
+ },
+ {
+  "q": "What are path parameters in FastAPI, and how do they work?",
+  "a": "Path parameters are dynamic values inside the route path, declared with curly braces like /users/{id}. In FastAPI, they’re typed — if you declare id: int, it validates automatically and generates correct OpenAPI docs. You can also use regex to constrain values. This type-driven validation removes boilerplate and ensures clean error handling."
+ },
+ {
+  "q": "How do query parameters differ from path parameters in FastAPI?",
+  "a": "Query parameters come after ? in URLs, like /items?skip=10&limit=20. They’re optional by default and mapped to function arguments. Path parameters are required and part of the URL structure. FastAPI handles both seamlessly with type hints. For query params, you can define defaults, validators, and even complex objects using Pydantic models."
+ },
+ {
+  "q": "How do you handle request bodies in FastAPI?",
+  "a": "Request bodies are declared using Pydantic models. You define a class with fields and types, and FastAPI validates incoming JSON against it automatically. Invalid inputs return 422 with error details. This makes request parsing simple, safe, and self-documenting. You can also accept lists, nested models, or form data depending on the use case."
+ },
+ {
+  "q": "What is dependency injection in FastAPI, and why is it powerful?",
+  "a": "Dependency injection lets you declare shared logic like DB sessions, auth checks, or config as function arguments. FastAPI resolves them automatically at runtime. Dependencies can be sync or async, reusable, and overrideable in tests. This promotes clean, modular code and makes testing much easier. It’s one of FastAPI’s most powerful features for building scalable apps."
+ },
+ {
+  "q": "How do you use Depends in FastAPI?",
+  "a": "Depends marks a parameter as a dependency. For example, db: Session = Depends(get_db) injects a DB session into a route. Dependencies can depend on other dependencies, creating a clean chain of logic. FastAPI caches results per request, so expensive dependencies run only once. This keeps code DRY and structured."
+ },
+ {
+  "q": "What are response models in FastAPI?",
+  "a": "Response models define the shape of outgoing responses using Pydantic. They filter extra fields, enforce types, and auto-generate schema docs. For example, you can hide internal fields like passwords by returning only safe fields in the response model. This creates clear contracts between backend and frontend and prevents accidental data leaks."
+ },
+ {
+  "q": "How do you validate nested or complex data in FastAPI?",
+  "a": "You define Pydantic models with nested fields. For example, an Order model can include a list of Item models. FastAPI validates recursively, ensuring all nested structures follow the schema. This is great for APIs with deeply structured JSON. Errors are returned with a detailed map of which field failed."
+ },
+ {
+  "q": "How does FastAPI support default values and optional parameters?",
+  "a": "You set default values in function arguments, like limit: int = 10. For optional parameters, you use Optional[type] or = None. FastAPI documents these automatically as optional or defaulted in Swagger. This helps create flexible endpoints without writing extra validation logic."
+ },
+ {
+  "q": "How does FastAPI handle form data and file uploads?",
+  "a": "FastAPI provides Form for form fields and File for uploads. Files are streamed and saved in memory or disk depending on size. They’re represented as UploadFile, which supports async reads. This makes handling uploads efficient without blocking the event loop. Multiple files or mixed form+file requests are supported as well."
+ },
+ {
+  "q": "How does middleware work in FastAPI?",
+  "a": "Middleware are functions that wrap requests and responses. They’re used for logging, CORS, authentication, or response compression. You add them with @app.middleware(\"http\"). The function runs before and after the request handler. Middleware should be lightweight and async-aware to avoid slowing down the event loop."
+ },
+ {
+  "q": "How do you add global exception handling in FastAPI?",
+  "a": "You can define custom exception handlers with @app.exception_handler(ExceptionType). These return structured JSON responses instead of raw tracebacks. For example, you can catch HTTPException or ValidationError and format error messages consistently. Global handlers improve API UX and prevent leaking sensitive errors."
+ },
+ {
+  "q": "How does FastAPI generate API documentation automatically?",
+  "a": "FastAPI uses type hints and Pydantic models to auto-generate OpenAPI schemas. It then serves docs with Swagger UI at /docs and ReDoc at /redoc. Every route, parameter, and response model is documented automatically. You can add descriptions, examples, and tags. This reduces the need for manual API docs."
+ },
+ {
+  "q": "What is the role of HTTPException in FastAPI?",
+  "a": "HTTPException is used to return error responses with status codes. For example, raising HTTPException(status_code=404, detail=\"Not found\") returns a JSON error. It integrates with FastAPI’s exception system and appears in docs. Using it ensures consistency and avoids mixing logic with raw response handling."
+ },
+ {
+  "q": "How do you organize large FastAPI projects?",
+  "a": "I break the project into modules: routers for endpoints, schemas for Pydantic models, services for business logic, and db for database setup. I use APIRouter to group routes by domain and include them in the main app. This modular design keeps code maintainable as the project grows."
+ },
+ {
+  "q": "How do you use tags in FastAPI routes?",
+  "a": "Tags group related endpoints in the Swagger UI. For example, @app.get(\"/users\", tags=[\"Users\"]) groups all user routes. Tags improve documentation readability and navigation. They’re especially helpful in large APIs with dozens of endpoints."
+ },
+ {
+  "q": "What are FastAPI dependencies with yield?",
+  "a": "Dependencies can use yield to provide setup and teardown logic. For example, db = yield session, and after the route finishes, cleanup logic runs. This is useful for closing DB sessions or releasing resources. It’s like an async context manager but integrated into FastAPI’s DI system."
+ },
+ {
+  "q": "How do you handle authentication in FastAPI?",
+  "a": "FastAPI supports OAuth2, JWT, and API key authentication out of the box. You implement it with dependencies that validate tokens or credentials. Security utilities like OAuth2PasswordBearer simplify this. Auth checks run automatically when applied as dependencies, making endpoints secure by design."
+ },
+ {
+  "q": "How do you customize OpenAPI docs in FastAPI?",
+  "a": "You can override metadata like title, description, and version when creating the app. Routes accept descriptions, examples, and response documentation. You can also extend OpenAPI with custom JSON or hide endpoints from docs. This makes the API spec polished and client-friendly."
+ },
+ {
+  "q": "How does FastAPI handle cookies and headers?",
+  "a": "Cookies and headers are declared as parameters with Cookie or Header. They’re parsed and validated like query params. For example, user_agent: str = Header(...). FastAPI automatically includes them in docs. This makes it easy to handle session cookies or auth tokens consistently."
+ },
+ {
+  "q": "How do you serve static files in FastAPI?",
+  "a": "FastAPI provides StaticFiles from Starlette. You can mount a static directory like app.mount(\"/static\", StaticFiles(directory=\"static\")). This serves CSS, JS, or images. For production, I recommend serving static files via CDN or Nginx, but it’s handy for smaller apps and prototyping."
+ },
+ {
+  "q": "How do you stream responses in FastAPI?",
+  "a": "You can return a StreamingResponse that streams data chunk by chunk instead of building it all in memory. This is useful for large files, logs, or real-time data. Streaming keeps memory usage low and improves performance for clients handling large responses."
+ },
+ {
+  "q": "How do dependencies handle security scopes in FastAPI?",
+  "a": "You can define dependencies with scopes that enforce role-based access. For example, a dependency can check if a JWT token includes admin scope before allowing access. This integrates with OAuth2 standards and ensures fine-grained control over protected endpoints."
+ },
+ {
+  "q": "How does FastAPI support WebSockets?",
+  "a": "FastAPI has native WebSocket support with @app.websocket. Handlers accept connections, receive messages, and send responses asynchronously. This makes it easy to build chat apps, dashboards, or notifications. The ASGI foundation ensures WebSockets scale efficiently."
+ },
+ {
+  "q": "How do you test FastAPI routes?",
+  "a": "I use TestClient from FastAPI, built on requests. It allows simulating requests with automatic validation. For async tests, I combine it with pytest-asyncio. I also mock dependencies to isolate logic. Testing routes ensures inputs, outputs, and error handling behave as expected."
+ },
+ {
+  "q": "How do you log requests in FastAPI?",
+  "a": "I add middleware that logs method, path, and response time. Using Python’s logging library with JSON format makes logs structured. For correlation, I attach request IDs to logs. This improves observability and debugging in distributed systems."
+ },
+ {
+  "q": "How do you implement rate limiting in FastAPI?",
+  "a": "FastAPI doesn’t have built-in rate limiting, but I integrate libraries like SlowAPI or use Redis counters. Middleware tracks requests per user or IP and blocks if limits exceed. This protects APIs from abuse and ensures fair usage."
+ },
+ {
+  "q": "How do you implement CORS in FastAPI?",
+  "a": "I use CORSMiddleware from Starlette. It allows configuring allowed origins, methods, and headers. For development, I sometimes allow all origins, but in production, I whitelist specific domains. This secures cross-origin communication while supporting modern SPAs."
+ },
+ {
+  "q": "How do you handle versioning in FastAPI APIs?",
+  "a": "I organize routers under prefixes like /v1 or /v2. Alternatively, I use header-based versioning. Each version has its own schemas and routes, documented separately in OpenAPI. This ensures backward compatibility while evolving the API."
+ },
+ {
+  "q": "What is the role of BackgroundTasks in FastAPI?",
+  "a": "BackgroundTasks lets you schedule lightweight tasks after returning a response. For example, logging, sending emails, or updating metrics. It’s not for heavy workloads but keeps requests fast. For long jobs, I integrate Celery."
+ },
+ {
+  "q": "How does FastAPI integrate with SQLAlchemy?",
+  "a": "You define DB models in SQLAlchemy and create a session dependency with Depends. FastAPI injects the session into routes. With async SQLAlchemy, you use async engines and sessions. It integrates cleanly into FastAPI’s dependency injection system."
+ },
+ {
+  "q": "How do you validate environment variables in FastAPI?",
+  "a": "I use Pydantic’s BaseSettings class. It loads variables from env files or system environment and validates them against type hints. This ensures misconfigured environments fail fast at startup. It also integrates seamlessly into FastAPI as a dependency."
+ },
+ {
+  "q": "How do you secure sensitive endpoints in FastAPI?",
+  "a": "I apply dependencies for authentication and role checks. Endpoints use OAuth2 or JWT validation to ensure only authorized users can access them. I also enable HTTPS, secure cookies, and CSRF protection where needed. Defense in depth ensures endpoints remain safe even under attack."
+ },
+ {
+  "q": "How do you build CRUD APIs in FastAPI?",
+  "a": "I define endpoints with HTTP methods: @app.post for create, @app.get for read, @app.put/@app.patch for update, and @app.delete for delete. Pydantic models handle input/output validation. SQLAlchemy or Tortoise ORM connects to the database, injected via Depends. Each route returns JSON responses, with proper status codes like 201 for create or 204 for delete. FastAPI makes CRUD predictable, testable, and self-documented through OpenAPI."
+ },
+ {
+  "q": "How do you handle input validation in FastAPI?",
+  "a": "FastAPI uses Pydantic models for automatic validation. If data doesn’t match types, FastAPI returns a 422 with detailed errors. You can add regex, length, or range validators. Query params, path params, and request bodies all benefit. For custom rules, I use Pydantic’s @validator. This built-in validation removes boilerplate and ensures clients always get structured error feedback."
+ },
+ {
+  "q": "How do you return custom error responses in FastAPI?",
+  "a": "I raise HTTPException(status_code, detail=...). FastAPI formats it into JSON automatically. For global patterns, I register exception handlers with @app.exception_handler. This allows custom JSON structures, like { \"error\": \"Invalid credentials\" }. Consistent error handling improves API usability and makes debugging easier for clients."
+ },
+ {
+  "q": "How does FastAPI support authentication with JWT?",
+  "a": "FastAPI integrates JWT through dependencies. I create a dependency to extract and verify the Authorization header, decode the token with libraries like python-jose, and attach user info to the request. Routes can require this dependency, ensuring only authenticated users access them. I also manage token expiry and refresh flows for security."
+ },
+ {
+  "q": "How do you implement OAuth2 authentication in FastAPI?",
+  "a": "FastAPI provides OAuth2PasswordBearer for OAuth2 flows. Clients send tokens in the Authorization header, and FastAPI validates them through a dependency. I combine it with JWT for stateless auth. It integrates smoothly with scopes, so I can enforce role-based access. This makes FastAPI compliant with modern OAuth2 standards."
+ },
+ {
+  "q": "How do you handle user authorization in FastAPI?",
+  "a": "Authorization is layered. I define role- or scope-based checks in dependencies, for example ensuring admin scope before allowing access. Permissions are enforced before executing route logic. For fine-grained control, I add object-level checks inside services. This pattern ensures endpoints remain secure and predictable."
+ },
+ {
+  "q": "How do you implement pagination in FastAPI APIs?",
+  "a": "I accept query parameters like skip and limit, validate them with types, and apply them in DB queries. FastAPI documents them automatically. For large datasets, I use cursor-based pagination for performance. I also include metadata in the response — total count, next, and previous links. This makes APIs scalable and frontend-friendly."
+ },
+ {
+  "q": "How do you support filtering and sorting in FastAPI?",
+  "a": "I accept query params for filters, like status: str = Query(None), and apply them in the DB query. Sorting is added via an order_by param. For complex cases, I use Pydantic models to group filters. I always whitelist filterable fields to prevent SQL injection or performance issues. Documentation in Swagger helps clients understand all available filters."
+ },
+ {
+  "q": "How do you secure APIs against mass assignment vulnerabilities?",
+  "a": "I carefully define Pydantic models for request bodies, only exposing fields that are safe to update. I never directly bind incoming JSON to DB models. For example, update models may only allow email and name, not is_admin. This prevents malicious clients from escalating privileges or altering restricted fields."
+ },
+ {
+  "q": "How do you implement versioning in FastAPI APIs?",
+  "a": "I organize routers with prefixes like /v1/users and /v2/users. Each version has its own schemas and logic. For smoother upgrades, I keep old versions active for a while but mark them deprecated in docs. Header-based versioning is another option for internal APIs. Versioning ensures backward compatibility as the system evolves."
+ },
+ {
+  "q": "How do you document REST APIs automatically with FastAPI?",
+  "a": "FastAPI auto-generates OpenAPI schemas from type hints and Pydantic models. Docs are available at /docs (Swagger) and /redoc. You can add route descriptions, examples, and tags. Responses and error codes can be documented with response_model and responses. This makes APIs self-explanatory and saves huge documentation effort."
+ },
+ {
+  "q": "How do you design idempotent endpoints in FastAPI?",
+  "a": "Idempotency means repeating a request has the same effect. I enforce it by using PUT for full updates, DELETE for removals, and idempotency keys for POSTs. In FastAPI, I check if a resource already exists and return the same result if retried. This prevents duplicate inserts or unexpected state changes under retries."
+ },
+ {
+  "q": "How do you implement rate limiting in FastAPI APIs?",
+  "a": "I integrate libraries like SlowAPI with Redis as a backend. Rate limits are enforced per user or IP, returning 429 responses when exceeded. For critical endpoints like login, limits are stricter. This protects against abuse and ensures fair usage. Middleware-based approaches make rate limiting transparent and reusable."
+ },
+ {
+  "q": "How do you secure APIs with HTTPS in FastAPI?",
+  "a": "FastAPI itself doesn’t serve TLS, but I run it behind Nginx, Caddy, or a cloud load balancer that terminates SSL. Locally, Uvicorn supports certificates for testing. I enforce HTTPS-only cookies, HSTS headers, and disable HTTP endpoints in production. HTTPS ensures encryption and integrity across all API traffic."
+ },
+ {
+  "q": "How do you use dependency injection for database sessions in FastAPI APIs?",
+  "a": "I define a get_db dependency that yields a DB session and ensures it closes after use. Routes receive it via Depends(get_db). This ensures clean lifecycle management per request. It integrates with async SQLAlchemy, making DB operations efficient and safe. DI avoids boilerplate and centralizes session management."
+ },
+ {
+  "q": "How do you structure REST APIs in FastAPI for large projects?",
+  "a": "I use APIRouter to group endpoints by domain, like users.py, orders.py, and auth.py. Each router has its own prefix and tags. I include them in main.py. This modular structure keeps code manageable, allows reuse across versions, and scales well for teams. It’s a standard best practice for enterprise apps."
+ },
+ {
+  "q": "How do you use response status codes effectively in FastAPI APIs?",
+  "a": "I return correct status codes — 200 for success, 201 for created, 204 for delete, 400 for bad request, 401 for unauthorized, 403 for forbidden, 404 for not found, and 422 for validation errors. FastAPI makes it easy with the status module. Clear status codes improve API clarity and integration."
+ },
+ {
+  "q": "How do you design REST APIs in FastAPI for mobile vs web clients?",
+  "a": "I keep one API surface for all clients but allow flexible responses. Mobile apps often need smaller payloads, so I support optional fields or lightweight endpoints. Pagination is critical for mobile performance. Consistent authentication and error formats are shared across platforms. This avoids fragmentation while optimizing for each client type."
+ },
+ {
+  "q": "How do you manage CORS in FastAPI APIs?",
+  "a": "I add CORSMiddleware to the app. In dev, I may allow all origins, but in prod, I whitelist specific domains. I configure allowed methods, headers, and credentials. This prevents unauthorized cross-origin requests while supporting SPAs like React or Vue. CORS misconfigurations are a common security risk, so I keep it tight."
+ },
+ {
+  "q": "How do you handle partial updates in FastAPI APIs?",
+  "a": "I use PATCH endpoints with Pydantic models where fields are optional. I apply only provided fields to the DB object. For example, updating just the user’s email without touching other fields. I validate input carefully to avoid overwriting values with nulls. This makes APIs more flexible and user-friendly."
+ },
+ {
+  "q": "How do you manage async vs sync endpoints in FastAPI APIs?",
+  "a": "FastAPI allows both. Async endpoints run on the event loop, perfect for I/O tasks. Sync endpoints run in a threadpool automatically. For blocking libraries, I stick with sync. For async-aware drivers, I use async. Mixing both allows gradual migration and flexibility without breaking the app."
+ },
+ {
+  "q": "How do you return custom headers in FastAPI responses?",
+  "a": "I return a Response object with headers, or I set them using Response injection in route parameters. For example, setting X-RateLimit-Remaining. Custom headers communicate metadata like pagination or rate limits. They’re a lightweight way to enhance APIs without bloating the JSON body."
+ },
+ {
+  "q": "How do you design REST APIs in FastAPI for scalability?",
+  "a": "I design stateless endpoints so they scale horizontally. I paginate data, use caching where possible, and minimize payload size. DB queries are optimized with indexes and async drivers. Rate limiting and load balancing protect under load. Modular routers and clean DI ensure the codebase itself scales with the team."
+ },
+ {
+  "q": "How do you use tags and metadata in FastAPI APIs?",
+  "a": "Tags group endpoints in docs, and metadata like title, description, and version describe the API. For example, all user endpoints tagged Users. This improves Swagger UI readability. Metadata in FastAPI() defines the project details. These touches make APIs professional and client-friendly."
+ },
+ {
+  "q": "How do you test REST APIs in FastAPI?",
+  "a": "I use FastAPI’s TestClient to simulate requests and assert responses. I test happy paths and error cases, validating both status codes and payloads. For async endpoints, I combine with pytest-asyncio. I also mock dependencies to isolate DB or external calls. Automated API tests ensure stability and confidence in deployments."
+ },
+ {
+  "q": "How does FastAPI integrate with databases?",
+  "a": "FastAPI doesn’t have a built-in ORM, but it integrates seamlessly with libraries like SQLAlchemy, Tortoise ORM, or Gino. You define a database session dependency and inject it into routes with Depends. Async drivers like asyncpg make DB calls non-blocking, keeping the event loop efficient. This flexibility lets you choose the right database layer for your project."
+ },
+ {
+  "q": "How do you connect FastAPI to SQLAlchemy?",
+  "a": "I configure the database engine in SQLAlchemy, then create a session factory. In FastAPI, I build a dependency function get_db that yields a session, ensuring cleanup after each request. Routes use Depends(get_db) to access the session. For async apps, I switch to AsyncSession with create_async_engine, which integrates with FastAPI’s async design."
+ },
+ {
+  "q": "What are the benefits of using an ORM in FastAPI?",
+  "a": "ORMs like SQLAlchemy abstract raw SQL into Python classes, improving readability and reducing boilerplate. They handle schema mapping, transactions, and relationships. They also integrate with Pydantic models for input/output validation. ORMs speed up development, though I still optimize critical queries with raw SQL when performance matters."
+ },
+ {
+  "q": "How do you handle migrations in FastAPI projects?",
+  "a": "I use Alembic with SQLAlchemy. It generates migration scripts based on model changes and applies them safely to the DB. I version-control migration scripts and apply them via CI/CD pipelines. This ensures schema changes are consistent across environments. For async DBs, Alembic still works by generating SQL."
+ },
+ {
+  "q": "How do you handle transactions in FastAPI?",
+  "a": "I wrap DB operations in a session dependency. If everything succeeds, I commit; if an error occurs, I rollback. In async SQLAlchemy, I use async with session.begin() for atomic blocks. This ensures data integrity, especially in multi-step operations like order creation with payments."
+ },
+ {
+  "q": "How do you use Pydantic models with SQLAlchemy models in FastAPI?",
+  "a": "I keep them separate: Pydantic for validation, SQLAlchemy for persistence. Input schemas (Create/Update) validate requests, while response schemas return safe fields. I often use helper functions to map SQLAlchemy objects to Pydantic models. This separation keeps APIs secure and avoids exposing internal DB details."
+ },
+ {
+  "q": "How do you optimize queries in SQLAlchemy with FastAPI?",
+  "a": "I use selectinload or joinedload to eager load relationships, preventing N+1 queries. I add indexes on frequently filtered columns. For read-heavy workloads, I use caching layers like Redis. Query profiling tools like sqlalchemy-echo help detect slow queries early. Optimization is crucial for scaling APIs."
+ },
+ {
+  "q": "How do you manage database sessions in FastAPI?",
+  "a": "I define a dependency like get_db that yields a session and ensures it closes after the request. FastAPI’s dependency injection guarantees cleanup. For async sessions, I use async with. This prevents session leaks and keeps DB connections healthy under load."
+ },
+ {
+  "q": "How do you choose between SQL and NoSQL databases for FastAPI apps?",
+  "a": "I use SQL for structured data, strong consistency, and relationships — great for transactional systems. I pick NoSQL like MongoDB for unstructured, schema-flexible, or high-write workloads like logging. FastAPI integrates with both. The choice depends on the data model, scaling requirements, and query patterns."
+ },
+ {
+  "q": "How do you secure database connections in FastAPI apps?",
+  "a": "I use environment variables or Pydantic BaseSettings to store credentials securely. In production, secrets go into vaults like AWS Secrets Manager. I enforce TLS for DB connections and restrict access by IP. Least-privilege roles limit damage if compromised. Security is layered from credentials to network controls."
+ },
+ {
+  "q": "How do you handle relationships in SQLAlchemy with FastAPI?",
+  "a": "I define relationships with relationship() and foreign keys. I eager load them when needed to avoid N+1 queries. Pydantic schemas represent nested relationships, ensuring safe serialization. For example, a User schema might include a list of Order schemas. This gives clean API responses while preserving DB efficiency."
+ },
+ {
+  "q": "How do you work with async database drivers in FastAPI?",
+  "a": "I use async SQLAlchemy with AsyncSession and asyncpg for Postgres. DB calls are awaited, so the event loop stays responsive. For ORMs like Tortoise, async is native. Async drivers maximize concurrency in FastAPI apps, especially under heavy DB load. I avoid mixing sync and async drivers to prevent blocking."
+ },
+ {
+  "q": "How do you implement database indexing in FastAPI projects?",
+  "a": "Indexes speed up queries on frequently filtered columns. I define them in SQLAlchemy models with Index. For Postgres, I add partial or composite indexes for efficiency. I always profile queries before adding indexes to avoid unnecessary overhead. Proper indexing balances read performance with write cost."
+ },
+ {
+  "q": "How do you debug inefficient database queries?",
+  "a": "I enable SQLAlchemy logging with echo=True during development. For production, I log slow queries and analyze them with DB tools like EXPLAIN in Postgres. I look for N+1 queries, missing indexes, or heavy joins. Fixes include eager loading, adding indexes, or restructuring queries. Monitoring query latency helps me catch regressions early."
+ },
+ {
+  "q": "How do you handle large datasets in FastAPI APIs?",
+  "a": "I paginate results with skip and limit. For streaming, I use StreamingResponse with chunked queries. I avoid loading millions of rows into memory. For analytics, I offload heavy queries to background jobs or caching. Efficient handling ensures APIs stay responsive even with large datasets."
+ },
+ {
+  "q": "How do you use connection pooling with FastAPI?",
+  "a": "SQLAlchemy manages pools by default. I configure pool size and timeouts in create_engine. For async engines, pooling is also supported. Connection pools prevent the overhead of reconnecting for each request and stabilize performance under high concurrency. I tune pool sizes based on DB capacity."
+ },
+ {
+  "q": "How do you implement database sharding or replication in FastAPI apps?",
+  "a": "I configure SQLAlchemy routers or multiple engines. For read-heavy apps, reads go to replicas, writes to the primary. For sharding, I route based on tenant or region. ORM abstractions help, but often I handle routing in service layers. It adds complexity, so I use it only when scale demands it."
+ },
+ {
+  "q": "How do you handle database migrations safely in production?",
+  "a": "I apply migrations in stages: additive changes first, then updates, then removals. I always test migrations in staging. For large tables, I use background jobs or zero-downtime strategies like creating new columns and backfilling. Alembic ensures version control. Safe migrations prevent outages in production."
+ },
+ {
+  "q": "How do you implement soft deletes in FastAPI with SQLAlchemy?",
+  "a": "I add a deleted_at column. Queries filter out rows where it’s set. This preserves history while hiding deleted records. Pydantic schemas exclude deleted data from responses. Soft deletes are useful for auditability and compliance, though I still optimize queries to exclude them efficiently."
+ },
+ {
+  "q": "How do you integrate FastAPI with MongoDB?",
+  "a": "I use drivers like Motor, which is async. I create a dependency that returns a client or collection and inject it into routes. Pydantic models validate input/output, while Mongo stores flexible JSON documents. MongoDB is great for schema-less data like logs or dynamic user content. FastAPI + Motor makes the integration smooth."
+ },
+ {
+  "q": "How do you serve a React or Vue frontend with FastAPI?",
+  "a": "I build the frontend into static assets and serve them with StaticFiles in FastAPI. For example, app.mount(\"/static\", StaticFiles(directory=\"dist\")). The root path returns index.html so client-side routing works. In production, though, I usually serve the frontend via Nginx or a CDN and keep FastAPI focused on APIs. This separation improves scalability and performance."
+ },
+ {
+  "q": "How do you handle CORS when integrating FastAPI with a frontend app?",
+  "a": "I add CORSMiddleware from Starlette. It lets me configure allowed origins, methods, and headers. In dev, I may allow *, but in prod I restrict it to my frontend domain. Without CORS, browsers block cross-origin requests, so this setup is critical for React or Vue apps talking to FastAPI APIs."
+ },
+ {
+  "q": "How do you implement authentication between FastAPI and a frontend?",
+  "a": "I usually use JWT tokens. The frontend stores the token securely (often in memory or secure cookies) and attaches it to requests via the Authorization header. FastAPI validates the token with a dependency. For session-style auth, I can set HttpOnly cookies. Which method I choose depends on security requirements."
+ },
+ {
+  "q": "How do you return HTML templates from FastAPI?",
+  "a": "FastAPI integrates with Jinja2 via Jinja2Templates. I configure it with a templates folder and use templates.TemplateResponse(\"index.html\", {\"request\": request, \"data\": data}). This is useful for server-rendered pages, admin dashboards, or hybrid apps. It’s not as common for SPAs, but great for simpler projects."
+ },
+ {
+  "q": "How do you handle static assets in FastAPI?",
+  "a": "I use StaticFiles to mount a folder of CSS, JS, or images. FastAPI serves them efficiently in dev. In production, I usually offload static files to Nginx or a CDN like CloudFront. This reduces load on the API server and improves performance for end users."
+ },
+ {
+  "q": "How do you implement real-time updates in FastAPI with a frontend?",
+  "a": "I use WebSockets, which FastAPI supports natively. The frontend connects via new WebSocket(\"ws://...\"), and the backend uses @app.websocket to send/receive messages. For dashboards or notifications, this gives instant updates. For large scale, I add Redis pub/sub to fan out messages across multiple FastAPI instances."
+ },
+ {
+  "q": "How do you handle file uploads from a frontend in FastAPI?",
+  "a": "FastAPI provides UploadFile, which streams uploads without loading the whole file into memory. The frontend sends files via form-data. I can save the file to disk or cloud storage like S3. This async handling makes uploads efficient, even for large files."
+ },
+ {
+  "q": "How do you handle file downloads in FastAPI for frontend clients?",
+  "a": "I return a FileResponse for static files or StreamingResponse for dynamic files. I set headers like Content-Disposition so the browser prompts download. For large files, streaming keeps memory use low. Security-wise, I ensure only authorized users can access sensitive downloads."
+ },
+ {
+  "q": "How do you manage API versioning with frontend apps?",
+  "a": "I version APIs with URL prefixes like /api/v1. The frontend points to the correct version. When rolling out /v2, I update the frontend gradually. This avoids breaking clients during upgrades. Clear versioning also helps when mobile and web apps consume the same backend."
+ },
+ {
+  "q": "How do you integrate a frontend with FastAPI using GraphQL?",
+  "a": "I use strawberry-graphql or graphene with FastAPI. The frontend queries with GraphQL clients like Apollo. FastAPI serves the schema at /graphql. GraphQL works well when the frontend needs flexible queries and avoids over-fetching or under-fetching data. It’s a good complement to REST in some projects."
+ },
+ {
+  "q": "How do you test frontend–backend integration in FastAPI?",
+  "a": "I use tools like Postman or automated tests with Playwright/Cypress to simulate frontend calls to FastAPI APIs. On the backend, I mock dependencies to isolate layers. I also run end-to-end tests in CI to confirm that the frontend builds and talks to the backend correctly before deployment."
+ },
+ {
+  "q": "How do you configure CORS securely in production for FastAPI?",
+  "a": "I whitelist only trusted domains — for example, mycompany.com — instead of *. I allow only needed methods like GET and POST. I disable credentials unless required. Misconfigured CORS can expose APIs to malicious sites, so I keep the policy as strict as possible."
+ },
+ {
+  "q": "How do you implement session-based authentication with a frontend in FastAPI?",
+  "a": "I issue a session ID as an HttpOnly, Secure cookie after login. The cookie is sent automatically with each request, and FastAPI validates it via a session store like Redis. This approach is familiar to many frontend frameworks and avoids storing JWTs in localStorage."
+ },
+ {
+  "q": "How do you integrate React state management with FastAPI APIs?",
+  "a": "The frontend state (Redux, Zustand, or Context API) holds API responses. React hooks call FastAPI endpoints with fetch or axios. I normalize responses and handle loading and error states. Consistency between API schemas and state shape is key, so I strongly type responses in TypeScript when possible."
+ },
+ {
+  "q": "How do you use FastAPI to power a single-page app (SPA)?",
+  "a": "I serve the compiled frontend files via StaticFiles and route all unknown paths to index.html, letting the SPA handle client-side routing. APIs are mounted under /api to avoid conflicts. This setup allows FastAPI to act as both API server and static file host for small to medium SPAs."
+ },
+ {
+  "q": "How do you implement WebSocket authentication in FastAPI?",
+  "a": "I accept a token in the query string or headers when the frontend connects. FastAPI verifies the token before accepting the WebSocket. I store the user context in the connection object. This ensures only authenticated clients can subscribe to real-time updates or chats."
+ },
+ {
+  "q": "How do you use Server-Sent Events (SSE) in FastAPI?",
+  "a": "I return a StreamingResponse with text/event-stream content type, yielding events one by one. Frontends use the EventSource API to listen. SSE is simpler than WebSockets for one-way streams like logs or notifications. It’s lightweight and supported in most browsers."
+ },
+ {
+  "q": "How do you integrate FastAPI APIs with frontend form submissions?",
+  "a": "The frontend sends form data as application/x-www-form-urlencoded or multipart. FastAPI parses it with Form and Filedependencies. I validate with Pydantic models. This works well for login forms, profile updates, or file uploads, and integrates naturally with traditional HTML forms or modern frameworks."
+ },
+ {
+  "q": "How do you protect against CSRF when connecting FastAPI to a frontend?",
+  "a": "If I use cookie-based auth, I issue a CSRF token in the response and require it in subsequent requests via a custom header. FastAPI dependencies check the token. With JWTs in headers, CSRF isn’t a risk. Which strategy I choose depends on whether cookies are involved."
+ },
+ {
+  "q": "How do you deploy a FastAPI app with a frontend in production?",
+  "a": "I usually separate concerns: serve the frontend via Nginx/CDN and the backend via Uvicorn/Gunicorn behind Nginx. If needed, I can serve both from FastAPI during small deployments. Using a reverse proxy allows HTTPS, caching, and load balancing. Dockerizing both ensures consistency across environments."
+ },
+ {
+  "q": "How do you deploy a FastAPI app in production?",
+  "a": "I package the app in Docker and run it with Uvicorn or Gunicorn workers behind a reverse proxy like Nginx. Nginx handles TLS, static files, and load balancing, while Uvicorn serves API requests. I configure multiple workers to handle concurrency and use environment variables for config. For scaling, I rely on Kubernetes or cloud services like AWS ECS or GCP Cloud Run."
+ },
+ {
+  "q": "What’s the difference between Uvicorn and Gunicorn in FastAPI deployment?",
+  "a": "Uvicorn is an ASGI server that runs FastAPI apps. Gunicorn is a process manager that can run multiple Uvicorn workers. For small apps, I can run Uvicorn alone. For production, I prefer gunicorn -k uvicorn.workers.UvicornWorker, which handles multi-process scaling, restarts, and load balancing across CPUs."
+ },
+ {
+  "q": "How do you containerize a FastAPI app with Docker?",
+  "a": "I write a Dockerfile that installs dependencies, copies the app, and runs Uvicorn as the entrypoint. I use multi-stage builds to reduce image size. I keep environment variables externalized and avoid baking secrets into the image. Docker makes deployments consistent across environments and integrates well with orchestration systems."
+ },
+ {
+  "q": "How do you set up CI/CD for a FastAPI project?",
+  "a": "I use GitHub Actions or GitLab CI to run tests, linting, and type checks on each commit. On merge, the pipeline builds a Docker image, runs migrations, and deploys to staging or production. Automated pipelines reduce manual steps and ensure consistent, tested releases. Rollback strategies are also built into CI/CD."
+ },
+ {
+  "q": "How do you manage environment variables in FastAPI?",
+  "a": "I use Pydantic’s BaseSettings to load environment variables into typed classes. In development, I use .env files. In production, variables are injected from the environment or a secret manager like AWS Secrets Manager. This avoids hardcoding and makes the app portable and secure."
+ },
+ {
+  "q": "How do you configure logging in FastAPI for production?",
+  "a": "I configure Python’s logging with JSON format for structured logs, including timestamps and request IDs. I use middleware to log request/response cycles. In production, logs are shipped to systems like ELK or Loki. Structured logging improves debugging and observability across distributed systems."
+ },
+ {
+  "q": "How do you scale a FastAPI app horizontally?",
+  "a": "I run multiple Uvicorn workers or Docker containers and place them behind a load balancer. Stateless design ensures any worker can serve requests. Shared state, like sessions, goes into Redis or a DB. Kubernetes or ECS can autoscale pods based on CPU, memory, or request load."
+ },
+ {
+  "q": "How do you use Kubernetes with FastAPI?",
+  "a": "I create a deployment manifest defining pods for the FastAPI app and a service for load balancing. I configure autoscaling with HPA and use ConfigMaps and Secrets for environment config. Ingress controllers handle TLS and routing. Kubernetes provides resilience, scaling, and rolling updates for FastAPI deployments."
+ },
+ {
+  "q": "How do you handle database migrations in CI/CD pipelines?",
+  "a": "I add Alembic migration commands in the pipeline before deploying the app. They run automatically against staging, then production. I make migrations additive and non-breaking, ensuring zero downtime. Rollback scripts are version-controlled. This integration keeps schemas consistent across environments."
+ },
+ {
+  "q": "How do you configure monitoring for FastAPI apps?",
+  "a": "I expose Prometheus metrics via middleware or libraries, tracking latency, throughput, and errors. Logs are centralized, and distributed tracing is added with OpenTelemetry. Dashboards in Grafana or Datadog visualize performance. Alerts trigger if SLAs are breached. Monitoring is essential for reliability in production."
+ },
+ {
+  "q": "How do you manage secrets securely in FastAPI deployments?",
+  "a": "I never hardcode secrets. I use environment variables loaded from a secret manager like AWS Secrets Manager, Vault, or Kubernetes Secrets. Pydantic validates them at startup. I also rotate secrets regularly and restrict their scope with least privilege. This protects sensitive data like DB passwords and API keys."
+ },
+ {
+  "q": "How do you configure HTTPS for FastAPI in production?",
+  "a": "I offload TLS to Nginx, Caddy, or a cloud load balancer with Let’s Encrypt certificates. FastAPI communicates with the proxy over plain HTTP internally. I enforce HTTPS-only cookies and add HSTS headers. This setup ensures encryption without burdening the FastAPI app directly."
+ },
+ {
+  "q": "How do you optimize FastAPI performance in production?",
+  "a": "I enable keep-alive and gzip compression, use async DB drivers, and apply caching for repeated queries. I profile endpoints for bottlenecks. Horizontal scaling adds capacity, while connection pooling stabilizes DB performance. Monitoring helps fine-tune worker counts and resource usage. Optimization is a mix of code and infrastructure tuning."
+ },
+ {
+  "q": "How do you deploy FastAPI with serverless platforms?",
+  "a": "I can package FastAPI with tools like Mangum for AWS Lambda, or run it in containers on AWS Fargate or Cloud Run. Serverless is great for bursty workloads since it scales to zero. However, cold starts and state management can be tricky. For APIs with steady traffic, containers are often more predictable."
+ },
+ {
+  "q": "How do you configure background workers for FastAPI?",
+  "a": "I run Celery or RQ workers alongside the API. The API enqueues jobs into Redis or RabbitMQ, and workers process them asynchronously. This setup offloads long-running tasks from FastAPI, keeping responses fast. I monitor queues for latency and retries."
+ },
+ {
+  "q": "How do you handle logging correlation in distributed FastAPI systems?",
+  "a": "I assign request IDs at middleware level and include them in all logs. This way, logs from API, workers, and DB can be correlated. I propagate IDs across services via headers. Correlation IDs make debugging distributed systems much easier."
+ },
+ {
+  "q": "How do you implement health checks for FastAPI?",
+  "a": "I add a /health endpoint returning basic status and optionally DB connectivity. In Kubernetes, liveness and readiness probes call it. If the probe fails, Kubernetes restarts the pod or removes it from service. Health checks keep traffic flowing only to healthy instances."
+ },
+ {
+  "q": "How do you handle rolling updates for FastAPI in Kubernetes?",
+  "a": "I configure deployments with rolling update strategy, updating a few pods at a time while keeping the service available. Probes ensure only healthy pods receive traffic. If a new version fails, Kubernetes rolls back automatically. This minimizes downtime during deployments."
+ },
+ {
+  "q": "How do you configure caching in FastAPI deployments?",
+  "a": "I use Redis or Memcached as a caching layer. In APIs, I cache expensive queries or computed results. Middleware or decorators handle caching logic. I also use HTTP caching headers like ETag or Cache-Control for frontend clients. This reduces load on both DB and API."
+ },
+ {
+  "q": "How do you ensure zero downtime deployments in FastAPI?",
+  "a": "I combine rolling updates, health checks, and load balancers. Before deploying, I apply DB migrations that don’t break old code. I drain connections from old pods gracefully before shutting them down. Using blue-green or canary deployments also helps minimize risk. Zero downtime is about careful coordination between app, DB, and infra."
+ },
+ {
+  "q": "How do you design a FastAPI system to scale for millions of users?",
+  "a": "I keep the app stateless, use Redis or DB for sessions, and offload static files to CDNs. I deploy FastAPI behind load balancers with multiple Uvicorn/Gunicorn workers. I apply caching, async DB drivers, and background workers for heavy tasks. Monitoring and auto-scaling complete the setup. Scaling isn’t about FastAPI alone but the whole architecture."
+ },
+ {
+  "q": "How do you use caching strategies in FastAPI?",
+  "a": "I layer caching: Redis for hot queries, CDN for static assets, and per-request cache for expensive computations. I use decorators or middleware for endpoint caching. For responses, I add HTTP headers like ETag and Cache-Control. Caching reduces DB load and keeps latency low under heavy traffic."
+ },
+ {
+  "q": "How do you ensure high availability in a FastAPI deployment?",
+  "a": "I deploy multiple replicas across zones behind a load balancer. Health checks route traffic only to healthy instances. Databases use replication and failover. Redis and other dependencies are clustered. I monitor uptime with alerts and use rolling updates to prevent downtime. HA is about redundancy at every layer."
+ },
+ {
+  "q": "How do you implement real-time features with FastAPI at scale?",
+  "a": "For chat or notifications, I use WebSockets with FastAPI. For scaling across servers, I add Redis pub/sub or Kafka to broadcast events. Load balancers must support sticky sessions or external state stores. For one-way updates, I prefer Server-Sent Events for simplicity. Real-time systems need both infra and app-level tuning."
+ },
+ {
+  "q": "How do you manage state in distributed FastAPI systems?",
+  "a": "State never lives in the app. Sessions, cache, and shared data go to Redis or DBs. Tokens like JWT make APIs stateless. For background jobs, I persist state in durable queues. This ensures any replica can handle a request without depending on local memory."
+ },
+ {
+  "q": "How do you apply database replication with FastAPI?",
+  "a": "I set up primary-replica DBs. Writes go to the primary, reads go to replicas. In SQLAlchemy, I configure multiple engines and route queries accordingly. This balances load and improves availability. Replication adds latency, so I use it mainly for reporting and read-heavy endpoints."
+ },
+ {
+  "q": "How do you approach database sharding in FastAPI apps?",
+  "a": "I shard by tenant, region, or hashed IDs, routing queries in the service layer. Each shard is a separate DB cluster. Sharding is complex — joins across shards require app-level logic. I prefer to scale vertically and replicate before sharding, but it’s necessary for very high write workloads."
+ },
+ {
+  "q": "How do you integrate message queues with FastAPI?",
+  "a": "I use Celery, RabbitMQ, or Kafka. FastAPI enqueues tasks for background jobs, and workers consume them. Queues decouple services and smooth traffic spikes. I monitor queue depth and retry failed tasks. This architecture keeps APIs responsive while handling heavy workloads asynchronously."
+ },
+ {
+  "q": "How do you design APIs for resilience in FastAPI?",
+  "a": "I keep APIs idempotent, add retries with exponential backoff, and use circuit breakers around flaky dependencies. Rate limiting prevents abuse. Structured error responses guide clients. Resilience is about graceful degradation — partial results or cached responses are better than total failure."
+ },
+ {
+  "q": "How do you handle database bottlenecks at scale?",
+  "a": "I start with indexing and query optimization. For read-heavy loads, I add replicas and caching. For writes, I batch inserts and partition tables. Long reports move to background jobs. Monitoring query latency helps me catch slowdowns early. Scaling databases is usually the toughest part of backend scaling."
+ },
+ {
+  "q": "How do you ensure observability in a FastAPI system?",
+  "a": "I implement structured logging with request IDs, metrics with Prometheus, and distributed tracing with OpenTelemetry. Dashboards in Grafana or Datadog show latency, throughput, and errors. Alerts fire when SLAs are breached. Observability answers “what’s broken, why, and who’s affected?” in real time."
+ },
+ {
+  "q": "How do you scale background jobs with FastAPI?",
+  "a": "I run Celery workers with Redis or RabbitMQ. For scaling, I add more workers and prioritize queues. Idempotent tasks prevent duplicates. Monitoring shows queue depth and task latency. Scaling workers horizontally ensures heavy jobs don’t overwhelm the API servers."
+ },
+ {
+  "q": "How do you handle file storage at scale in FastAPI?",
+  "a": "I store files in cloud storage like S3, not the app server. FastAPI just generates pre-signed URLs for upload/download. This keeps the API stateless and leverages CDN caching. For metadata, I store references in the DB. This approach handles millions of files reliably."
+ },
+ {
+  "q": "How do you design for global users with FastAPI?",
+  "a": "I deploy apps in multiple regions and use a CDN for static assets and caching. Traffic is routed to the nearest region. Data may be sharded regionally or replicated. I consider time zones, language, and compliance requirements. Global design is about low latency and respecting local constraints."
+ },
+ {
+  "q": "How do you implement microservices with FastAPI?",
+  "a": "I break the system into smaller services, each with its own FastAPI app. They communicate via REST, gRPC, or events through Kafka. An API gateway routes external traffic and enforces auth. Shared concerns like logging and tracing are standardized. Microservices improve scaling and team autonomy but require strong observability."
+ },
+ {
+  "q": "How do you design APIs for mobile and web clients in FastAPI?",
+  "a": "I keep a single API surface but design it with pagination, lightweight responses, and optional fields. Mobile clients often need smaller payloads, so I allow filters and field selection. Consistent auth and error formats ensure both mobile and web integrate smoothly without diverging APIs."
+ },
+ {
+  "q": "How do you integrate GraphQL with FastAPI at scale?",
+  "a": "I use libraries like Strawberry or Ariadne with FastAPI. GraphQL reduces over-fetching for frontends. At scale, I use caching for repeated queries and batch requests with DataLoaders. Proper schema design and field resolvers keep performance predictable. GraphQL works well when clients need flexible queries."
+ },
+ {
+  "q": "How do you handle streaming large responses in FastAPI?",
+  "a": "I use StreamingResponse to yield data in chunks instead of loading everything into memory. This is great for logs, CSV exports, or video files. Clients start receiving data immediately, and the server avoids memory spikes. Streaming is a simple but powerful scaling technique."
+ },
+ {
+  "q": "How do you secure large-scale FastAPI deployments?",
+  "a": "I enforce HTTPS, strong authentication (JWT/OAuth2), and role-based authorization. Secrets are stored securely, and DB access is restricted. Rate limiting and WAFs protect against abuse. Dependency injection keeps auth checks consistent. Security is layered across app, infra, and monitoring."
+ },
+ {
+  "q": "How do you use API gateways with FastAPI?",
+  "a": "API gateways like Kong or AWS API Gateway handle routing, rate limiting, and auth before requests hit FastAPI. They provide logging, metrics, and caching. This offloads cross-cutting concerns from the app and simplifies scaling microservices."
+ },
+ {
+  "q": "How do you manage schema evolution in FastAPI APIs?",
+  "a": "I version APIs with /v1, /v2, or headers. Breaking changes go into new versions, while old versions remain active until clients migrate. I document changes in OpenAPI and communicate deprecations. Schema evolution is managed gradually to avoid breaking integrations."
+ },
+ {
+  "q": "How do you handle long-running tasks in FastAPI?",
+  "a": "I offload them to Celery or RQ workers. The API returns immediately with a job ID. Clients poll or subscribe for completion. This pattern keeps APIs responsive. For tasks that must never be lost, I persist them in durable queues and mark them idempotent."
+ },
+ {
+  "q": "How do you design a notification system with FastAPI?",
+  "a": "I accept events via FastAPI, enqueue them in Redis or Kafka, and process them with workers that send emails, SMS, or push notifications. For real-time updates, I use WebSockets. I monitor delivery status and retries. Notifications are decoupled so they don’t slow down the main API."
+ },
+ {
+  "q": "How do you apply CQRS with FastAPI?",
+  "a": "I separate reads and writes. Writes go through FastAPI endpoints that update DBs and publish events. Reads query optimized stores, sometimes denormalized. FastAPI routers handle each concern separately. CQRS improves performance and scalability when read and write workloads differ greatly."
+ },
+ {
+  "q": "How do you design FastAPI for event-driven architectures?",
+  "a": "I publish domain events from FastAPI routes to Kafka or RabbitMQ. Other services subscribe and react. This decouples services and improves scalability. FastAPI is just the entry point — the event bus ensures eventual consistency and resilience. Event-driven design fits well with microservices."
+ },
+ {
+  "q": "How do you handle API rate limiting in a global FastAPI deployment?",
+  "a": "I use Redis-based counters or API gateways. Limits apply per user, token, or IP. For global deployments, I use region-local Redis clusters and sync metrics if needed. Proper rate limiting prevents abuse and protects infrastructure under global traffic."
+ },
+ {
+  "q": "How do you make FastAPI deployments cost-efficient at scale?",
+  "a": "I autoscale pods to match demand, use caching to reduce DB load, and offload static content to CDNs. I choose async DB drivers to maximize concurrency on fewer workers. Monitoring helps optimize worker counts and resource allocation. Cost efficiency comes from balancing infra with performance."
+ },
+ {
+  "q": "How do you support multi-tenancy in FastAPI apps?",
+  "a": "I design schemas with tenant IDs in every table or use separate schemas per tenant. Middleware extracts the tenant from headers or tokens. Queries are always scoped to tenant ID. For large-scale apps, I may shard DBs by tenant. This ensures data isolation while sharing infrastructure."
+ },
+ {
+  "q": "How do you ensure compliance in global FastAPI deployments?",
+  "a": "I design data storage based on regulations like GDPR or HIPAA. Sensitive data stays in region-specific DBs. I implement data retention policies and audit logs. FastAPI enforces secure access, while infra ensures compliance. Compliance is baked in from design, not added later."
+ },
+ {
+  "q": "If FastAPI isn’t enough at scale, how do you evolve the architecture?",
+  "a": "I evolve gradually — extract services into microservices, offload real-time workloads to dedicated systems, or add GraphQL for flexibility. FastAPI can remain as the gateway, but other specialized services handle specific needs. Scaling is about evolving the architecture step by step, guided by real bottlenecks."
+ }
+]

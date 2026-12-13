@@ -1,0 +1,798 @@
+[
+ {
+  "q": "What is a perceptron, and how does it work?",
+  "a": "A perceptron is the simplest type of neural network unit, inspired by biological neurons. It takes multiple inputs, applies weights, sums them, adds a bias, and passes the result through an activation function to produce an output. Essentially, it’s a linear classifier that decides if input belongs to one class or another. While limited — it can’t solve non-linear problems like XOR — perceptrons laid the foundation for modern deep learning."
+ },
+ {
+  "q": "Explain the architecture of a feedforward neural network.",
+  "a": "A feedforward neural network is the basic structure of deep learning models. Data flows in one direction — from input layer to hidden layers to the output layer — without loops. Each layer consists of neurons connected by weights, with biases adjusting thresholds. Activation functions introduce non-linearity, allowing the network to model complex relationships. Training involves adjusting weights using backpropagation and gradient descent."
+ },
+ {
+  "q": "What are activation functions, and why are they important?",
+  "a": "Activation functions determine whether a neuron “fires” and introduce non-linearity into the network. Without them, the entire network would act like a linear function, regardless of depth. Functions like Sigmoid and Tanh squash outputs into ranges, while ReLU accelerates training by avoiding saturation. Activation functions allow neural networks to learn complex, non-linear patterns critical for real-world tasks like vision or speech."
+ },
+ {
+  "q": "Compare Sigmoid, Tanh, and ReLU activation functions.",
+  "a": "Sigmoid squashes values between 0 and 1, making it suitable for probabilities but prone to vanishing gradients. Tanh outputs between -1 and 1, centering data but still suffers from saturation. ReLU outputs zero for negatives and raw input for positives, speeding training and mitigating gradient vanishing. However, ReLU can cause “dying neurons.” Each function has trade-offs, and the choice depends on the task and architecture."
+ },
+ {
+  "q": "What problems does ReLU solve compared to Sigmoid/Tanh?",
+  "a": "ReLU addresses the vanishing gradient issue common in Sigmoid and Tanh. By outputting linear values for positives, ReLU maintains stronger gradients, enabling deeper networks to train efficiently. It’s also computationally simpler, improving training speed. However, ReLU introduces the risk of “dead neurons” if weights push outputs permanently negative. Despite this, it’s the most widely used activation in modern deep nets."
+ },
+ {
+  "q": "What is the vanishing gradient problem?",
+  "a": "The vanishing gradient problem arises when gradients shrink as they’re backpropagated through deep layers, often with Sigmoid or Tanh activations. Small gradients mean weights barely update, stalling learning. This made training deep networks historically difficult. Solutions include using ReLU-like activations, better weight initialization, and architectures like LSTMs or ResNets that preserve gradients."
+ },
+ {
+  "q": "What is the exploding gradient problem?",
+  "a": "Exploding gradients occur when gradients grow uncontrollably during backpropagation, causing unstable updates and divergent weights. This often happens in very deep networks or RNNs. Symptoms include NaN losses and oscillating parameters. Solutions include gradient clipping, careful initialization, and normalized architectures. Just like vanishing gradients, exploding gradients highlight the challenges of training deep nets."
+ },
+ {
+  "q": "Explain backpropagation in neural networks.",
+  "a": "Backpropagation is the algorithm used to train neural networks by updating weights. It applies the chain rule of calculus to compute how errors in the output propagate back through each layer. Starting with the loss function, gradients are calculated for each parameter. These gradients guide adjustments via optimization methods like gradient descent. Backpropagation allows deep nets to systematically learn from data by reducing prediction errors layer by layer."
+ },
+ {
+  "q": "What is the chain rule, and how does it apply to backprop?",
+  "a": "The chain rule states that the derivative of a composite function is the product of its inner derivatives. In backpropagation, outputs depend on weights through multiple layers, so we use the chain rule to compute how the error changes with respect to each parameter. Without the chain rule, it would be impossible to efficiently compute gradients in deep networks."
+ },
+ {
+  "q": "Compare shallow vs deep networks.",
+  "a": "Shallow networks have only one or two hidden layers, while deep networks have many. Shallow models can solve simple tasks but struggle with complex patterns. Deep networks learn hierarchical representations — early layers capture low-level features, while deeper layers capture abstract patterns. While deep nets require more data and computation, they outperform shallow nets in tasks like image recognition or NLP."
+ },
+ {
+  "q": "Why do deeper networks often generalize better?",
+  "a": "Deeper networks capture hierarchical structures in data. For example, in vision, early layers learn edges, mid-layers learn textures, and deeper layers learn objects. This multi-level abstraction enables better generalization to unseen data. However, generalization isn’t guaranteed — too much depth without regularization can lead to overfitting or vanishing gradients."
+ },
+ {
+  "q": "What is the universal approximation theorem?",
+  "a": "The universal approximation theorem states that a feedforward neural network with a single hidden layer and sufficient neurons can approximate any continuous function. While powerful in theory, in practice, deeper architectures are more efficient and scalable. The theorem highlights neural networks’ flexibility but doesn’t solve challenges like training, optimization, or generalization."
+ },
+ {
+  "q": "What is the role of weights and biases?",
+  "a": "Weights determine the strength of input signals in a neural network, while biases shift activation thresholds. Together, they shape how neurons transform inputs into outputs. Weights capture feature importance, and biases add flexibility, ensuring the network isn’t restricted to passing through the origin. Proper initialization and training of weights and biases are essential for learning."
+ },
+ {
+  "q": "What is weight initialization?",
+  "a": "Weight initialization sets starting values for network parameters before training. Poor initialization can lead to vanishing or exploding gradients, slowing or preventing convergence. Good strategies, like Xavier or He initialization, scale weights relative to layer size, stabilizing training. Initialization is a subtle but critical factor in training efficiency."
+ },
+ {
+  "q": "Compare Xavier vs He initialization.",
+  "a": "Xavier initialization sets weights based on the number of input and output neurons, ideal for Sigmoid or Tanh activations. He initialization scales weights larger, tailored for ReLU activations to maintain variance. Using the wrong scheme can destabilize gradients. Choosing Xavier vs He depends on the activation function, showing how tightly coupled initialization is to architecture design."
+ },
+ {
+  "q": "What is a cost/loss function in neural networks?",
+  "a": "A cost function measures how well predictions match actual outputs. It quantifies model error to guide optimization. For regression, MSE is common; for classification, cross-entropy loss dominates. The choice of cost function must align with the problem — it’s the compass that directs weight updates during training."
+ },
+ {
+  "q": "Compare regression vs classification loss functions.",
+  "a": "Regression typically uses MSE or MAE, focusing on minimizing continuous prediction errors. Classification uses cross-entropy loss, which penalizes incorrect probabilities more heavily, encouraging accurate confidence estimates. While regression losses measure distance, classification losses measure probability misalignment. Choosing the right loss ensures the model optimizes for the correct objective."
+ },
+ {
+  "q": "What are hyperparameters in neural networks?",
+  "a": "Hyperparameters are external settings not learned during training but defined beforehand. Examples include learning rate, batch size, number of layers, neurons per layer, dropout rate, and weight initialization. They control the learning process and heavily influence performance. Tuning hyperparameters is often as important as model design."
+ },
+ {
+  "q": "How do you choose activation functions?",
+  "a": "Activation choice depends on the task and architecture. Sigmoid works for binary outputs, Softmax for multi-class probabilities, and ReLU for hidden layers due to efficiency. Variants like Leaky ReLU or GELU address ReLU’s dying neuron issue. The decision balances interpretability, gradient flow, and computational efficiency. Often, ReLU dominates hidden layers, while output layers use task-specific activations."
+ },
+ {
+  "q": "What is softmax, and why is it used?",
+  "a": "Softmax converts raw scores into probabilities that sum to 1, making it ideal for multi-class classification. Each class receives a probability proportional to its score, allowing comparison across categories. It enables models to output interpretable predictions like “70% cat, 20% dog, 10% horse.” Softmax turns logits into actionable probabilities."
+ },
+ {
+  "q": "What is gradient vanishing in RNNs vs feedforward nets?",
+  "a": "While vanishing gradients affect all deep nets, it’s worse in RNNs due to repeated multiplication through long time steps. This prevents RNNs from learning long-term dependencies. Feedforward nets can suffer too, but skip connections and ReLU mitigate the problem. LSTMs and GRUs were specifically designed to address vanishing gradients in sequential data."
+ },
+ {
+  "q": "How do skip connections (ResNets) solve vanishing gradients?",
+  "a": "Skip connections let gradients bypass certain layers by adding the input of a layer directly to its output. This creates shortcut paths for gradient flow, preventing them from vanishing in very deep networks. ResNets popularized this idea, enabling networks hundreds of layers deep to train successfully. Skip connections are a cornerstone of modern DL architecture design."
+ },
+ {
+  "q": "What is a bias neuron, and why is it needed?",
+  "a": "A bias neuron is an extra parameter that shifts the activation function left or right. Without it, all activations would pass through the origin, limiting flexibility. Bias terms allow models to represent a broader range of functions by adjusting thresholds. In short, they let neurons fire even when inputs are zero."
+ },
+ {
+  "q": "What is the difference between capacity and complexity?",
+  "a": "Capacity is a model’s ability to fit a wide variety of functions, while complexity is the actual number of parameters or layers. High-capacity models can approximate complex patterns, but excessive complexity risks overfitting. Striking the balance — enough capacity to capture structure, but not so much that it memorizes noise — is critical for good generalization."
+ },
+ {
+  "q": "What is the role of non-linearity in neural networks?",
+  "a": "Non-linearity, introduced by activation functions, allows networks to learn complex mappings. Without it, multiple layers would collapse into a single linear transformation, no better than linear regression. Non-linearity enables deep nets to model intricate real-world data, from speech to vision. It’s the essential ingredient that makes neural networks powerful."
+ },
+ {
+  "q": "What is stochastic gradient descent (SGD)?",
+  "a": "Stochastic Gradient Descent updates model weights using a single sample (or small batch) at a time instead of the full dataset. This makes training faster and introduces noise, which can help escape local minima. While less stable than full-batch methods, SGD is the backbone of deep learning optimization. Its efficiency and scalability make it the default choice for large datasets."
+ },
+ {
+  "q": "Compare batch, mini-batch, and stochastic gradient descent.",
+  "a": "Batch gradient descent computes gradients on the entire dataset, stable but slow. Stochastic gradient descent updates for every single sample, faster but noisy. Mini-batch gradient descent strikes a balance—using small batches (like 32 or 128 samples), it combines efficiency with stable convergence. Mini-batch is most common in practice, especially with GPU acceleration."
+ },
+ {
+  "q": "What is momentum in optimization?",
+  "a": "Momentum accelerates SGD by adding a fraction of the previous update to the current step. It smooths oscillations in directions with noisy gradients and speeds convergence in valleys of the loss landscape. Think of it as pushing a ball downhill—it keeps rolling, reducing zigzagging. Momentum helps models converge faster and more reliably."
+ },
+ {
+  "q": "Explain Nesterov Accelerated Gradient.",
+  "a": "Nesterov Accelerated Gradient (NAG) is an improvement over momentum. Instead of calculating gradients at the current position, it looks ahead to where momentum would take the parameters. This anticipatory step provides a corrective adjustment, often converging faster and with more precision. NAG combines speed with stability, making it popular in advanced optimizers."
+ },
+ {
+  "q": "What is Adagrad, and when to use it?",
+  "a": "Adagrad adapts learning rates per parameter based on historical gradients. Frequently updated features get smaller steps, while rare ones get larger updates. It’s great for sparse data like text or clicks. However, learning rates continuously shrink, sometimes halting progress. While outdated for deep nets, Adagrad laid the foundation for adaptive optimizers like RMSProp and Adam."
+ },
+ {
+  "q": "What is RMSProp, and why was it introduced?",
+  "a": "RMSProp fixes Adagrad’s shrinking learning rate problem by using a moving average of squared gradients. This prevents step sizes from decaying to zero. It balances updates, making it effective for non-stationary problems like reinforcement learning. RMSProp is lightweight, fast, and remains widely used for sequence-based tasks."
+ },
+ {
+  "q": "Explain Adam optimizer.",
+  "a": "Adam combines momentum (first-moment estimates) with RMSProp (second-moment estimates). It adapts learning rates for each parameter while keeping updates smooth. Adam requires little tuning, converges quickly, and works well across diverse problems. It’s often the default choice in deep learning. However, Adam can sometimes overfit or plateau compared to SGD with momentum, so the choice depends on the task."
+ },
+ {
+  "q": "Compare Adam vs SGD.",
+  "a": "SGD with momentum is simple, robust, and often leads to better generalization, but it requires careful tuning. Adam adapts learning rates automatically, making it faster and easier for noisy or sparse problems. In large-scale training, Adam is preferred for speed, while SGD often wins in fine-tuned performance. Many practitioners start with Adam, then switch to SGD for the final training stages."
+ },
+ {
+  "q": "What is AdamW, and why is it better than Adam?",
+  "a": "AdamW decouples weight decay from gradient updates, fixing a flaw in Adam’s regularization. In Adam, L2 regularization is scaled incorrectly, leading to suboptimal generalization. AdamW applies weight decay directly, making optimization more stable and improving performance. It’s now the recommended variant in many frameworks."
+ },
+ {
+  "q": "What is a learning rate schedule?",
+  "a": "A learning rate schedule adjusts the learning rate during training. High rates help escape poor minima early, while lower rates refine convergence later. Schedules can decay exponentially, stepwise, or adapt dynamically. Proper scheduling accelerates training and improves final accuracy."
+ },
+ {
+  "q": "What are cyclical learning rates?",
+  "a": "Cyclical learning rates oscillate between a lower and upper bound during training. Instead of monotonically decreasing, they allow the model to explore wider regions of the loss landscape before settling. This helps escape saddle points and can lead to faster convergence. It’s a practical trick for improving accuracy without extra computation."
+ },
+ {
+  "q": "What is gradient clipping?",
+  "a": "Gradient clipping limits the magnitude of gradients during backpropagation. It prevents exploding gradients, especially in RNNs or very deep networks. By capping gradients at a threshold, training remains stable. It’s a simple yet essential safeguard in many DL pipelines."
+ },
+ {
+  "q": "What is exploding gradient, and how do you handle it?",
+  "a": "Exploding gradients happen when values grow uncontrollably, causing NaNs or divergence. Common in deep nets or RNNs, symptoms include unstable losses. Solutions include gradient clipping, careful weight initialization, normalized layers, and using optimizers like RMSProp. Managing exploding gradients is crucial for stable training."
+ },
+ {
+  "q": "What is gradient checking?",
+  "a": "Gradient checking validates backpropagation by comparing analytical gradients with numerical approximations. A small perturbation is applied, and the loss change is observed to compute numerical gradients. If they match, backprop is likely correct. It’s a debugging tool used in early stages of model development to ensure correctness."
+ },
+ {
+  "q": "What is convergence in training?",
+  "a": "Convergence means the model’s loss stabilizes, and further training doesn’t improve significantly. It indicates the optimization has reached a local or global minimum. Monitoring validation metrics ensures convergence isn’t just overfitting. Proper convergence reflects a balance between learning rate, optimization, and model capacity."
+ },
+ {
+  "q": "What is local minima vs saddle point in DL optimization?",
+  "a": "Local minima are points where loss is lower than nearby areas but not globally lowest. Saddle points, more common in high dimensions, are flat regions where gradients vanish but loss isn’t minimal. SGD noise helps escape both by injecting randomness into updates. Deep nets usually don’t get stuck in true local minima, but saddle points can slow training."
+ },
+ {
+  "q": "What is batch size, and how does it affect training?",
+  "a": "Batch size determines how many samples are processed before weights update. Small batches improve generalization but are noisier; large batches converge faster but risk sharp minima and poor generalization. GPU memory often dictates practical batch size. Striking a balance is key — values like 32 or 64 are common defaults."
+ },
+ {
+  "q": "What is an epoch vs an iteration?",
+  "a": "An epoch is one full pass through the training dataset. An iteration is one parameter update, typically after a mini-batch. If you have 10,000 samples with batch size 100, that’s 100 iterations per epoch. Understanding this distinction helps when setting schedules and monitoring training progress."
+ },
+ {
+  "q": "What is warm-up in training schedules?",
+  "a": "Warm-up gradually increases the learning rate at the start of training instead of starting high. This prevents instability when weights are randomly initialized. After the warm-up phase, learning rate follows the normal schedule. It’s particularly important in large-scale training, like transformers, where high learning rates early can derail optimization."
+ },
+ {
+  "q": "How do you detect convergence during training?",
+  "a": "Convergence is detected by monitoring loss and validation metrics. If both flatten or stop improving for several epochs, training may have converged. Early stopping can automate this process. Care must be taken—sometimes a plateau is temporary, and further training with learning rate decay can yield improvements."
+ },
+ {
+  "q": "What is early stopping?",
+  "a": "Early stopping halts training when validation performance stops improving, even if training loss decreases. It prevents overfitting by stopping before the model memorizes noise. Early stopping is a practical form of regularization, saving time and resources while improving generalization."
+ },
+ {
+  "q": "How do GPUs/TPUs accelerate optimization?",
+  "a": "GPUs parallelize matrix operations, which dominate neural network training, making them far faster than CPUs. TPUs go further, being specialized for tensor operations with optimized hardware. These accelerators reduce training time from weeks to hours, enabling deep learning’s modern breakthroughs. Without them, today’s large-scale models would be impractical."
+ },
+ {
+  "q": "What is mixed-precision training?",
+  "a": "Mixed-precision training uses both 16-bit and 32-bit floating-point arithmetic to speed up training while reducing memory usage. Modern GPUs support this natively. It accelerates training without sacrificing accuracy, as critical calculations remain in higher precision. It’s now standard practice for training large-scale deep learning models efficiently."
+ },
+ {
+  "q": "What are learning rate warm restarts?",
+  "a": "Learning rate warm restarts periodically reset the learning rate to a higher value during training, then decay it again. This helps the optimizer escape shallow minima and explore better solutions. It’s similar to cyclical learning rates but with scheduled resets. Warm restarts often improve convergence in complex loss landscapes."
+ },
+ {
+  "q": "What is loss landscape in DL?",
+  "a": "The loss landscape represents how the loss function varies with model parameters. In deep nets, it’s highly non-convex with valleys, plateaus, and saddle points. Understanding the landscape helps explain challenges like vanishing gradients, sharp vs flat minima, and generalization. Visualizing loss surfaces shows why certain optimizers or batch sizes improve training dynamics."
+ },
+ {
+  "q": "What is overfitting, and how to prevent it?",
+  "a": "Overfitting happens when a model learns training data too well, including noise, and fails to generalize to unseen data. It shows up as low training error but high validation error. To prevent it, we use techniques like dropout, L2 regularization, data augmentation, and early stopping. Gathering more diverse data also helps reduce overfitting."
+ },
+ {
+  "q": "What is underfitting?",
+  "a": "Underfitting occurs when a model is too simple to capture underlying patterns in the data. It shows high error on both training and validation sets. Causes include insufficient model complexity, poor features, or inadequate training. Fixes include adding layers, tuning hyperparameters, or providing richer data representations."
+ },
+ {
+  "q": "Compare bias vs variance.",
+  "a": "Bias is error from overly simplistic assumptions, leading to underfitting. Variance is error from excessive sensitivity to training data, leading to overfitting. The trade-off is balancing both — too much bias ignores patterns, too much variance memorizes noise. Regularization, ensemble methods, and more data help manage this trade-off."
+ },
+ {
+  "q": "What is dropout, and why is it effective?",
+  "a": "Dropout randomly disables a fraction of neurons during training, forcing the network to rely on multiple pathways. This reduces co-adaptation and prevents overfitting. At inference, all neurons are active, but outputs are scaled. Dropout acts like ensembling within a single network, improving robustness and generalization."
+ },
+ {
+  "q": "What is batch normalization?",
+  "a": "Batch normalization normalizes activations within a mini-batch, ensuring consistent distributions across layers. It stabilizes training, allows higher learning rates, and reduces dependence on careful initialization. By adding scale and shift parameters, it preserves model flexibility. Batch norm is standard in deep architectures to improve both speed and accuracy."
+ },
+ {
+  "q": "Compare layer norm vs batch norm.",
+  "a": "Batch norm normalizes across the batch dimension, making it sensitive to batch size. Layer norm normalizes across features within a single instance, making it more stable for small batches or sequence models like transformers. While batch norm suits CNNs, layer norm is widely used in NLP models."
+ },
+ {
+  "q": "What is weight decay?",
+  "a": "Weight decay is a form of L2 regularization that penalizes large weights by shrinking them during training. This encourages simpler models and reduces overfitting. In optimizers like AdamW, weight decay is applied directly to parameters, improving generalization. It’s a lightweight yet powerful regularization tool."
+ },
+ {
+  "q": "What is label smoothing?",
+  "a": "Label smoothing replaces hard one-hot targets with slightly softer probabilities. Instead of [0, 1], labels might be [0.1, 0.9]. This prevents the model from becoming overconfident, improving calibration and generalization. It’s common in classification tasks like image recognition and NLP."
+ },
+ {
+  "q": "What is data augmentation in DL?",
+  "a": "Data augmentation artificially increases training data by applying transformations like rotations, flips, or noise. It prevents overfitting by making the model invariant to minor changes. In vision, it includes crops, color jitter, or CutMix. In NLP, techniques like synonym replacement are used. Augmentation improves robustness without collecting new data."
+ },
+ {
+  "q": "What is early stopping as regularization?",
+  "a": "Early stopping halts training when validation performance plateaus, even if training error keeps dropping. This prevents the model from memorizing noise. It’s simple, requires no extra computation, and is one of the most effective regularization methods in practice."
+ },
+ {
+  "q": "What is mixup training?",
+  "a": "Mixup creates new training samples by blending two inputs and their labels, like combining images and interpolating labels. This encourages the model to behave linearly between classes, improving robustness. It reduces overfitting and improves performance on out-of- distribution data. Mixup is particularly effective in image classification."
+ },
+ {
+  "q": "What is CutMix?",
+  "a": "CutMix replaces a random patch of one image with a patch from another, adjusting labels proportionally. Unlike mixup, which blends entire images, CutMix maintains sharp object boundaries. It acts as both augmentation and regularization, improving performance in CNNs. It encourages models to focus on all regions, not just discriminative parts."
+ },
+ {
+  "q": "How do ensembles reduce overfitting?",
+  "a": "Ensembles combine predictions from multiple models, reducing variance by averaging out noise. While a single model may overfit, ensembles of diverse models generalize better. Bagging, boosting, or stacking are common ensemble methods. Though computationally expensive, ensembles often deliver state-of-the-art performance."
+ },
+ {
+  "q": "What is the generalization gap?",
+  "a": "The generalization gap is the difference between training performance and test performance. A small gap means the model generalizes well, while a large gap indicates overfitting. Monitoring this gap helps decide when to regularize, stop training, or collect more data."
+ },
+ {
+  "q": "How do you detect model overfitting during training?",
+  "a": "Overfitting is detected when validation loss starts increasing while training loss continues to decrease. Metrics like accuracy or F1 also diverge between training and validation sets. Visualization of learning curves is the simplest way to detect overfitting."
+ },
+ {
+  "q": "What is knowledge distillation?",
+  "a": "Knowledge distillation transfers knowledge from a large “teacher” model to a smaller “student” model. The student is trained on soft probabilities output by the teacher, not just hard labels. This enables smaller models to achieve competitive accuracy with lower computational cost, ideal for deployment on edge devices."
+ },
+ {
+  "q": "How does pruning help generalization?",
+  "a": "Pruning removes less important weights or neurons, reducing model size and complexity. It prevents overfitting by simplifying the network, similar to regularization. Beyond generalization, pruning also speeds inference and reduces memory usage, making models more efficient without much accuracy loss."
+ },
+ {
+  "q": "What is quantization?",
+  "a": "Quantization reduces the precision of weights and activations, for example from 32-bit floats to 8-bit integers. It shrinks model size, speeds up inference, and reduces memory usage. While primarily for efficiency, quantization can also act as a mild regularizer by smoothing weights. It’s widely used in mobile AI deployment."
+ },
+ {
+  "q": "How do dropout rates affect training?",
+  "a": "Low dropout rates (like 0.1) may have little effect, while very high rates (0.7+) hinder learning. Typical values are 0.2–0.5. Too much dropout underfits, too little risks overfitting. The ideal rate balances robustness and training efficiency, often tuned experimentally."
+ },
+ {
+  "q": "What is spectral normalization?",
+  "a": "Spectral normalization constrains the Lipschitz constant of a layer by normalizing weight matrices using their largest singular value. This stabilizes training, particularly in GANs, preventing exploding gradients and mode collapse. It improves generalization by controlling layer sensitivity."
+ },
+ {
+  "q": "How do you validate generalization on small datasets?",
+  "a": "On small datasets, k-fold cross-validation is critical to get stable estimates. Data augmentation and transfer learning from pre-trained models also help. Regularization techniques like dropout and early stopping are especially important. Ultimately, collecting more data is the best solution."
+ },
+ {
+  "q": "What is adversarial training?",
+  "a": "Adversarial training improves robustness by adding adversarially perturbed examples to the training set. These are inputs intentionally modified to fool the model. By learning from them, the model becomes more resistant to attacks and overfitting. It’s a form of data augmentation for security."
+ },
+ {
+  "q": "What is contrastive learning as regularization?",
+  "a": "Contrastive learning trains models to pull similar pairs closer in latent space and push dissimilar pairs apart. It improves representation learning without labels. As regularization, it forces the model to learn robust features that generalize better. SimCLR and BYOL are popular contrastive learning approaches."
+ },
+ {
+  "q": "What is the double descent phenomenon?",
+  "a": "Double descent describes how test error first decreases, then increases, and finally decreases again as model capacity grows. Classical ML predicts U-shaped error, but deep nets show this double descent. It means over-parameterized models can generalize surprisingly well, challenging traditional bias-variance trade-off assumptions."
+ },
+ {
+  "q": "Why does larger data improve generalization?",
+  "a": "Larger datasets expose models to more diverse examples, reducing the chance of memorizing noise. This lowers variance and improves generalization. With enough data, even very large models can perform well without overfitting. Data scale is often more important than algorithmic tweaks."
+ },
+ {
+  "q": "What is convolution in CNNs?",
+  "a": "Convolution is the process of sliding a filter (kernel) over input data to extract local features. Each filter detects patterns like edges, textures, or shapes. Instead of fully connecting every neuron, convolution preserves spatial structure while reducing parameters. This local connectivity makes CNNs efficient and well-suited for images, where nearby pixels are strongly correlated."
+ },
+ {
+  "q": "What is stride in convolution?",
+  "a": "Stride defines how far the filter moves after each operation. A stride of 1 means moving pixel by pixel, while higher strides reduce output size by skipping locations. Larger strides shrink feature maps, speeding computation but risking information loss. Stride controls resolution vs efficiency in CNNs."
+ },
+ {
+  "q": "What is padding in CNNs?",
+  "a": "Padding adds extra pixels (usually zeros) around the input before convolution. It preserves spatial dimensions, allowing filters to cover edge regions. Without padding, feature maps shrink after each layer, limiting depth. “Same” padding keeps size constant, while “valid” padding uses no extra pixels. Padding helps CNNs learn better from border information."
+ },
+ {
+  "q": "Compare max pooling vs average pooling.",
+  "a": "Max pooling selects the maximum value in each region, capturing strong features and reducing noise. Average pooling takes the mean, preserving overall information but smoothing details. Max pooling is more common in practice because it emphasizes dominant patterns, like sharp edges, which are crucial in vision tasks."
+ },
+ {
+  "q": "What is global average pooling?",
+  "a": "Global Average Pooling replaces fully connected layers by averaging each feature map into a single value. It drastically reduces parameters and prevents overfitting. For example, in classification, each averaged value corresponds to a class score. It’s widely used in modern architectures like ResNet for efficiency and interpretability."
+ },
+ {
+  "q": "Why do CNNs work well for images?",
+  "a": "CNNs exploit spatial locality — pixels near each other are more related than distant ones. Convolutions capture local patterns, and stacking layers builds hierarchical features: edges → textures →objects. Weight sharing reduces parameters, making CNNs scalable. This combination of efficiency and hierarchical representation makes CNNs the standard for image tasks."
+ },
+ {
+  "q": "What is receptive field in CNNs?",
+  "a": "The receptive field is the region of the input image that influences a neuron’s output. Small in early layers, it grows deeper in the network, covering larger areas. This allows deeper layers to detect complex patterns, like objects, while early layers capture edges or textures."
+ },
+ {
+  "q": "What is a kernel/filter in CNNs?",
+  "a": "A kernel, or filter, is a small matrix of weights applied to the input to detect features. Different filters capture different patterns, like vertical edges, corners, or textures. Multiple filters per layer allow CNNs to learn diverse representations automatically from data."
+ },
+ {
+  "q": "What is parameter sharing in CNNs?",
+  "a": "Parameter sharing means the same filter weights are applied across all spatial positions. This drastically reduces parameters compared to fully connected layers and ensures translation invariance. A filter that detects an edge in one part of an image will detect it anywhere, making CNNs robust to position shifts."
+ },
+ {
+  "q": "Explain LeNet architecture.",
+  "a": "LeNet, introduced in the 1990s for digit recognition, was one of the first CNNs. It consists of two convolution + pooling layers followed by fully connected layers. LeNet used tanh activations and small kernels. Despite its simplicity, it pioneered concepts like convolution, pooling, and hierarchical feature extraction, influencing all modern CNNs."
+ },
+ {
+  "q": "Explain AlexNet architecture.",
+  "a": "AlexNet won the 2012 ImageNet competition, sparking the deep learning boom. It had five convolutional layers, ReLU activations, max pooling, and three fully connected layers. AlexNet introduced dropout to reduce overfitting and leveraged GPUs for large-scale training. Its dramatic accuracy leap over traditional methods proved CNNs’ power on big data."
+ },
+ {
+  "q": "Explain VGGNet architecture.",
+  "a": "VGGNet, introduced in 2014, used very deep networks — up to 19 layers — with a simple design: stacked 3×3 convolutions and max pooling. It showed that depth improves performance. VGGNet achieved high accuracy but was computationally expensive due to its massive parameter count. Its simplicity made it a popular baseline."
+ },
+ {
+  "q": "Explain ResNet and skip connections.",
+  "a": "ResNet solved the problem of vanishing gradients in very deep networks by introducing skip connections, or residual blocks. These allow inputs to bypass layers, letting gradients flow directly backward. This enabled networks with hundreds of layers to train successfully. ResNet remains a cornerstone of modern vision architectures."
+ },
+ {
+  "q": "What is DenseNet?",
+  "a": "DenseNet connects each layer to all subsequent layers, so every layer receives feature maps from all previous ones. This improves feature reuse, strengthens gradient flow, and reduces parameters. DenseNet achieves high accuracy with fewer weights than ResNet but can be more memory-intensive."
+ },
+ {
+  "q": "What is EfficientNet?",
+  "a": "EfficientNet scales networks systematically by balancing depth, width, and resolution with a compound scaling method. Instead of arbitrarily making models bigger, it optimizes scaling to maximize accuracy while minimizing computation. EfficientNet models are state-of-the- art for accuracy/efficiency trade-offs, widely used in real-world applications."
+ },
+ {
+  "q": "What are depthwise separable convolutions?",
+  "a": "Depthwise separable convolutions split convolution into two steps: depthwise (per-channel filtering) and pointwise (1×1 convolution to combine channels). This drastically reduces computation and parameters. It’s the key innovation behind MobileNet, making CNNs efficient for mobile and edge devices."
+ },
+ {
+  "q": "What are dilated convolutions?",
+  "a": "Dilated, or atrous, convolutions insert gaps between filter weights, enlarging the receptive field without increasing parameters. They capture multi-scale context, making them popular in semantic segmentation tasks. Dilated convolutions balance detail with broader context in image analysis."
+ },
+ {
+  "q": "What is group convolution (ResNeXt)?",
+  "a": "Group convolution divides input channels into groups and applies convolutions separately, then merges outputs. This reduces parameters while maintaining accuracy. ResNeXt popularized this, showing that increasing cardinality (groups) improves performance more efficiently than just adding depth or width."
+ },
+ {
+  "q": "What is Inception architecture?",
+  "a": "Inception networks use parallel convolutions of different sizes (1×1, 3×3, 5×5) within the same layer, capturing multi-scale features. They also use 1×1 convolutions to reduce dimensionality before expensive operations. This design, introduced in GoogLeNet, achieved state-of-the-art accuracy with fewer computations, influencing later architectures."
+ },
+ {
+  "q": "Compare CNNs vs Vision Transformers.",
+  "a": "CNNs excel at local feature extraction with strong inductive biases for vision tasks. Vision Transformers (ViTs) use self-attention to capture global relationships without convolutions. ViTs outperform CNNs with enough data but require larger datasets and compute. CNNs remain efficient and robust for smaller datasets, while ViTs dominate at scale."
+ },
+ {
+  "q": "What is transfer learning in CNNs?",
+  "a": "Transfer learning reuses pre-trained CNNs trained on large datasets like ImageNet. Lower layers act as feature extractors, while upper layers are fine-tuned for a new task. This saves computation, improves performance on small datasets, and is standard practice in computer vision."
+ },
+ {
+  "q": "How do you fine-tune pre-trained CNNs?",
+  "a": "Fine-tuning involves initializing a model with pre-trained weights, freezing some layers (often early ones), and retraining later layers on new data. This adapts general features like edges into domain-specific patterns. Learning rates are typically lower to avoid disrupting pre-trained weights."
+ },
+ {
+  "q": "What is feature extraction vs fine-tuning?",
+  "a": "Feature extraction uses a pre-trained CNN as a fixed feature generator, training only a new classifier on top. Fine-tuning updates some or all pre-trained layers with new data. Feature extraction is faster and safer for small datasets, while fine-tuning achieves higher accuracy with sufficient data."
+ },
+ {
+  "q": "What is freezing layers in CNNs?",
+  "a": "Freezing layers means preventing weight updates during training. Typically, early CNN layers are frozen since they learn general patterns like edges. Later layers, more task-specific, are retrained. This saves computation and avoids overfitting, especially when labeled data is limited."
+ },
+ {
+  "q": "How do you use CNNs for object detection?",
+  "a": "CNNs form the backbone of object detection models. Architectures like Faster R-CNN generate region proposals and classify them, while YOLO and SSD predict bounding boxes and classes directly in one pass. CNNs extract hierarchical features, which detection heads use to locate and classify objects. Object detection combines CNN feature extraction with region or grid-based prediction methods."
+ },
+ {
+  "q": "What is an RNN, and how does it differ from a feedforward NN?",
+  "a": "A Recurrent Neural Network (RNN) is designed for sequential data. Unlike feedforward networks, which process inputs independently, RNNs maintain a hidden state that carries information from previous steps. This recurrence allows them to model temporal dependencies, making them suitable for text, speech, or time-series tasks. However, standard RNNs struggle with long sequences due to vanishing gradients."
+ },
+ {
+  "q": "What is the vanishing gradient problem in RNNs?",
+  "a": "In RNNs, backpropagation through time multiplies gradients repeatedly across many time steps. With activations like tanh or sigmoid, gradients shrink toward zero. This vanishing effect makes it nearly impossible to learn long-term dependencies, as earlier signals fade before reaching the output. It’s one of the key limitations of vanilla RNNs."
+ },
+ {
+  "q": "How do LSTMs solve vanishing gradients?",
+  "a": "Long Short-Term Memory (LSTM) networks solve vanishing gradients with a memory cell and gating mechanism. The input, forget, and output gates control how much information flows in and out, allowing important signals to persist over long sequences. By preserving gradients through the cell state, LSTMs effectively capture long-term dependencies in sequential tasks."
+ },
+ {
+  "q": "What is a GRU, and how is it different from LSTM?",
+  "a": "Gated Recurrent Units (GRUs) simplify LSTMs by combining input and forget gates into an update gate. GRUs are less complex, with fewer parameters, making them faster to train while still addressing vanishing gradients. They often perform comparably to LSTMs but may underperform when very fine-grained memory control is required."
+ },
+ {
+  "q": "What is sequence-to-sequence modeling?",
+  "a": "Sequence-to-sequence models map an input sequence to an output sequence, often using encoder-decoder architectures. Examples include machine translation, where one sentence in English is encoded and another in French is decoded. RNNs, LSTMs, or GRUs form the basis, sometimes enhanced with attention mechanisms for better alignment between input and output."
+ },
+ {
+  "q": "What is teacher forcing in RNN training?",
+  "a": "Teacher forcing is a technique where, during training, the true output from the previous step is fed into the RNN instead of the model’s prediction. This accelerates convergence but creates exposure bias — during inference, the model sees its own predictions, which may lead to errors compounding. Scheduled sampling is one workaround."
+ },
+ {
+  "q": "What is a bidirectional RNN?",
+  "a": "A bidirectional RNN processes input sequences in both forward and backward directions. This means each output has context from both past and future states. It’s especially useful in tasks like speech recognition, where future words provide context. However, it’s not suitable for real-time prediction where future input isn’t available."
+ },
+ {
+  "q": "What is an attention mechanism in RNNs?",
+  "a": "Attention allows RNNs to focus on specific parts of the input sequence when producing each output. Instead of compressing all input into one hidden state, attention assigns weights to relevant tokens dynamically. For example, in translation, attention lets the model align each output word with specific input words, dramatically improving accuracy."
+ },
+ {
+  "q": "What is encoder-decoder architecture?",
+  "a": "The encoder-decoder framework uses one network to compress input sequences into a context vector and another to generate the output sequence. While effective, bottleneck issues arise when long inputs must be compressed into a single vector. Attention mechanisms were introduced to overcome this limitation, allowing flexible access to the input."
+ },
+ {
+  "q": "What is the role of hidden state in RNNs?",
+  "a": "The hidden state acts as memory, carrying information from previous time steps into the current step. It’s updated recursively, combining the current input with the prior state. This mechanism gives RNNs temporal context but also limits them — long sequences can overwhelm hidden states, leading to information loss."
+ },
+ {
+  "q": "Compare RNN vs CNN for sequential tasks.",
+  "a": "RNNs process sequences step by step, making them ideal for temporal dependencies. CNNs, however, can also handle sequences by applying 1D convolutions, capturing local patterns efficiently. CNNs train faster due to parallelization, but they lack inherent memory. For long dependencies, RNNs or transformers generally perform better."
+ },
+ {
+  "q": "What is truncated backpropagation through time?",
+  "a": "Truncated BPTT shortens the backpropagation window in RNNs to a fixed number of time steps. Instead of propagating gradients through the entire sequence, it limits updates to recent steps. This reduces computation and memory use while still capturing relevant dependencies. It’s essential for training on long sequences."
+ },
+ {
+  "q": "What is vanishing memory in RNNs?",
+  "a": "Vanishing memory refers to the inability of vanilla RNNs to retain information from earlier time steps due to vanishing gradients. Essentially, memory of distant events fades away, making RNNs effective only for short-term dependencies. This weakness led to the development of LSTMs and GRUs."
+ },
+ {
+  "q": "How do RNNs handle variable sequence length?",
+  "a": "RNNs naturally process input step by step, so variable sequence lengths aren’t a problem. Shorter sequences are padded for batching, with masking to ignore padded values. Frameworks like TensorFlow and PyTorch provide utilities for efficient handling of variable- length sequences during training."
+ },
+ {
+  "q": "What is a hierarchical RNN?",
+  "a": "Hierarchical RNNs process sequences at multiple timescales. For example, one layer might capture word-level patterns, while another captures sentence-level dependencies. This structure improves modeling of long documents or structured sequences. By stacking different levels of recurrence, hierarchical RNNs capture richer representations."
+ },
+ {
+  "q": "What is Gated Recurrent Unit (GRU)?",
+  "a": "A GRU is a simplified RNN variant that combines the input and forget gates into a single update gate, along with a reset gate to control memory. GRUs are computationally cheaper and require fewer parameters than LSTMs while solving vanishing gradients. They’re widely used when training speed matters."
+ },
+ {
+  "q": "Compare GRU vs LSTM.",
+  "a": "Both GRUs and LSTMs handle long-term dependencies better than vanilla RNNs. LSTMs use separate input, forget, and output gates with a cell state, while GRUs merge input and forget gates, making them simpler. GRUs train faster and perform well on smaller datasets, while LSTMs may excel on tasks requiring fine-grained control. Choice depends on task complexity and resource constraints."
+ },
+ {
+  "q": "What are memory networks?",
+  "a": "Memory networks extend RNNs with an external memory component, enabling explicit storage and retrieval of information. They can questions by referencing memory slots rather than compressing everything into hidden states. Memory networks influenced architectures like transformers that rely on attention instead of recurrence."
+ },
+ {
+  "q": "What is RNN regularization?",
+  "a": "RNN regularization techniques include dropout (applied carefully to recurrent connections), weight decay, and early stopping. Gradient clipping also stabilizes training. Since RNNs are prone to overfitting, especially on small datasets, regularization is crucial. Specialized methods like variational dropout improve robustness further."
+ },
+ {
+  "q": "What are attention-based sequence models?",
+  "a": "Attention-based models combine RNNs with attention layers, allowing them to focus on relevant parts of the input when generating outputs. This eliminates the bottleneck of compressing the sequence into a single context vector. These models marked a key step toward fully attention-based architectures like transformers."
+ },
+ {
+  "q": "How does attention improve RNN performance?",
+  "a": "Attention improves RNNs by letting the model dynamically assign weights to different input steps for each output. This prevents information loss from long sequences and improves alignment. For example, in translation, attention ensures each target word aligns with the correct source words, enhancing accuracy significantly."
+ },
+ {
+  "q": "What is coverage problem in attention models?",
+  "a": "The coverage problem occurs when attention repeatedly focuses on the same input tokens, ignoring others. This leads to incomplete outputs, like missing words in translation. Solutions include coverage vectors that track past attention or constraints to encourage broader focus."
+ },
+ {
+  "q": "What is Bahdanau vs Luong attention?",
+  "a": "Bahdanau (additive) attention uses a feedforward network to compute alignment scores between encoder and decoder states. Luong (multiplicative) attention instead uses dot products for efficiency. Bahdanau attention is more flexible but slower, while Luong attention is faster and simpler. Both paved the way for self-attention in transformers."
+ },
+ {
+  "q": "What is self-attention?",
+  "a": "Self-attention computes relationships within a sequence by comparing each element with all others. Each token generates query, key, and value vectors, and attention weights determine how much context to borrow from others. Unlike RNNs, self-attention captures long-range dependencies in parallel. It’s the core mechanism behind transformers, replacing recurrence entirely."
+ },
+ {
+  "q": "Why are RNNs less popular now compared to transformers?",
+  "a": "Transformers outperform RNNs by modeling long-range dependencies without recurrence, enabling full parallelization. They scale better with data and hardware, while RNNs are sequential and harder to optimize. As a result, transformers dominate NLP and even vision. However, RNNs still appear in niche time-series and resource-limited tasks where simplicity matters."
+ },
+ {
+  "q": "What is an autoencoder?",
+  "a": "An autoencoder is an unsupervised neural network that learns to compress input into a lower- dimensional representation (encoder) and then reconstruct it back (decoder). The bottleneck forces the network to capture essential features. Autoencoders are used for dimensionality reduction, denoising, anomaly detection, and as building blocks for generative models."
+ },
+ {
+  "q": "What are applications of autoencoders?",
+  "a": "Autoencoders are applied in denoising images, anomaly detection, dimensionality reduction, and recommendation systems. In anomaly detection, poor reconstruction indicates unusual data. They’re also used in pretraining deep networks and generating embeddings. While not as powerful as modern generative models, autoencoders remain versatile tools for representation learning."
+ },
+ {
+  "q": "What is a denoising autoencoder?",
+  "a": "A denoising autoencoder reconstructs clean input from noisy versions. Noise is intentionally added to inputs during training, forcing the network to learn robust representations that ignore irrelevant variations. This improves generalization and is particularly effective in image or speech denoising."
+ },
+ {
+  "q": "What is a sparse autoencoder?",
+  "a": "Sparse autoencoders impose a sparsity constraint on hidden neurons, encouraging only a few to activate at once. This forces the network to learn more discriminative features instead of trivial identity mappings. Sparse autoencoders are useful for learning compact, interpretable representations."
+ },
+ {
+  "q": "What is a variational autoencoder (VAE)?",
+  "a": "A VAE is a probabilistic generative model that learns not just to reconstruct input but also to sample from a latent distribution. Instead of encoding to fixed values, it encodes to mean and variance, from which latent vectors are sampled. This makes VAEs capable of generating new, realistic samples. They’re widely used in image and text generation."
+ },
+ {
+  "q": "What is latent space in VAEs?",
+  "a": "Latent space is the compressed representation learned by the encoder in a VAE. Each point in latent space corresponds to a possible input. By sampling and interpolating within this space, VAEs generate smooth variations of data, like new images or sentences. Latent spaces often capture semantic features."
+ },
+ {
+  "q": "Compare autoencoders vs PCA.",
+  "a": "Both reduce dimensionality, but PCA is linear, while autoencoders capture nonlinear structures. PCA finds orthogonal components, while autoencoders learn flexible feature representations through neural nets. PCA is faster and more interpretable, while autoencoders are more powerful for complex data like images or audio."
+ },
+ {
+  "q": "What are adversarial autoencoders?",
+  "a": "Adversarial autoencoders combine VAEs with adversarial training. A discriminator enforces that the latent space matches a desired distribution. This improves generative quality and control, enabling structured latent spaces. They bridge autoencoders and GANs, enhancing sample realism."
+ },
+ {
+  "q": "What is a generative adversarial network (GAN)?",
+  "a": "A GAN consists of two networks — a generator that creates synthetic data and a discriminator that distinguishes real from fake. The two train in competition, improving until the generator produces realistic samples. GANs revolutionized generative modeling, enabling photorealistic images, style transfer, and data augmentation."
+ },
+ {
+  "q": "How does a GAN work?",
+  "a": "The generator maps random noise into synthetic samples, while the discriminator outputs whether input is real or fake. During training, the generator learns to fool the discriminator, and the discriminator learns to detect fakes. This adversarial game continues until equilibrium, where generated data becomes indistinguishable from real."
+ },
+ {
+  "q": "What is mode collapse in GANs?",
+  "a": "Mode collapse happens when the generator produces limited variations, ignoring parts of the data distribution. For example, in generating faces, it may produce only one type repeatedly. It occurs when the generator over-optimizes against the discriminator. Solutions include minibatch discrimination, unrolled GANs, and Wasserstein loss."
+ },
+ {
+  "q": "What are conditional GANs?",
+  "a": "Conditional GANs extend GANs by adding labels or conditions to both generator and discriminator. This enables controlled generation — for example, generating digits conditioned on a specific number. They’re widely used in tasks like image-to-image translation and text-to-image synthesis."
+ },
+ {
+  "q": "What is CycleGAN?",
+  "a": "CycleGAN enables unpaired image-to-image translation. For example, it can convert horses to zebras without paired training data. It uses two GANs with a cycle-consistency loss, ensuring translations back and forth recover the original image. This approach unlocked unsupervised style transfer across domains."
+ },
+ {
+  "q": "What is StyleGAN?",
+  "a": "StyleGAN, developed by NVIDIA, is a state-of-the-art GAN architecture for generating highly realistic images. It introduces a style-based generator that controls features at different levels, enabling fine-grained control over generated outputs. StyleGAN powers applications from photorealistic portraits to synthetic datasets, setting a benchmark in image synthesis."
+ },
+ {
+  "q": "What is Wasserstein GAN?",
+  "a": "Wasserstein GAN (WGAN) replaces the original GAN loss with Earth Mover’s distance, providing smoother gradients and more stable training. It mitigates mode collapse and vanishing gradients. WGAN with gradient penalty further stabilizes optimization. It became a gold standard for robust GAN training."
+ },
+ {
+  "q": "What is gradient penalty in GANs?",
+  "a": "Gradient penalty enforces constraints on the discriminator’s gradients, ensuring they remain within a stable range. This prevents overfitting and instability common in GAN training. It’s particularly effective in WGAN-GP, leading to higher quality and more diverse generations."
+ },
+ {
+  "q": "What are diffusion models in DL?",
+  "a": "Diffusion models generate data by gradually denoising random noise. Training involves learning to reverse a diffusion process that adds noise step by step. Recently, diffusion models have surpassed GANs in image quality, powering tools like DALL·E 2 and Stable Diffusion. They’re slower but more stable and diverse."
+ },
+ {
+  "q": "Compare GANs vs VAEs vs diffusion models.",
+  "a": "GANs produce sharp, realistic images but risk instability and mode collapse. VAEs are stable and interpretable but generate blurrier outputs. Diffusion models achieve state-of-the-art quality and diversity, though they’re computationally expensive. Each has strengths: GANs for speed, VAEs for latent representations, diffusion for fidelity."
+ },
+ {
+  "q": "What is contrastive learning?",
+  "a": "Contrastive learning teaches models by comparing pairs of samples, pulling similar ones closer and pushing dissimilar ones apart in latent space. It’s central to self-supervised learning and underpins methods like SimCLR and MoCo. Contrastive learning improves representations without labels, boosting downstream performance."
+ },
+ {
+  "q": "What is SimCLR?",
+  "a": "SimCLR is a self-supervised framework that uses contrastive learning on augmented image pairs. It maximizes agreement between different augmented views of the same image while distinguishing them from others. By learning powerful representations without labels, SimCLR achieves results close to supervised models."
+ },
+ {
+  "q": "What is BYOL (Bootstrap Your Own Latent)?",
+  "a": "BYOL avoids negative samples in contrastive learning. Instead, it trains two networks — an online network and a target network — to predict each other’s representations from augmented views. Surprisingly, it works without contrastive negatives, achieving strong self- supervised performance. BYOL highlights how redundancy reduction alone can drive learning."
+ },
+ {
+  "q": "What is MoCo (Momentum Contrast)?",
+  "a": "MoCo builds a dynamic dictionary of representations for contrastive learning. It uses a momentum-updated encoder to maintain consistency over time. This allows training with large, diverse negative samples efficiently. MoCo is widely used in computer vision for scalable self-supervised learning."
+ },
+ {
+  "q": "What are self-supervised pretraining methods?",
+  "a": "Self-supervised pretraining creates auxiliary tasks from unlabeled data, like predicting missing parts, rotations, or augmented views. These tasks teach models useful representations, later fine-tuned for downstream tasks. Examples include contrastive learning, masked language modeling, and masked image modeling. It reduces reliance on labeled data."
+ },
+ {
+  "q": "What is contrastive loss?",
+  "a": "Contrastive loss encourages embeddings of similar pairs to be close and dissimilar pairs far apart. It’s the core objective in contrastive learning methods like SimCLR. Variants like InfoNCE loss normalize similarities across a batch, making large-scale self-supervised training practical."
+ },
+ {
+  "q": "What are modern trends in generative DL?",
+  "a": "Trends include diffusion models surpassing GANs, multimodal generation combining text, vision, and audio, and hybrid methods merging contrastive and generative learning. Techniques like latent diffusion, foundation models, and prompt-driven generation are redefining creativity. The future is moving toward unified generative systems that work across modalities."
+ },
+ {
+  "q": "What is hyperparameter tuning?",
+  "a": "Hyperparameter tuning is the process of selecting the best external settings for a model, such as learning rate, batch size, dropout rate, or number of layers. These aren’t learned during training but strongly affect performance. Tuning methods include manual search, grid search, random search, and Bayesian optimization. Well-tuned hyperparameters often mean the difference between mediocre and state-of-the-art models."
+ },
+ {
+  "q": "Compare grid search vs random search vs Bayesian optimization.",
+  "a": "Grid search exhaustively tries all combinations but is computationally expensive. Random search samples hyperparameters randomly, often finding good results faster. Bayesian optimization models the performance landscape and chooses hyperparameters intelligently, balancing exploration and exploitation. Grid is simple but slow, random is efficient, and Bayesian is smart but complex."
+ },
+ {
+  "q": "What is AutoML in DL?",
+  "a": "AutoML automates tasks like data preprocessing, model selection, and hyperparameter tuning. In DL, it includes neural architecture search (NAS), automated augmentation, and efficient deployment strategies. AutoML saves time and makes deep learning accessible to non-experts, though it can be resource-intensive and less interpretable."
+ },
+ {
+  "q": "What are best practices for tuning learning rate?",
+  "a": "Start with learning rate range tests to find the largest stable value. Use schedules like step decay, cosine annealing, or cyclical learning rates to adjust dynamically. Warm-up phases prevent instability early in training. Learning rate is the most sensitive hyperparameter, so careful tuning often yields the biggest gains."
+ },
+ {
+  "q": "What is over-parameterization in DL?",
+  "a": "Over-parameterization means the network has more parameters than needed to fit the data. Surprisingly, deep learning benefits from it — large models can still generalize well if regularized and trained with enough data. However, excessive over-parameterization without proper controls risks overfitting and inefficiency."
+ },
+ {
+  "q": "What is curriculum learning?",
+  "a": "Curriculum learning trains models by starting with easier examples and gradually introducing harder ones. Inspired by human learning, it helps models converge faster and generalize better. For example, in language tasks, a model might learn short sentences before tackling longer ones. It’s particularly useful for complex tasks or unstable training."
+ },
+ {
+  "q": "What is multi-task learning?",
+  "a": "Multi-task learning trains a model on several related tasks simultaneously, sharing representations across them. This improves generalization by transferring knowledge between tasks. For example, a vision model may classify objects and estimate bounding boxes together. Multi-task learning reduces overfitting and leverages limited data more effectively."
+ },
+ {
+  "q": "What is transfer learning?",
+  "a": "Transfer learning reuses knowledge from a model trained on one task for another. In DL, pre- trained models on large datasets like ImageNet provide strong feature extractors. For small datasets, fine-tuning these models improves performance and reduces training time. It’s a cornerstone of practical deep learning."
+ },
+ {
+  "q": "Compare feature extraction vs fine-tuning.",
+  "a": "Feature extraction uses pre-trained layers as fixed encoders, training only a new classifier. Fine-tuning updates some or all pre-trained layers on new data. Feature extraction is faster and safer on small datasets, while fine-tuning yields better results with enough data. The choice depends on dataset size and task similarity."
+ },
+ {
+  "q": "What is continual learning?",
+  "a": "Continual learning trains models to learn new tasks sequentially without forgetting old ones. Standard DL models suffer from catastrophic forgetting, where new tasks overwrite old knowledge. Solutions include rehearsal methods, regularization, and dynamic architectures. It’s vital for real-world systems that must adapt continuously."
+ },
+ {
+  "q": "What is catastrophic forgetting?",
+  "a": "Catastrophic forgetting occurs when a model forgets previously learned tasks after being trained on new ones. It’s common in sequential learning because weight updates overwrite old knowledge. Techniques like elastic weight consolidation (EWC) or memory replay help mitigate it. Addressing this challenge is key for lifelong learning systems."
+ },
+ {
+  "q": "What is federated learning in DL?",
+  "a": "Federated learning trains models across decentralized devices without centralizing data. Each client trains locally and shares updates with a central server, preserving privacy. It’s popular in mobile applications, like personalized keyboards. Challenges include handling non-IID data, communication overhead, and ensuring model robustness."
+ },
+ {
+  "q": "What is distributed training?",
+  "a": "Distributed training splits workloads across multiple GPUs or nodes to accelerate deep learning. Strategies include data parallelism, where each worker trains on different data, and model parallelism, where layers are split across devices. Efficient communication and synchronization are critical for scaling."
+ },
+ {
+  "q": "Compare data parallelism vs model parallelism.",
+  "a": "Data parallelism copies the model across devices and trains on different data batches, aggregating gradients. Model parallelism splits the model itself across devices, useful when it’s too large for one GPU. Data parallelism is easier and more common, while model parallelism is necessary for massive architectures."
+ },
+ {
+  "q": "What is pipeline parallelism?",
+  "a": "Pipeline parallelism divides a model into stages placed on different devices. Each stage processes mini-batches in sequence, like an assembly line. This keeps devices busy and reduces idle time. It’s used in training large-scale models where both memory and compute must be balanced."
+ },
+ {
+  "q": "What is checkpointing in DL training?",
+  "a": "Checkpointing saves model weights periodically during training. It prevents progress loss in case of interruptions and allows rolling back to the best-performing state. Checkpointing is essential in long training jobs and is often paired with early stopping to restore the best validation performance."
+ },
+ {
+  "q": "What is pruning in DL?",
+  "a": "Pruning removes unimportant weights or neurons, reducing model size and complexity. It improves efficiency and can enhance generalization. Structured pruning removes whole filters or layers, while unstructured pruning eliminates individual weights. Pruning is key for deploying models on resource-limited devices."
+ },
+ {
+  "q": "What is quantization in DL?",
+  "a": "Quantization reduces the precision of weights and activations, such as from 32-bit floats to 8- bit integers. This shrinks model size, speeds inference, and lowers memory use. Quantization is widely used in edge AI but may slightly reduce accuracy if not done carefully."
+ },
+ {
+  "q": "What is model distillation?",
+  "a": "Model distillation compresses knowledge from a large “teacher” model into a smaller “student” model. The student learns from soft probabilities output by the teacher, not just hard labels. Distillation allows deploying lightweight models that maintain high accuracy, ideal for mobile or edge applications."
+ },
+ {
+  "q": "What is edge deployment in DL?",
+  "a": "Edge deployment runs DL models directly on devices like phones, cameras, or IoT sensors instead of cloud servers. It reduces latency, preserves privacy, and saves bandwidth. Techniques like quantization, pruning, and distillation make large models efficient enough for edge use."
+ },
+ {
+  "q": "What is ONNX, and why is it used?",
+  "a": "ONNX (Open Neural Network Exchange) is an open format that allows models trained in one framework (like PyTorch or TensorFlow) to run in another. It ensures portability and accelerates deployment across platforms. ONNX is especially valuable in production environments with diverse tools."
+ },
+ {
+  "q": "What is TensorFlow Lite?",
+  "a": "TensorFlow Lite is a lightweight framework for deploying TensorFlow models on mobile and embedded devices. It supports optimizations like quantization and pruning, reducing size and latency. TFLite makes on-device ML possible, enabling applications like image recognition or NLP on smartphones."
+ },
+ {
+  "q": "What is TorchScript?",
+  "a": "TorchScript is PyTorch’s way of converting models into a static, serializable form for deployment. It allows models to run independently of Python, improving efficiency and portability. TorchScript supports optimizations and makes PyTorch models production-ready."
+ },
+ {
+  "q": "What is neural architecture search (NAS)?",
+  "a": "NAS automates the design of neural networks using search strategies like reinforcement learning or evolutionary algorithms. Instead of handcrafting architectures, NAS discovers optimal designs for a given task. While powerful, it’s computationally expensive. Recent advances like EfficientNet come from NAS, highlighting its role in next-generation architectures."
+ },
+ {
+  "q": "Why is interpretability important in DL?",
+  "a": "Interpretability ensures we understand why a model makes certain predictions. This is vital for trust, debugging, and compliance, especially in healthcare, finance, or legal applications. Without interpretability, even highly accurate models may be rejected by stakeholders. It bridges the gap between raw performance and real-world usability."
+ },
+ {
+  "q": "What are saliency maps?",
+  "a": "Saliency maps visualize which input features most influenced a prediction by computing gradients of outputs with respect to inputs. In images, they highlight important pixels. While simple, saliency maps provide quick insights into what a model “looks at,” though they can be noisy and unstable."
+ },
+ {
+  "q": "What is Grad-CAM?",
+  "a": "Gradient-weighted Class Activation Mapping (Grad-CAM) highlights regions in an image that contribute most to a prediction. It uses gradients flowing into the final convolutional layer to create heatmaps. Grad-CAM offers intuitive visual explanations, widely used in medical imaging and safety-critical tasks to verify model focus."
+ },
+ {
+  "q": "Compare SHAP vs LIME for DL.",
+  "a": "LIME explains predictions by approximating a complex model locally with a simple one. SHAP, based on Shapley values, assigns consistent feature importance scores. LIME is intuitive and faster but less stable, while SHAP is more principled but computationally heavier. Both are model-agnostic tools for interpreting deep learning predictions."
+ },
+ {
+  "q": "What is feature attribution in DL?",
+  "a": "Feature attribution assigns responsibility to input features for a given output. Methods include gradients, integrated gradients, SHAP, or LIME. Attribution helps uncover which features drive predictions, supporting fairness checks, debugging, and compliance in regulated industries."
+ },
+ {
+  "q": "What is adversarial ML?",
+  "a": "Adversarial ML studies how small, carefully crafted input perturbations can fool models into making wrong predictions. It exposes vulnerabilities in deep learning models. Adversarial ML includes both attacks and defenses, making it crucial for deploying models securely in real-world environments."
+ },
+ {
+  "q": "What is an adversarial example?",
+  "a": "An adversarial example looks normal to humans but tricks a model into misclassifying. For example, adding subtle noise to a stop sign image can cause a model to misread it. These examples highlight fragility in DL models and raise concerns for safety-critical applications like self-driving cars."
+ },
+ {
+  "q": "How do you defend against adversarial attacks?",
+  "a": "Defenses include adversarial training (training on perturbed examples), input preprocessing, gradient masking, and robust optimization. Ensemble methods and certified defenses also improve resilience. However, no defense is perfect — security in DL is an ongoing arms race between attackers and defenders."
+ },
+ {
+  "q": "What is fairness in ML/DL?",
+  "a": "Fairness means ensuring models don’t produce biased or discriminatory outcomes across demographic groups. In DL, biases in data often propagate into predictions. Ensuring fairness requires careful dataset design, fairness-aware algorithms, and post-hoc bias detection."
+ },
+ {
+  "q": "What is bias in DL models?",
+  "a": "Bias arises when training data underrepresents certain groups or when models capture spurious correlations. For example, face recognition systems may perform worse on certain demographics. Addressing bias is critical to ensure equitable performance and avoid ethical or legal issues."
+ },
+ {
+  "q": "How does data imbalance cause bias?",
+  "a": "Imbalanced datasets overrepresent certain classes, causing the model to favor them. In medical tasks, rare conditions may be underdiagnosed by biased models. Solutions include resampling, cost-sensitive learning, and data augmentation. Addressing imbalance ensures fairness and robustness."
+ },
+ {
+  "q": "What is differential privacy in DL?",
+  "a": "Differential privacy ensures individual data points don’t significantly influence model outputs, preserving privacy even if models are queried. Techniques include adding noise to gradients or outputs during training. Differential privacy is vital in sensitive domains like healthcare and finance, enabling safe model sharing."
+ },
+ {
+  "q": "What is federated learning for privacy?",
+  "a": "Federated learning trains models across decentralized devices, keeping raw data local. Only model updates are shared, reducing privacy risks. Combined with differential privacy and encryption, federated learning powers applications like personalized mobile keyboards while preserving user confidentiality."
+ },
+ {
+  "q": "What are ethical risks of DL in healthcare?",
+  "a": "DL in healthcare risks include bias against underrepresented populations, lack of interpretability, and overreliance on black-box systems. Errors may harm patients, while opaque decisions erode trust. Ethical deployment requires transparency, fairness, and clinician oversight."
+ },
+ {
+  "q": "What are ethical risks of DL in surveillance?",
+  "a": "Surveillance systems powered by DL raise concerns about mass privacy violations, misuse for authoritarian control, and biases in facial recognition. Misidentifications can have serious consequences. Ethical use requires strict regulation, transparency, and accountability."
+ },
+ {
+  "q": "What is model interpretability trade-off with performance?",
+  "a": "Often, simple models like linear regression are interpretable but less accurate, while deep nets are powerful but opaque. The trade-off is choosing between transparency and performance. Emerging methods like SHAP, Grad-CAM, and inherently interpretable architectures aim to bridge this gap."
+ },
+ {
+  "q": "What is robustness in DL?",
+  "a": "Robustness means the model maintains performance under noise, perturbations, or distribution shifts. Robust DL models don’t break under small changes and handle adversarial attacks better. Robustness testing ensures reliability in real-world conditions."
+ },
+ {
+  "q": "How do you test robustness of DL models?",
+  "a": "Robustness is tested by adding noise, adversarial perturbations, or evaluating on out-of- distribution data. Stress testing with corrupted inputs reveals weaknesses. Metrics like adversarial accuracy and calibration curves assess robustness. Testing ensures models aren’t brittle."
+ },
+ {
+  "q": "What is responsible AI in the context of DL?",
+  "a": "Responsible AI means deploying DL with accountability, fairness, transparency, and ethical safeguards. It ensures models align with societal values and legal requirements. This includes bias audits, interpretability tools, and user protections. Responsible AI is as much about governance as technology."
+ },
+ {
+  "q": "What is green AI and efficiency in DL training?",
+  "a": "Green AI emphasizes reducing the environmental footprint of deep learning. Training large models consumes massive energy. Techniques like model compression, efficient architectures, and energy-aware scheduling reduce carbon costs. Green AI balances performance with sustainability."
+ },
+ {
+  "q": "What are trends in transformer architectures?",
+  "a": "Trends include scaling transformers to billions of parameters, efficient variants like Longformer and Performer for long sequences, and vision transformers for images. Modular architectures and sparsity are being explored to cut costs. Transformers are expanding into multimodal domains, powering foundation models."
+ },
+ {
+  "q": "What are multimodal DL models?",
+  "a": "Multimodal models integrate data from multiple sources, like text, vision, and audio, into a single framework. For example, CLIP links images and text, enabling zero-shot tasks. Multimodal DL enables richer understanding and generation across modalities, critical for AI assistants and creative applications."
+ },
+ {
+  "q": "What is zero-shot and few-shot learning in DL?",
+  "a": "Zero-shot learning solves tasks without labeled examples by leveraging pre-trained knowledge, often via prompts. Few-shot learning uses only a handful of labeled samples. These methods, enabled by massive pretraining, reduce reliance on large labeled datasets and allow rapid adaptation to new domains."
+ },
+ {
+  "q": "What is transfer of DL models across modalities?",
+  "a": "Cross-modal transfer uses representations from one modality, like text, to improve another, like vision. Pre-trained embeddings can align multiple data types in a shared space. This underpins models like CLIP and multimodal transformers, enabling flexible transfer learning across domains."
+ },
+ {
+  "q": "What is the future of DL research?",
+  "a": "The future of DL lies in scaling foundation models, improving efficiency, and integrating multimodal capabilities. Advances in interpretability, robustness, and fairness will drive adoption in sensitive fields. Generative models like diffusion will reshape creativity, while neuromorphic computing and bio-inspired learning may redefine architectures. The next frontier is combining power with responsibility."
+ }
+]

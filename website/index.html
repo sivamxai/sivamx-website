@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SivamX AI solutions</title>
+<meta name="claude:search" content="Website for SivamX, which builds AI solutions for business problems. Visitors browse example problems to see what could be built, check whether AI suits their case, write up their own problem as a brief, and practise thousands of free AI and tech interview questions. Violet page with a large knotted yellow cord. Also an AI agency or consulting landing page.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://sivamx.com/">
+<meta name="description" content="Tell SivamX about a problem in your business. We work out whether AI can solve it, then build the solution with you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header><div class="in">
+  <a class="logo" href="#top">SivamX</a>
+  <nav aria-label="Main"><a href="#problems">AI solutions</a><a href="#steps">How we work</a><a href="interview-questions/index.html">Interview questions</a></nav>
+  <a class="btn" href="#ask">Tell us yours</a>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="copy"><div class="in">
+    <h1>Bring us a business problem. We build the AI that solves it.</h1>
+    <div>
+      <p>Slow paperwork, unanswered customers, stock that runs out. Tell us what is costing you time or money and we take it from there.</p>
+      <div class="acts"><a class="btn" href="#ask">Describe your problem</a><a href="#interview">Practise for interviews</a></div>
+    </div>
+  </div></div>
+  <svg id="cord" role="img" aria-label="A tangled yellow cord that comes out as one straight line"></svg>
+</section>
+
+<section class="band" id="problems"><div class="in">
+  <h2>Which of these sounds familiar?</h2>
+  <p class="lead">Pick one to see what we could build for it.</p>
+  <div class="pick" id="pick" role="group" aria-label="Example problems"></div>
+  <div class="case" aria-live="polite">
+    <div class="say"><p id="say"></p><p id="who"></p></div>
+    <dl id="plan"></dl>
+  </div>
+  <p class="note">These are examples of what can be built, not past client work.</p>
+</div></section>
+
+<section class="band iq" id="interview"><div class="in">
+  <div>
+    <h2>Preparing for an AI or tech interview?</h2>
+    <div class="big"><!--iq:count-->4,749<!--/iq:count--></div>
+    <p>questions with full answers, free to read. Every topic has a practice mode that remembers what you already know.</p>
+    <a class="btn" href="interview-questions/index.html">Browse all questions</a>
+  </div>
+  <div class="card">
+    <p id="stopic"></p><h3 id="sq"></h3><div class="a" id="sa" hidden></div>
+    <div class="acts"><button class="btn dark" id="sshow" type="button">Show answer</button><button class="btn" id="snext" type="button">Next question</button></div>
+  </div>
+  <div class="pick links"><!--iq:topics--><a href="interview-questions/python.html">Python</a><a href="interview-questions/python-ai.html">Python with AI</a><a href="interview-questions/python-fullstack.html">Python full stack</a><a href="interview-questions/python-fastapi.html">FastAPI</a><a href="interview-questions/python-flask.html">Flask</a><a href="interview-questions/programming.html">Coding problems</a><a href="interview-questions/statistics.html">Statistics</a><a href="interview-questions/data-analysis.html">Data analysis</a><a href="interview-questions/time-series.html">Time series</a><a href="interview-questions/ml.html">Machine learning</a><a href="interview-questions/deep-learning.html">Deep learning</a><a href="interview-questions/computer-vision.html">Computer vision</a><a href="interview-questions/nlp.html">NLP</a><a href="interview-questions/reinforcement.html">Reinforcement learning</a><a href="interview-questions/recommendations.html">Recommendation systems</a><a href="interview-questions/gans.html">GANs</a><a href="interview-questions/generative-ai.html">Generative AI</a><a href="interview-questions/llms.html">LLMs</a><a href="interview-questions/rag.html">RAG</a><a href="interview-questions/ai-agents.html">AI agents</a><a href="interview-questions/aws.html">AWS</a><a href="interview-questions/azure.html">Azure</a><a href="interview-questions/gcp.html">Google Cloud</a><a href="interview-questions/devops.html">DevOps</a><a href="interview-questions/mlops.html">MLOps</a><a href="interview-questions/llmops.html">LLMOps</a><!--/iq:topics--></div>
+</div></section>
+
+<section class="band fit"><div class="in">
+  <h2>AI is not always the answer</h2>
+  <p class="lead">We check this first, before you pay for anything to be built.</p>
+  <div class="cols">
+    <div><h3>AI fits well</h3><ul><li>The task repeats, but no two cases are identical</li><li>It involves reading, writing, sorting or spotting</li><li>You have past examples of it done properly</li></ul></div>
+    <div><h3>AI needs a person beside it</h3><ul><li>A wrong answer costs money or trust</li><li>It affects someone's job, health, credit or rights</li><li>The information it relies on changes often</li></ul></div>
+    <div><h3>Something simpler wins</h3><ul><li>The rule never changes, so ordinary software will do</li><li>It happens a few times a year</li><li>The real fix is a clearer process</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="steps"><div class="in">
+  <h2>From problem to working solution</h2>
+  <ol class="steps">
+    <li><h3>Describe it</h3><p>You tell us what goes wrong, who it affects and what you do today.</p></li>
+    <li><h3>Check it</h3><p>We say whether AI suits it, what it would take and what could go wrong.</p></li>
+    <li><h3>Try it</h3><p>We build a small version and test it on your real examples.</p></li>
+    <li><h3>Use it</h3><p>It moves into the tools you already have, and your people learn to run it.</p></li>
+    <li><h3>Keep it right</h3><p>We watch the mistakes it makes and correct them as your work changes.</p></li>
+  </ol>
+</div></section>
+
+<section class="band ask" id="ask"><div class="in">
+  <div class="side">
+    <h2>What is the problem?</h2>
+    <p>Plain words are best. You don't need to know anything about AI or suggest a solution.</p>
+    <p>Please leave out passwords, customer details and anything confidential. We can talk about those later.</p>
+  </div>
+  <div>
+    <form id="form" novalidate>
+      <label class="wide" for="problem">What goes wrong, or takes too long?<textarea id="problem" rows="5" maxlength="3000"></textarea></label>
+      <label class="wide" for="today">How do you deal with it today?<textarea id="today" rows="3" maxlength="2000"></textarea></label>
+      <label for="business">What does your business do?<input id="business" autocomplete="off" maxlength="200" placeholder="For example, a dental clinic"></label>
+      <label for="often">How often does it happen?<select id="often"><option>Many times a day</option><option>Every day</option><option>Every week</option><option>Every month or less</option></select></label>
+      <label for="name">Your name<input id="name" autocomplete="name" maxlength="120"></label>
+      <label for="email">Email<input id="email" type="email" autocomplete="email" maxlength="200"></label>
+      <p class="wide" id="msg" role="alert"></p>
+      <div class="wide"><button class="btn dark" id="send">Prepare my brief</button></div>
+    </form>
+    <div id="done" hidden tabindex="-1">
+      <h3 id="dtitle"></h3>
+      <p id="dtext"></p>
+      <pre id="brief"></pre>
+      <div><button class="btn dark" id="copy" type="button">Copy brief</button><button class="btn" id="edit" type="button">Edit answers</button></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="questions"><div class="in faq">
+  <h2>Before you get in touch</h2>
+  <div>
+    <details open><summary>Do I need to be technical?</summary><p>No. You know your business and what a good result looks like. Turning that into software is our part.</p></details>
+    <details><summary>Is my problem too small?</summary><p>Small, frequent problems are often the best place to start. They are quicker to test, and you can see whether the result helps.</p></details>
+    <details><summary>Will AI make mistakes?</summary><p>Yes, sometimes. We test on your own examples before anything goes live, agree which decisions stay with a person, and make errors easy to spot and correct.</p></details>
+    <details><summary>What happens to my data?</summary><p>We agree that before seeing any of it: what is needed, where it is stored, which AI provider processes it and when it is deleted.</p></details>
+    <details><summary>What does it cost?</summary><p>It depends on the problem and the systems it has to connect to. You get a price after we have checked the problem, and before we build. Solutions also have running costs, which we estimate at the same time.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="in">
+  <span class="logo">SivamX</span>
+  <a href="#problems">AI solutions</a><a href="interview-questions/index.html">Interview questions</a><a href="#ask">Describe your problem</a>
+  <small>© 2026 SivamX. All rights reserved.</small>
+</div></footer>
+
+<!--iq:samples--><script type="application/json" id="samples">[{"t": "RAG", "u": "rag", "q": "What are the limitations of traditional LLMs that RAG solves?", "h": "\u003cp>Traditional LLMs have three big limitations. First, they have a knowledge cutoff—they can’t access information beyond their training data. Second, they often hallucinate, which means they confidently give wrong or made-up answers. And third, they can’t easily work with private or domain-specific data, like company files or medical records, unless they’re retrained, which is costly. RAG was introduced to solve these problems. By adding retrieval from external sources, RAG gives the model fresh, accurate, and domain-specific context. This makes the responses more trustworthy and directly useful in real-world applications like enterprise search, customer support, or healthcare. In short, RAG fixes what standalone LLMs miss.\u003c/p>"}, {"t": "Machine learning", "u": "ml", "q": "What is the difference between parametric and non-parametric models?", "h": "\u003cp>Parametric models assume a fixed functional form with a limited number of parameters—like linear regression. They’re simple, fast, but less flexible. Non-parametric models don’t assume a fixed structure; their complexity grows with data. kNN and Decision Trees are examples. They adapt better to complex relationships but may require more data and compute. The choice depends on tradeoffs between interpretability, flexibility, and resources.\u003c/p>"}, {"t": "DevOps", "u": "devops", "q": "What does “shift-left” mean in DevOps?", "h": "\u003cp>Shift-left means testing and security move earlier in the pipeline—closer to development. For example, I use SonarQube for code quality, Trivy or Snyk for container scans, and OPA (Open Policy Agent) for policy checks inside CI/CD. This prevents vulnerabilities from ever reaching production.\u003c/p>"}, {"t": "LLMs", "u": "llms", "q": "What is tokenization and why does it matter?", "h": "\u003cp>Tokenization breaks text into pieces the model can handle. “Unbelievable” might split into “un,” “believe,” “able.” This reduces vocabulary size while covering rare words. Poor tokenization leads to inefficiency or lost meaning. Methods like Byte-Pair Encoding or SentencePiece ensure models handle multiple languages and unseen terms effectively. It’s the very first step of “speaking the model’s language.”\u003c/p>"}, {"t": "Python full stack", "u": "python-fullstack", "q": "What is Python’s Global Interpreter Lock (GIL)?", "h": "\u003cp>The GIL ensures only one thread executes Python bytecode at a time. This simplifies memory management but limits true parallelism in multi-threaded apps. For CPU-bound tasks, multiprocessing is preferred. For I/O-bound tasks, async or multi-threading works fine despite the GIL.\u003c/p>"}, {"t": "Recommendation systems", "u": "recommendations", "q": "What is the cold start problem in recommendation systems?", "h": "\u003cp>The cold start problem arises when there’s not enough data about new users or new items. Without sufficient history, the system can’t generate accurate recommendations. Hybrid methods, popularity-based ranking, or using side information like demographics help mitigate this.\u003c/p>"}]</script><!--/iq:samples-->
+<script>
+{
+// Set this to the address that receives enquiries (JSON POST). While empty, visitors are told to copy their brief.
+const ENQUIRY_URL='';
+const $=id=>document.getElementById(id);
+const C=[
+ ['Customer questions','“We answer the same questions all day, and the hard ones wait.”','For shops, clinics, agencies and support teams',
+  'An assistant that answers routine questions from your own policies and order data, in your customers’ languages.','Complaints, refunds and anything it is unsure about.','Past conversations and your current policies.','Time to first reply, and how many answers staff had to correct.'],
+ ['Paperwork','“Someone types invoices into the system every single day.”','For accounts, logistics and back-office teams',
+  'A reader that pulls the fields from invoices, forms and emails, checks them against your records and fills in your system.','Approving payments and any mismatch it flags.','A few hundred past documents and the entries made from them.','Minutes per document, and fields entered wrongly.'],
+ ['Sales follow-up','“Good leads go cold because nobody gets back to them.”','For sales teams and owner-run businesses',
+  'A helper that sorts new enquiries, drafts a reply for each and reminds you who is waiting.','Sending the message, and every price or promise.','Past enquiries and which ones became customers.','Hours to first reply, and enquiries left unanswered.'],
+ ['Stock and demand','“We run out of what sells and sit on what doesn’t.”','For retailers, restaurants and distributors',
+  'A forecast for each item that suggests what to order and when, and shows why.','Placing the order, and one-off events it cannot know about.','At least a year of sales and stock records.','Days out of stock, and money tied up in slow items.'],
+ ['Finding answers','“The answer is in a document somewhere. Nobody knows which.”','For growing teams with years of files',
+  'A search you ask in plain language, which answers from your files and shows the page it used.','Keeping the source documents correct and up to date.','Your documents, and who is allowed to see which.','Time to find an answer, and answers with a wrong source.'],
+ ['Spotting defects','“We catch faults after the customer does.”','For workshops, factories and inspectors',
+  'A camera check that marks likely faults on each item while it is still on the line.','The final call to reject, repair or ship.','Photos of good and faulty items, taken in your real lighting.','Faults missed, and good items flagged by mistake.']
+];
+$('pick').innerHTML=C.map((c,i)=>`<button type="button" id="case-${i}">${c[0]}</button>`).join('');
+const show=k=>{
+  C.forEach((_,i)=>$('case-'+i).setAttribute('aria-pressed',i===k));
+  $('say').textContent=C[k][1];$('who').textContent=C[k][2];
+  $('plan').innerHTML=['What we could build','What stays with a person','What we need from you','How you know it works'].map((t,i)=>`<div><dt>${t}</dt><dd>${C[k][i+3]}</dd></div>`).join('');
+};
+C.forEach((_,i)=>$('case-'+i).addEventListener('click',()=>show(i)));
+show(0);
+
+// Cord: one continuous line, tangled on the left and straight on the right. Later pieces cross over earlier ones.
+const draw=()=>{
+  const s=$('cord'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+  const small=W<680,cx=W*(small?.42:.33),cy=H*.5,R=Math.min(H*.37,W*.3),w=Math.max(11,Math.min(22,W/58)),P=[];
+  const at=t=>{const a=Math.PI*(1+t*7),r=.62+.38*Math.cos(a*1.43+.6);return[cx+R*1.5*r*Math.cos(a)+R*.35*Math.sin(a*.57),cy+R*r*Math.sin(a*1.13+.4)]};
+  const bez=(a,b,c,d,n)=>{for(let i=0;i<=n;i++){const t=i/n,u=1-t;P.push([0,1].map(j=>u*u*u*a[j]+3*u*u*t*b[j]+3*u*t*t*c[j]+t*t*t*d[j]))}};
+  const N=260,e=.002,A=at(0),B=at(1),dir=t=>{const p=at(t),q=at(t+e),l=Math.hypot(q[0]-p[0],q[1]-p[1]);return[(q[0]-p[0])/l,(q[1]-p[1])/l]};
+  const d0=dir(0),d1=dir(1-e),k=R*.9,ex=Math.min(W*.72,cx+R*2.5);
+  bez([-40,H*.72],[A[0]*.4,H*.72],[A[0]-d0[0]*k,A[1]-d0[1]*k],A,40);
+  for(let i=1;i<N;i++)P.push(at(i/N));
+  bez(B,[B[0]+d1[0]*k,B[1]+d1[1]*k],[ex-k,cy],[ex,cy],40);
+  P.push([W+40,cy]);
+  const path=a=>'M'+a.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+  const line=(d,c,sw,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${sw}" stroke-linejoin="round" ${x}/>`;
+  let o=`<path d="M0 ${H*.8}H${W}V${H}H0z" fill="#5733e4"/>`+line(path(P),'#4a2bc9',w,`stroke-linecap="round" transform="translate(${w*.6} ${w*1.5})"`);
+  for(let i=0;i<P.length-1;i+=5){
+    const seg=path(P.slice(Math.max(0,i-1),i+7)),core=path(P.slice(i,i+6));
+    o+=line(core,'#4a2bc9',w+7)+line(seg,'#e0a800',w)+line(seg,'#ffd43b',w*.72,`transform="translate(${-w*.07} ${-w*.12})"`)+line(seg,'#fff0b0',w*.14,`transform="translate(${-w*.16} ${-w*.26})"`);
+  }
+  const g=small?16:max(W*.05,16);
+  o+=`<text x="${g}" y="${H-18}">Today</text><text x="${W-g}" y="${H-18}" text-anchor="end">Solved</text>`;
+  s.innerHTML=o;
+};
+const max=Math.max;
+const ro=new ResizeObserver(draw);ro.observe($('cord'));
+
+// Sample interview questions (answers are escaped by tools/build.py)
+const I=JSON.parse($('samples').textContent);let k=0;
+const ask=()=>{$('stopic').textContent=I[k].t;$('sq').textContent=I[k].q;$('sa').innerHTML=I[k].h;$('sa').hidden=true;$('sshow').hidden=false};
+$('sshow').addEventListener('click',()=>{$('sa').hidden=false;$('sshow').hidden=true;$('snext').focus()});
+$('snext').addEventListener('click',()=>{k=(k+1)%I.length;ask();$('sshow').focus()});
+ask();
+
+// Enquiry
+const F=['problem','today','business','often','name','email'],KEY='sivamx-brief';
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');F.forEach(f=>{if(typeof d[f]==='string')$(f).value=d[f]})}catch{}
+const vals=()=>Object.fromEntries(F.map(f=>[f,$(f).value.trim()]));
+$('form').addEventListener('input',()=>{try{localStorage.setItem(KEY,JSON.stringify(vals()))}catch{}});
+const text=v=>`Problem\n${v.problem}\n\nToday\n${v.today||'Not given'}\n\nBusiness: ${v.business||'Not given'}\nHow often: ${v.often}\n\nFrom: ${v.name}, ${v.email}`;
+$('form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=vals(),bad=v.problem.length<15?['problem','Tell us a little more about the problem.']:!v.name?['name','Add your name.']:!/^\S+@\S+\.\S+$/.test(v.email)?['email','Check your email address.']:null;
+  $('msg').textContent=bad?bad[1]:'';
+  if(bad){$(bad[0]).focus();return}
+  let sent=false;
+  if(ENQUIRY_URL){
+    $('send').disabled=true;
+    try{const r=await fetch(ENQUIRY_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(v)});sent=r.ok}catch{}
+    $('send').disabled=false;
+    if(!sent){$('msg').textContent='Your problem was not sent. Your answers are still here, so please try again.';return}
+    try{localStorage.removeItem(KEY)}catch{}
+  }
+  $('dtitle').textContent=sent?'We have your problem':'Your brief is ready';
+  $('dtext').textContent=sent?'We will reply to the email address you gave.':'It has not been sent: online sending is not switched on yet. Copy it and keep it for when you contact us.';
+  $('brief').textContent=text(v);$('copy').textContent='Copy brief';
+  $('form').hidden=true;$('done').hidden=false;$('done').focus();
+});
+$('edit').addEventListener('click',()=>{$('done').hidden=true;$('form').hidden=false;$('problem').focus()});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('brief').textContent);$('copy').textContent='Copied'}catch{$('copy').textContent='Select the text to copy'}});
+if(ENQUIRY_URL)$('send').textContent='Send my problem';
+}
+</script>
+</body>
+</html>
